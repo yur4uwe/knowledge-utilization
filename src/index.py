@@ -11,36 +11,96 @@ Implements:
 
 import json
 import os
-import sys
 import time
 from pathlib import Path
-from typing import List, Dict, Any, Tuple
-import numpy as np
+from typing import Any
+
 import faiss
+import numpy as np
 from sentence_transformers import SentenceTransformer
 
 # 20 Canonical Evaluation Queries for Result 3
 BENCHMARK_20_QUERIES = [
-    {"query": "Які часові нормативи активації резервів первинного регулювання FCR?", "target_doc_id": "doc01_entsoe_frequency"},
-    {"query": "Які допустимі пороги швидкості зміни частоти RoCoF для інверторних електростанцій?", "target_doc_id": "doc02_grid_code_inertia"},
-    {"query": "Які фактори визначають тепловий баланс проводу ЛЕП за стандартом IEEE 738?", "target_doc_id": "doc03_transmission_dlr"},
-    {"query": "У чому полягає критерій надійності N-1 при аварійному відключенні елемента?", "target_doc_id": "doc04_n_minus_one_criterion"},
-    {"query": "Які переваги полуторної схеми комутації розподільчих пристроїв 330-750 кВ?", "target_doc_id": "doc05_substation_topologies"},
-    {"query": "Яке діагностичне значення має поява ацетилену C2H2 в ізоляційній оливі трансформатора?", "target_doc_id": "doc06_dga_standards"},
-    {"query": "Як геометрично визначаються зони дефектів у трикутнику Дюваля 1?", "target_doc_id": "doc07_duval_triangle"},
-    {"query": "Чому поздовжній диференційний захист 87T блокується за другою гармонікою?", "target_doc_id": "doc08_transformer_protection"},
-    {"query": "Як дистанційний захист 21 виявляє асинхронні хитання потужності за допомогою PSB?", "target_doc_id": "doc09_distance_protection"},
-    {"query": "При якій частоті спрацьовує перша черга автоматичного розвантаження АЧР-1?", "target_doc_id": "doc10_aufls_frequency_shedding"},
-    {"query": "Яка швидкодія промислових накопичувачів BESS при наданні резерву FFR?", "target_doc_id": "doc11_bess_frequency_response"},
-    {"query": "Які обмеження швидкості набору потужності мають гідроагрегати ГАЕС у насосному режимі?", "target_doc_id": "doc12_pumped_hydro_dispatch"},
-    {"query": "Які методи прогнозування сонячної генерації використовуються для горизонту day-ahead?", "target_doc_id": "doc13_solar_forecasting"},
-    {"query": "Як технологія Wake Steering зменшує аеродинамічний слід вітропарку?", "target_doc_id": "doc14_wind_curtailment"},
-    {"query": "Які переваги мають перетворювачі напруги VSC-HVDC при чорному пуску Black Start?", "target_doc_id": "doc15_hvdc_interconnectors"},
-    {"query": "Як алгоритм EUPHEMIA розраховує зональні ціни та ринковий розщеп Market Splitting?", "target_doc_id": "doc16_market_coupling_euphemia"},
-    {"query": "У чому різниця між одноставочною та двоставочною моделлю ціноутворення небалансів?", "target_doc_id": "doc17_imbalance_settlement"},
-    {"query": "Які механізми кібербезпеки застосовуються для протоколу IEC 60870-5-104 за IEC 62351?", "target_doc_id": "doc18_scada_telemetry_protocols"},
-    {"query": "Які вимоги до часу затримки передачі повідомлень GOOSE та Sampled Values за IEC 61850?", "target_doc_id": "doc19_iec_61850_digital_substation"},
-    {"query": "Які першочергові електростанції Black Start піднімаються при повному системному блекауті?", "target_doc_id": "doc20_black_start_procedures"}
+    {
+        "query": "Які часові нормативи активації резервів первинного регулювання FCR?",
+        "target_doc_id": "doc01_entsoe_frequency",
+    },
+    {
+        "query": "Які допустимі пороги швидкості зміни частоти RoCoF для інверторних електростанцій?",
+        "target_doc_id": "doc02_grid_code_inertia",
+    },
+    {
+        "query": "Які фактори визначають тепловий баланс проводу ЛЕП за стандартом IEEE 738?",
+        "target_doc_id": "doc03_transmission_dlr",
+    },
+    {
+        "query": "У чому полягає критерій надійності N-1 при аварійному відключенні елемента?",
+        "target_doc_id": "doc04_n_minus_one_criterion",
+    },
+    {
+        "query": "Які переваги полуторної схеми комутації розподільчих пристроїв 330-750 кВ?",
+        "target_doc_id": "doc05_substation_topologies",
+    },
+    {
+        "query": "Яке діагностичне значення має поява ацетилену C2H2 в ізоляційній оливі трансформатора?",
+        "target_doc_id": "doc06_dga_standards",
+    },
+    {
+        "query": "Як геометрично визначаються зони дефектів у трикутнику Дюваля 1?",
+        "target_doc_id": "doc07_duval_triangle",
+    },
+    {
+        "query": "Чому поздовжній диференційний захист 87T блокується за другою гармонікою?",
+        "target_doc_id": "doc08_transformer_protection",
+    },
+    {
+        "query": "Як дистанційний захист 21 виявляє асинхронні хитання потужності за допомогою PSB?",
+        "target_doc_id": "doc09_distance_protection",
+    },
+    {
+        "query": "При якій частоті спрацьовує перша черга автоматичного розвантаження АЧР-1?",
+        "target_doc_id": "doc10_aufls_frequency_shedding",
+    },
+    {
+        "query": "Яка швидкодія промислових накопичувачів BESS при наданні резерву FFR?",
+        "target_doc_id": "doc11_bess_frequency_response",
+    },
+    {
+        "query": "Які обмеження швидкості набору потужності мають гідроагрегати ГАЕС у насосному режимі?",
+        "target_doc_id": "doc12_pumped_hydro_dispatch",
+    },
+    {
+        "query": "Які методи прогнозування сонячної генерації використовуються для горизонту day-ahead?",
+        "target_doc_id": "doc13_solar_forecasting",
+    },
+    {
+        "query": "Як технологія Wake Steering зменшує аеродинамічний слід вітропарку?",
+        "target_doc_id": "doc14_wind_curtailment",
+    },
+    {
+        "query": "Які переваги мають перетворювачі напруги VSC-HVDC при чорному пуску Black Start?",
+        "target_doc_id": "doc15_hvdc_interconnectors",
+    },
+    {
+        "query": "Як алгоритм EUPHEMIA розраховує зональні ціни та ринковий розщеп Market Splitting?",
+        "target_doc_id": "doc16_market_coupling_euphemia",
+    },
+    {
+        "query": "У чому різниця між одноставочною та двоставочною моделлю ціноутворення небалансів?",
+        "target_doc_id": "doc17_imbalance_settlement",
+    },
+    {
+        "query": "Які механізми кібербезпеки застосовуються для протоколу IEC 60870-5-104 за IEC 62351?",
+        "target_doc_id": "doc18_scada_telemetry_protocols",
+    },
+    {
+        "query": "Які вимоги до часу затримки передачі повідомлень GOOSE та Sampled Values за IEC 61850?",
+        "target_doc_id": "doc19_iec_61850_digital_substation",
+    },
+    {
+        "query": "Які першочергові електростанції Black Start піднімаються при повному системному блекауті?",
+        "target_doc_id": "doc20_black_start_procedures",
+    },
 ]
 
 
@@ -49,7 +109,15 @@ class VectorIndexManager:
     Manages FAISS HNSW Index with dynamic ID mapping and soft-deletion/tombstoning
     for industrial upsert/delete operations where HNSW graphs don't permit in-place edge rewiring.
     """
-    def __init__(self, model_name: str, is_e5: bool = False, M: int = 32, ef_construction: int = 64, ef_search: int = 64):
+
+    def __init__(
+        self,
+        model_name: str,
+        is_e5: bool = False,
+        M: int = 32,
+        ef_construction: int = 64,
+        ef_search: int = 64,
+    ):
         self.model_name = model_name
         self.is_e5 = is_e5
         self.M = M
@@ -61,15 +129,17 @@ class VectorIndexManager:
         self.dim = self.model.get_embedding_dimension()
 
         # Build HNSW index wrapped in IDMap2
-        self.hnsw_index = faiss.IndexHNSWFlat(self.dim, self.M, faiss.METRIC_INNER_PRODUCT)
+        self.hnsw_index = faiss.IndexHNSWFlat(
+            self.dim, self.M, faiss.METRIC_INNER_PRODUCT
+        )
         self.hnsw_index.hnsw.efConstruction = self.ef_construction
         self.hnsw_index.hnsw.efSearch = self.ef_search
         self.index = faiss.IndexIDMap2(self.hnsw_index)
 
-        self.str_to_int_id: Dict[str, int] = {}
-        self.int_to_str_id: Dict[int, str] = {}
+        self.str_to_int_id: dict[str, int] = {}
+        self.int_to_str_id: dict[int, str] = {}
         self.deleted_int_ids = set()
-        self.metadata_store: Dict[str, Dict[str, Any]] = {}
+        self.metadata_store: dict[str, dict[str, Any]] = {}
         self.next_int_id = 1
 
     def _format_text(self, text: str, is_query: bool = False) -> str:
@@ -78,11 +148,13 @@ class VectorIndexManager:
             return prefix + text
         return text
 
-    def add_documents(self, documents: List[Dict[str, Any]]) -> float:
+    def add_documents(self, documents: list[dict[str, Any]]) -> float:
         """Adds a batch of documents, returns elapsed indexing time in seconds."""
         start_t = time.perf_counter()
         texts = [self._format_text(d["text"], is_query=False) for d in documents]
-        embeddings = self.model.encode(texts, normalize_embeddings=True, show_progress_bar=False)
+        embeddings = self.model.encode(
+            texts, normalize_embeddings=True, show_progress_bar=False
+        )
 
         int_ids = []
         for d in documents:
@@ -99,11 +171,15 @@ class VectorIndexManager:
         elapsed = time.perf_counter() - start_t
         return elapsed
 
-    def search(self, query: str, top_k: int = 5) -> Tuple[List[Dict[str, Any]], List[float], float]:
+    def search(
+        self, query: str, top_k: int = 5
+    ) -> tuple[list[dict[str, Any]], list[float], float]:
         """Searches index with tombstone filtering, returns (results, scores, latency_ms)."""
         start_t = time.perf_counter()
         q_text = self._format_text(query, is_query=True)
-        q_emb = self.model.encode([q_text], normalize_embeddings=True, show_progress_bar=False)
+        q_emb = self.model.encode(
+            [q_text], normalize_embeddings=True, show_progress_bar=False
+        )
 
         # Retrieve extra candidates to account for tombstoned vectors
         fetch_k = min(top_k + len(self.deleted_int_ids) + 5, self.index.ntotal)
@@ -136,7 +212,7 @@ class VectorIndexManager:
             del self.metadata_store[chunk_id]
         return True
 
-    def upsert(self, chunk: Dict[str, Any]) -> None:
+    def upsert(self, chunk: dict[str, Any]) -> None:
         """Upserts chunk: deletes existing instance if present, then re-adds with fresh embedding."""
         chunk_id = chunk["id"]
         if chunk_id in self.str_to_int_id:
@@ -148,7 +224,7 @@ class VectorIndexManager:
         return self.index.ntotal - len(self.deleted_int_ids)
 
 
-def load_corpus(corpus_path: Path) -> List[Dict[str, Any]]:
+def load_corpus(corpus_path: Path) -> list[dict[str, Any]]:
     chunks = []
     with open(corpus_path, "r", encoding="utf-8") as f:
         for line in f:
@@ -166,13 +242,13 @@ def evaluate_models_on_corpus():
         {
             "name": "intfloat/multilingual-e5-small",
             "is_e5": True,
-            "label": "Multilingual-E5-Small"
+            "label": "Multilingual-E5-Small",
         },
         {
             "name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
             "is_e5": False,
-            "label": "Paraphrase-MiniLM-L12-v2"
-        }
+            "label": "Paraphrase-MiniLM-L12-v2",
+        },
     ]
 
     benchmark_summary = {}
@@ -182,13 +258,17 @@ def evaluate_models_on_corpus():
         is_e5 = cfg["is_e5"]
         label = cfg["label"]
 
-        print(f"\n==========================================")
+        print("\n==========================================")
         print(f"Evaluating Model: {label} ({model_name})")
-        print(f"==========================================")
+        print("==========================================")
 
-        manager = VectorIndexManager(model_name=model_name, is_e5=is_e5, M=32, ef_construction=64, ef_search=64)
+        manager = VectorIndexManager(
+            model_name=model_name, is_e5=is_e5, M=32, ef_construction=64, ef_search=64
+        )
         build_time = manager.add_documents(corpus)
-        print(f"Index built in {build_time:.2f} seconds. Total vectors: {manager.index.ntotal}")
+        print(
+            f"Index built in {build_time:.2f} seconds. Total vectors: {manager.index.ntotal}"
+        )
 
         hits_1 = 0
         hits_5 = 0
@@ -242,20 +322,20 @@ def evaluate_models_on_corpus():
             "recall@5": round(r5, 3),
             "mrr": round(mrr, 3),
             "avg_latency_ms": round(avg_lat, 2),
-            "p95_latency_ms": round(p95_lat, 2)
+            "p95_latency_ms": round(p95_lat, 2),
         }
 
     # Verify Dynamic Upsert and Delete on 5 items using E5 manager
-    print(f"\n==========================================")
+    print("\n==========================================")
     print("Verifying Dynamic Upsert and Delete on 5 Chunks")
-    print(f"==========================================")
+    print("==========================================")
 
     test_manager = VectorIndexManager(
         model_name="intfloat/multilingual-e5-small",
         is_e5=True,
         M=32,
         ef_construction=64,
-        ef_search=64
+        ef_search=64,
     )
     test_manager.add_documents(corpus)
     initial_total = test_manager.index.ntotal
@@ -266,7 +346,7 @@ def evaluate_models_on_corpus():
         "doc06_dga_standards_c02_p1",
         "doc08_transformer_protection_c03_p1",
         "doc11_bess_frequency_response_c02_p1",
-        "doc19_iec_61850_digital_substation_c03_p1"
+        "doc19_iec_61850_digital_substation_c03_p1",
     ]
 
     upsert_delete_log = []
@@ -286,7 +366,9 @@ def evaluate_models_on_corpus():
         # Search with original text; verify deleted chunk is not top-1
         res, _, _ = test_manager.search(orig_text[:50], top_k=5)
         retrieved_ids = [r["id"] for r in res]
-        assert c_id not in retrieved_ids, f"Deleted chunk {c_id} still returned in search!"
+        assert c_id not in retrieved_ids, (
+            f"Deleted chunk {c_id} still returned in search!"
+        )
 
         # 3. Test upsert with modified technical marker
         unique_token = f"Оновлена інженерна специфікація захисту {c_id}"
@@ -297,25 +379,35 @@ def evaluate_models_on_corpus():
         # 4. Verify retrieval of updated content in top-k
         res_after, _, _ = test_manager.search(unique_token, top_k=5)
         retrieved_after_ids = [r["id"] for r in res_after]
-        assert c_id in retrieved_after_ids, f"Upserted chunk {c_id} not found in top-5 after upsert!"
+        assert c_id in retrieved_after_ids, (
+            f"Upserted chunk {c_id} not found in top-5 after upsert!"
+        )
         # Verify the content is the updated one
         updated_item = [r for r in res_after if r["id"] == c_id][0]
-        assert unique_token in updated_item["text"], f"Retrieved chunk did not contain updated text!"
+        assert unique_token in updated_item["text"], (
+            "Retrieved chunk did not contain updated text!"
+        )
 
-        upsert_delete_log.append({
-            "chunk_id": c_id,
-            "status_deleted": True,
-            "status_upserted": True,
-            "verified_unique_token": unique_token
-        })
+        upsert_delete_log.append(
+            {
+                "chunk_id": c_id,
+                "status_deleted": True,
+                "status_upserted": True,
+                "verified_unique_token": unique_token,
+            }
+        )
         print(f"Verified deletion and upsert for: {c_id}")
 
-    assert test_manager.active_count == initial_total, f"Active count mismatch: {test_manager.active_count} vs {initial_total}"
-    print(f"All 5 chunks successfully verified for dynamic upsert and delete workflow. Active count: {test_manager.active_count}")
+    assert test_manager.active_count == initial_total, (
+        f"Active count mismatch: {test_manager.active_count} vs {initial_total}"
+    )
+    print(
+        f"All 5 chunks successfully verified for dynamic upsert and delete workflow. Active count: {test_manager.active_count}"
+    )
 
     output_res = {
         "benchmark_summary": benchmark_summary,
-        "upsert_delete_verification": upsert_delete_log
+        "upsert_delete_verification": upsert_delete_log,
     }
 
     out_file = Path("docs/embeddings_benchmark_results.json")
