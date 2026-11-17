@@ -19,7 +19,7 @@ import faiss
 from sentence_transformers import SentenceTransformer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.build_corpus import RAW_DOCS, clean_text
+from src.build_corpus import load_all_kb_documents, clean_text
 
 
 class BaseChunker:
@@ -191,11 +191,12 @@ def evaluate_chunking_strategies(model_name: str = "paraphrase-multilingual-Mini
     query_texts = [q["query"] for q in BENCHMARK_QUERIES]
     q_embeddings = model.encode(query_texts, normalize_embeddings=True)
 
+    raw_docs = load_all_kb_documents(Path("kb"))
     results = {}
 
     for strat in strategies:
         start_t = time.perf_counter()
-        chunks = strat.chunk_documents(RAW_DOCS)
+        chunks = strat.chunk_documents(raw_docs)
         chunk_texts = [c["text"] for c in chunks]
         
         # Build index

@@ -43,19 +43,19 @@ Retrieval quality and execution speed were evaluated across all answerable bench
 
 | Retrieval Pipeline Configuration | Recall@5 | Recall@10 | MRR | nDCG@10 | Mean Latency (ms) | p95 Latency (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1. BM25 (Lexical Only)** | 0.706 | 0.750 | 0.517 | 0.560 | **0.41** | **0.51** |
-| **2. Dense (Multilingual-E5-Small)** | 0.544 | 0.574 | 0.367 | 0.409 | 18.47 | 21.15 |
-| **3. Hybrid RRF ($k=60$)** | **0.559** | **0.632** | **0.445** | **0.479** | **19.12** | **22.38** |
-| **4. Hybrid RRF + Cross-Encoder Rerank** | 0.265 | 0.441 | 0.200 | 0.237 | 1216.84 | 1384.43 |
+| **1. BM25 (Lexical Only)** | 0.676 | 0.750 | 0.506 | 0.550 | **0.30** | **0.38** |
+| **2. Dense (Multilingual-E5-Small)** | 0.544 | 0.574 | 0.367 | 0.409 | 14.04 | 17.21 |
+| **3. Hybrid RRF ($k=60$)** | **0.559** | **0.632** | **0.447** | **0.481** | **14.74** | **18.12** |
+| **4. Hybrid RRF + Cross-Encoder Rerank** | 0.235 | 0.441 | 0.202 | 0.239 | 1052.68 | 1184.85 |
 
 ---
 
 ## 4. In-Depth Comparative Analysis
 
-1. **BM25 Lexical Performance**: Demonstrates exceptional raw retrieval metrics on keyword-dense queries (Recall@10 = 0.750, MRR = 0.517, latency = 0.41 ms) due to the heavy presence of specific electrotechnical standards (ANSI codes, IEEE standards, chemical formulas). However, it catastrophically fails on colloquial paraphrases (Case 2 in `docs/hybrid_report.md`).
-2. **Dense Vector Performance**: Generalizes across multilingual paraphrases and conceptual reasoning without direct word overlap (31–36 ms search time).
-3. **Hybrid RRF ($k=60$)**: Achieves a robust balance, elevating MRR by **+21.3% relative to pure Dense search** (0.445 vs 0.367) and Recall@10 to 0.632, while maintaining a sub-20 ms total response time (19.12 ms).
-4. **Cross-Encoder Failure Mode**: The evaluated cross-encoder (`ms-marco-MiniLM-L-6-v2`) was pretrained exclusively on English Web search pairs. When applied zero-shot to Ukrainian electrotechnical passages, token alignment distorted relevance scores, dropping Recall@5 to 0.265 while adding an untenable **~1.2 seconds of CPU latency per query**.
+1. **BM25 Lexical Performance**: Demonstrates exceptional raw retrieval metrics on keyword-dense queries (Recall@10 = 0.750, MRR = 0.506, latency = 0.30 ms) due to the heavy presence of specific electrotechnical standards (ANSI codes, IEEE standards, chemical formulas). However, it catastrophically fails on colloquial paraphrases (Case 2 in `docs/hybrid_report.md`).
+2. **Dense Vector Performance**: Generalizes across multilingual paraphrases and conceptual reasoning without direct word overlap (14–17 ms search time).
+3. **Hybrid RRF ($k=60$)**: Achieves a robust balance, elevating MRR by **+21.8% relative to pure Dense search** (0.447 vs 0.367) and Recall@10 to 0.632, while maintaining a sub-15 ms total response time (14.74 ms).
+4. **Cross-Encoder Failure Mode**: The evaluated cross-encoder (`ms-marco-MiniLM-L-6-v2`) was pretrained exclusively on English Web search pairs. When applied zero-shot to Ukrainian electrotechnical passages, token alignment distorted relevance scores, dropping Recall@5 to 0.235 while adding an untenable **~1.05 seconds of CPU latency per query**.
 
 ---
 
@@ -65,5 +65,5 @@ Retrieval quality and execution speed were evaluated across all answerable bench
 
 ### Detailed Trade-Off Justification:
 - **Retrieval Quality & Robustness**: Hybrid RRF ensures that critical alphanumeric codes (`IEEE C57.104`, `87T`, `PTP CP56Time2a`) are caught by the lexical branch, while conceptual operational queries are caught by the dense branch.
-- **Latency Budget**: At **19.12 ms**, Hybrid RRF executes in under 2% of the total budget for interactive RAG generation, whereas Cross-Encoder reranking consumes 1216 ms on CPU (a 63x latency penalty).
+- **Latency Budget**: At **14.74 ms**, Hybrid RRF executes in under 2% of the total budget for interactive RAG generation, whereas Cross-Encoder reranking consumes 1052 ms on CPU (a 71x latency penalty).
 - **Resource Footprint and Cost**: Zero additional GPU or RAM requirement for a secondary reranking model. E5-Small operates within ~340 MB RAM, and BM25 consumes < 5 MB, providing optimal throughput for on-premise industrial deployment.

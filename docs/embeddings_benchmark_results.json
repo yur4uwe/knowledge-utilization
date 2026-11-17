@@ -6,12 +6,12 @@
       "hnsw_M": 32,
       "hnsw_efSearch": 64,
       "hnsw_efConstruction": 64,
-      "build_time_sec": 3.32,
+      "build_time_sec": 2.71,
       "recall@1": 0.95,
       "recall@5": 1.0,
       "mrr": 0.975,
-      "avg_latency_ms": 31.53,
-      "p95_latency_ms": 43.18
+      "avg_latency_ms": 24.53,
+      "p95_latency_ms": 33.18
     },
     "Paraphrase-MiniLM-L12-v2": {
       "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
@@ -19,12 +19,12 @@
       "hnsw_M": 32,
       "hnsw_efSearch": 64,
       "hnsw_efConstruction": 64,
-      "build_time_sec": 3.14,
+      "build_time_sec": 2.61,
       "recall@1": 0.85,
       "recall@5": 1.0,
       "mrr": 0.902,
-      "avg_latency_ms": 36.55,
-      "p95_latency_ms": 54.18
+      "avg_latency_ms": 25.17,
+      "p95_latency_ms": 33.25
     }
   },
   "upsert_delete_verification": [

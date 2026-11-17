@@ -11,10 +11,10 @@
       "hybrid_rerank": 1
     },
     "top1_titles": {
-      "bm25": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104",
-      "dense": "Цифрова підстанція IEC 61850: Протоколи GOOSE, Sampled Values та шина процесу",
-      "hybrid_rrf": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104",
-      "hybrid_rerank": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104"
+      "bm25": "IEC 60870-5-104: Протоколи телемеханіки SCADA та профіль безпеки IEC 62351",
+      "dense": "IEC 61850-9-2LE: Цифрова підстанція, протоколи GOOSE, Sampled Values та шина процесу",
+      "hybrid_rrf": "IEC 60870-5-104: Протоколи телемеханіки SCADA та профіль безпеки IEC 62351",
+      "hybrid_rerank": "IEC 60870-5-104: Протоколи телемеханіки SCADA та профіль безпеки IEC 62351"
     },
     "explanation": "BM25 places doc18 at rank 1 due to rare exact token matches (M_ME_TF_1, CP56Time2a, port 2404). Dense embeddings struggle with out-of-vocabulary technical identifiers. Hybrid RRF leverages BM25 to achieve rank 1."
   },
@@ -24,16 +24,16 @@
     "query": "Як підняти систему після раптового зникнення струму у всіх містах та областях?",
     "target_doc_id": "doc20_black_start_procedures",
     "ranks": {
-      "bm25": 1,
+      "bm25": 2,
       "dense": 3,
       "hybrid_rrf": 1,
-      "hybrid_rerank": 4
+      "hybrid_rerank": 3
     },
     "top1_titles": {
-      "bm25": "Інструкція з ліквідації системних аварій та процедури Black Start",
-      "dense": "Особливості диспетчеризації ТЕЦ у теплофікаційних режимах зимового максимуму",
-      "hybrid_rrf": "Інструкція з ліквідації системних аварій та процедури Black Start",
-      "hybrid_rerank": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM"
+      "bm25": "CIGRE TB 575: Вставки постійного струму та лінії VSC-HVDC у транскордонній синхронізації",
+      "dense": "ГКД 34.20.507-2003: Диспетчеризація ТЕЦ у теплофікаційних режимах зимового максимуму",
+      "hybrid_rrf": "СОУ НЕК 27.200-003:2021: Ліквідація системних аварій та план відновлення мережі Black Start",
+      "hybrid_rerank": "IEEE Std C37.91-2021: Поздовжній диференційний захист силових трансформаторів (ANSI 87T)"
     },
     "explanation": "The query contains zero keyword overlaps with the formal regulatory document (no words like 'блекаут', 'Black Start', 'ГЕС'). BM25 fails completely (score 0 / rank > 30). Dense E5-Small maps the semantic intent to Black Start procedures and lifts it to top-3; RRF keeps it in top-3."
   },
@@ -49,10 +49,10 @@
       "hybrid_rerank": 1
     },
     "top1_titles": {
-      "bm25": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
-      "dense": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
-      "hybrid_rrf": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
-      "hybrid_rerank": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки"
+      "bm25": "ПУЕ та ГКД 34.20.507: Протиаварійне розвантаження за частотою (АЧР / AUFLS)",
+      "dense": "ПУЕ та ГКД 34.20.507: Протиаварійне розвантаження за частотою (АЧР / AUFLS)",
+      "hybrid_rrf": "ПУЕ та ГКД 34.20.507: Протиаварійне розвантаження за частотою (АЧР / AUFLS)",
+      "hybrid_rerank": "ПУЕ та ГКД 34.20.507: Протиаварійне розвантаження за частотою (АЧР / AUFLS)"
     },
     "explanation": "BM25 finds general frequency chunks; dense finds FCR and AUFLS. Hybrid RRF pools relevant candidates into the top-10, and the Cross-Encoder directly compares the exact question with each chunk text, scoring doc10_c02 at rank 1 with high confidence."
   },
@@ -65,13 +65,13 @@
       "bm25": 2,
       "dense": 1,
       "hybrid_rrf": 1,
-      "hybrid_rerank": 4
+      "hybrid_rerank": 3
     },
     "top1_titles": {
-      "bm25": "Диспетчеризація гідроакумулюючих електростанцій (ГАЕС) при пікових навантаженнях",
-      "dense": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM",
-      "hybrid_rrf": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM",
-      "hybrid_rerank": "Інструкція з ліквідації системних аварій та процедури Black Start"
+      "bm25": "Технологічний регламент Дністровської ГАЕС: Диспетчеризація пікових навантажень",
+      "dense": "IEEE Std 1052: Керування реактивною потужністю та напругою (FACTS/STATCOM)",
+      "hybrid_rrf": "IEEE Std 1052: Керування реактивною потужністю та напругою (FACTS/STATCOM)",
+      "hybrid_rerank": "ДСТУ 4344:2004 / IEC 60422: Очищення, термовакуумна дегазація та регенерація олив"
     },
     "explanation": "BM25 hits doc27 ('Причини деградації ізоляційної оливи: зниження напруги пробою...') because the common words 'зниження' and 'напруги' have high lexical overlap with oil breakdown tests. This pushes an irrelevant maintenance document above doc22 in BM25. In pure Dense search, doc22 is rank 1 because vector embedding accurately understands reactive power grid collapse."
   }

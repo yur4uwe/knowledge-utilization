@@ -2,12 +2,12 @@
   "fixed_window_overlap": {
     "strategy": "fixed_window_overlap",
     "total_chunks": 188,
-    "avg_chars": 234.8,
+    "avg_chars": 234.9,
     "recall@1": 0.5,
     "recall@3": 0.8,
     "recall@5": 0.9,
     "mrr": 0.653,
-    "build_time_sec": 3.45
+    "build_time_sec": 2.75
   },
   "structural_section": {
     "strategy": "structural_section",
@@ -17,7 +17,7 @@
     "recall@3": 0.9,
     "recall@5": 0.9,
     "mrr": 0.75,
-    "build_time_sec": 2.91
+    "build_time_sec": 2.41
   },
   "semantic_recursive": {
     "strategy": "semantic_recursive",
@@ -27,6 +27,6 @@
     "recall@3": 0.9,
     "recall@5": 0.9,
     "mrr": 0.733,
-    "build_time_sec": 3.02
+    "build_time_sec": 2.6
   }
 }
