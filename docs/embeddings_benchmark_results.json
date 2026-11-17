@@ -1,0 +1,62 @@
+{
+  "benchmark_summary": {
+    "Multilingual-E5-Small": {
+      "model_name": "intfloat/multilingual-e5-small",
+      "dimensions": 384,
+      "hnsw_M": 32,
+      "hnsw_efSearch": 64,
+      "hnsw_efConstruction": 64,
+      "build_time_sec": 2.71,
+      "recall@1": 0.95,
+      "recall@5": 1.0,
+      "mrr": 0.975,
+      "avg_latency_ms": 24.53,
+      "p95_latency_ms": 33.18
+    },
+    "Paraphrase-MiniLM-L12-v2": {
+      "model_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "dimensions": 384,
+      "hnsw_M": 32,
+      "hnsw_efSearch": 64,
+      "hnsw_efConstruction": 64,
+      "build_time_sec": 2.61,
+      "recall@1": 0.85,
+      "recall@5": 1.0,
+      "mrr": 0.902,
+      "avg_latency_ms": 25.17,
+      "p95_latency_ms": 33.25
+    }
+  },
+  "upsert_delete_verification": [
+    {
+      "chunk_id": "doc01_entsoe_frequency_c01_p1",
+      "status_deleted": true,
+      "status_upserted": true,
+      "verified_unique_token": "Оновлена інженерна специфікація захисту doc01_entsoe_frequency_c01_p1"
+    },
+    {
+      "chunk_id": "doc06_dga_standards_c02_p1",
+      "status_deleted": true,
+      "status_upserted": true,
+      "verified_unique_token": "Оновлена інженерна специфікація захисту doc06_dga_standards_c02_p1"
+    },
+    {
+      "chunk_id": "doc08_transformer_protection_c03_p1",
+      "status_deleted": true,
+      "status_upserted": true,
+      "verified_unique_token": "Оновлена інженерна специфікація захисту doc08_transformer_protection_c03_p1"
+    },
+    {
+      "chunk_id": "doc11_bess_frequency_response_c02_p1",
+      "status_deleted": true,
+      "status_upserted": true,
+      "verified_unique_token": "Оновлена інженерна специфікація захисту doc11_bess_frequency_response_c02_p1"
+    },
+    {
+      "chunk_id": "doc19_iec_61850_digital_substation_c03_p1",
+      "status_deleted": true,
+      "status_upserted": true,
+      "verified_unique_token": "Оновлена інженерна специфікація захисту doc19_iec_61850_digital_substation_c03_p1"
+    }
+  ]
+}

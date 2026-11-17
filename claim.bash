@@ -310,9 +310,10 @@ case "$action" in
         record[level]="${kvp_args["level"]:-V1}"
         record[status]="${kvp_args["status"]:-pending}"
 
-        biggest_id=$(grep -Eo "^$project_name-[0-9]+" $active_project | sort -V | tail -1)
+        biggest_id=$(grep -Eo "^$project_name-[0-9]+" "$active_project" | sort -V | tail -1)
         clean_id="${biggest_id##*-}"
-        next_idx=$((10#clean_id + 1))
+        clean_id="${clean_id:-0}"
+        next_idx=$((10#$clean_id + 1))
         record[id]=$(printf "%s-%02d" "$project_name" "$next_idx")
 
         format_csv record >> "$active_project"

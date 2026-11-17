@@ -162,3 +162,31 @@ uv run python src/verify_graph.py
 uv run pytest tests/eval_t2c.py -v
 ```
 
+---
+
+## Lab 10: Vector Storage and Semantic Search
+
+Reproducing Lab 10 deliverables from scratch:
+
+```bash
+# 1. Synchronize dependencies (FAISS, SentenceTransformers, Rank-BM25, PyTorch CPU)
+uv sync
+
+# 2. Generate and normalize domain corpus (>= 200 chunks, 30 documents)
+uv run python src/build_corpus.py
+
+# 3. Benchmark chunking strategies (Fixed window, Structural, Semantic Recursive)
+uv run python src/chunking.py
+
+# 4. Benchmark FAISS HNSW vector indexing, embeddings (E5 vs MiniLM), and verify dynamic upsert/delete
+uv run python src/index.py
+
+# 5. Execute hybrid search (BM25 + Dense + RRF k=60), metadata pre-filtering, and case studies
+uv run python src/hybrid.py
+
+# 6. Evaluate gold standard (40 queries across 4 categories), calculate Cohen's Kappa and IR metrics
+uv run python src/evaluate_gold.py
+
+# 7. Compile report to OpenDocument format (.odt)
+./reports/build.sh reports/labs/lw10.md reports/output/lw10.odt --overwrite
+```

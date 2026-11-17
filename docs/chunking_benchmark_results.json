@@ -1,0 +1,32 @@
+{
+  "fixed_window_overlap": {
+    "strategy": "fixed_window_overlap",
+    "total_chunks": 188,
+    "avg_chars": 234.9,
+    "recall@1": 0.5,
+    "recall@3": 0.8,
+    "recall@5": 0.9,
+    "mrr": 0.653,
+    "build_time_sec": 2.75
+  },
+  "structural_section": {
+    "strategy": "structural_section",
+    "total_chunks": 123,
+    "avg_chars": 294.3,
+    "recall@1": 0.6,
+    "recall@3": 0.9,
+    "recall@5": 0.9,
+    "mrr": 0.75,
+    "build_time_sec": 2.41
+  },
+  "semantic_recursive": {
+    "strategy": "semantic_recursive",
+    "total_chunks": 139,
+    "avg_chars": 260.3,
+    "recall@1": 0.6,
+    "recall@3": 0.9,
+    "recall@5": 0.9,
+    "mrr": 0.733,
+    "build_time_sec": 2.6
+  }
+}

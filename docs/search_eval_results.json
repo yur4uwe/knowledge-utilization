@@ -1,0 +1,52 @@
+{
+  "cohens_kappa": {
+    "judgments_count": 50,
+    "observed_agreement": 0.84,
+    "chance_agreement": 0.667,
+    "cohens_kappa": 0.519,
+    "contingency_matrix": {
+      "11": 6,
+      "10": 0,
+      "01": 8,
+      "00": 36
+    }
+  },
+  "evaluation_summary": {
+    "bm25": {
+      "name": "BM25 (Lexical Only)",
+      "recall@5": 0.676,
+      "recall@10": 0.75,
+      "mrr": 0.506,
+      "ndcg@10": 0.55,
+      "avg_latency_ms": 0.3,
+      "p95_latency_ms": 0.38
+    },
+    "dense": {
+      "name": "Dense (Multilingual-E5-Small)",
+      "recall@5": 0.544,
+      "recall@10": 0.574,
+      "mrr": 0.367,
+      "ndcg@10": 0.409,
+      "avg_latency_ms": 14.04,
+      "p95_latency_ms": 17.21
+    },
+    "hybrid_rrf": {
+      "name": "Hybrid RRF (k=60)",
+      "recall@5": 0.559,
+      "recall@10": 0.632,
+      "mrr": 0.447,
+      "ndcg@10": 0.481,
+      "avg_latency_ms": 14.74,
+      "p95_latency_ms": 18.12
+    },
+    "hybrid_rerank": {
+      "name": "Hybrid RRF + Cross-Encoder Rerank",
+      "recall@5": 0.235,
+      "recall@10": 0.441,
+      "mrr": 0.202,
+      "ndcg@10": 0.239,
+      "avg_latency_ms": 1052.68,
+      "p95_latency_ms": 1184.85
+    }
+  }
+}
