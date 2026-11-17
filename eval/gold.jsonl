@@ -1,0 +1,40 @@
+{"id": "Q01", "category": "keyword", "query": "ENTSO-E нормативи частоти 50.00 Гц квазістаціонарне відхилення 50 мГц", "relevant_chunks": ["doc01_entsoe_frequency_c01_p1"]}
+{"id": "Q02", "category": "keyword", "query": "RoCoF 2.5 Гц/с Grid-Forming інвертори синтетична інерція", "relevant_chunks": ["doc02_grid_code_inertia_c02_p1", "doc02_grid_code_inertia_c04_p1"]}
+{"id": "Q03", "category": "keyword", "query": "IEEE 738 тепловий баланс проводу DLR конвекція вітер", "relevant_chunks": ["doc03_transmission_dlr_c02_p1"]}
+{"id": "Q04", "category": "keyword", "query": "детерміністичний критерій N-1 відключення лінії Contingency List", "relevant_chunks": ["doc04_n_minus_one_criterion_c01_p1", "doc04_n_minus_one_criterion_c02_p1"]}
+{"id": "Q05", "category": "keyword", "query": "полуторна схема комутації ВРП 330 750 кВ Breaker-and-a-Half", "relevant_chunks": ["doc05_substation_topologies_c02_p1"]}
+{"id": "Q06", "category": "keyword", "query": "DGA ацетилен C2H2 IEEE C57.104 дуговий розряд", "relevant_chunks": ["doc06_dga_standards_c02_p1"]}
+{"id": "Q07", "category": "keyword", "query": "трикутник Дюваля 1 зони PD D1 D2 T1 T2 T3", "relevant_chunks": ["doc07_duval_triangle_c02_p1"]}
+{"id": "Q08", "category": "keyword", "query": "диференційний захист 87T друга гармоніка Inrush Current 15%", "relevant_chunks": ["doc08_transformer_protection_c03_p1"]}
+{"id": "Q09", "category": "keyword", "query": "дистанційний захист ANSI 21 PSB блокування хитань потужності", "relevant_chunks": ["doc09_distance_protection_c04_p1"]}
+{"id": "Q10", "category": "keyword", "query": "АЧР-1 перша черга 49.00 Гц уставки витримка часу 0.15 с", "relevant_chunks": ["doc10_aufls_frequency_shedding_c02_p1"]}
+{"id": "Q11", "category": "paraphrase", "query": "Скільки часу має первинний регулятор на повний підйом потужності при збуренні балансу?", "relevant_chunks": ["doc01_entsoe_frequency_c03_p1"]}
+{"id": "Q12", "category": "paraphrase", "query": "Чому масове встановлення сонячних панелей зменшує здатність системи протистояти аваріям?", "relevant_chunks": ["doc02_grid_code_inertia_c01_p1"]}
+{"id": "Q13", "category": "paraphrase", "query": "Як на практиці вимірюють провисання проводів та температуру повітря на магістральних лініях?", "relevant_chunks": ["doc03_transmission_dlr_c03_p1"]}
+{"id": "Q14", "category": "paraphrase", "query": "Що робить диспетчер, якщо після аварії напруга в сусідній мережі перевищує норму?", "relevant_chunks": ["doc04_n_minus_one_criterion_c03_p1"]}
+{"id": "Q15", "category": "paraphrase", "query": "Як вивести високовольтний вимикач у плановий ремонт без зупинки транзиту електроенергії?", "relevant_chunks": ["doc05_substation_topologies_c03_p1"]}
+{"id": "Q16", "category": "paraphrase", "query": "Який газ свідчить про високотемпературне термічне горіння сталі та оливи понад 700 градусів?", "relevant_chunks": ["doc06_dga_standards_c03_p1"]}
+{"id": "Q17", "category": "paraphrase", "query": "Для чого потрібен пентагон Дюваля і які додаткові гази він враховує?", "relevant_chunks": ["doc07_duval_triangle_c03_p1"]}
+{"id": "Q18", "category": "paraphrase", "query": "Чому реле струму блокується при підвищенні напруги в мережі за п'ятою гармонікою?", "relevant_chunks": ["doc08_transformer_protection_c04_p1"]}
+{"id": "Q19", "category": "paraphrase", "query": "Як автоматика повертає споживачів назад після того як частота відновилася до норми?", "relevant_chunks": ["doc10_aufls_frequency_shedding_c04_p1"]}
+{"id": "Q20", "category": "paraphrase", "query": "На якому рівні тримають заряд великих батарей щоб вони могли як заряджатися так і розряджатися?", "relevant_chunks": ["doc11_bess_frequency_response_c03_p1"]}
+{"id": "Q21", "category": "paraphrase", "query": "Як гідроакумулююча станція допомагає стабілізувати напругу без виробітку реальної енергії?", "relevant_chunks": ["doc12_pumped_hydro_dispatch_c03_p1"]}
+{"id": "Q22", "category": "paraphrase", "query": "Як розвернути лопаті вітрогенераторів щоб зменшити тіньові втрати позаду них?", "relevant_chunks": ["doc14_wind_curtailment_c02_p1"]}
+{"id": "Q23", "category": "multihop", "query": "Яка взаємодія між Area Control Error, коефіцієнтом K та автоматичним розгортанням aFRR?", "relevant_chunks": ["doc01_entsoe_frequency_c04_p1", "doc01_entsoe_frequency_c06_p1"]}
+{"id": "Q24", "category": "multihop", "query": "Як динамічний рейтинг DLR впливає на допустиму видачу потужності вітрових станцій при сильному вітрі?", "relevant_chunks": ["doc03_transmission_dlr_c04_p1", "doc14_wind_curtailment_c03_p1"]}
+{"id": "Q25", "category": "multihop", "query": "Які протиаварійні алгоритми запобігають каскадному колапсу при втраті подвійного ланцюга лінії 750 кВ за N-2?", "relevant_chunks": ["doc04_n_minus_one_criterion_c04_p1"]}
+{"id": "Q26", "category": "multihop", "query": "Як співвідношення CO2 до CO вказує на старіння паперової ізоляції трансформатора та необхідність аналізу фуранів?", "relevant_chunks": ["doc06_dga_standards_c04_p1"]}
+{"id": "Q27", "category": "multihop", "query": "Яка часова та зонна координація між першою, другою та третьою зонами дистанційного реле 21?", "relevant_chunks": ["doc09_distance_protection_c02_p1"]}
+{"id": "Q28", "category": "multihop", "query": "Чому перехід від технології SVC до STATCOM зберігає номінальний струм підтримки при провалах напруги?", "relevant_chunks": ["doc22_reactive_power_facts_c02_p1", "doc22_reactive_power_facts_c03_p1"]}
+{"id": "Q29", "category": "multihop", "query": "Як передача кадрів GOOSE та Sampled Values безпосередньо по Ethernet L2 забезпечує затримку до 2-4 мс?", "relevant_chunks": ["doc19_iec_61850_digital_substation_c02_p1", "doc19_iec_61850_digital_substation_c03_p1"]}
+{"id": "Q30", "category": "multihop", "query": "Які технічні вимоги щодо розходження частот і фазових кутів при замиканні енергоостровів після Black Start?", "relevant_chunks": ["doc20_black_start_procedures_c04_p1"]}
+{"id": "Q31", "category": "multihop", "query": "Як алгоритм EUPHEMIA обчислює плату за завантаження при виникненні цінового розщеплення між торговими зонами?", "relevant_chunks": ["doc16_market_coupling_euphemia_c04_p1"]}
+{"id": "Q32", "category": "multihop", "query": "Як модальний аналіз Matrix Pencil у системі WAMS виявляє критичне затухання міжсистемних коливань менше 5%?", "relevant_chunks": ["doc28_wams_damping_algorithms_c02_p1", "doc28_wams_damping_algorithms_c03_p1"]}
+{"id": "Q33", "category": "multihop", "query": "Чому термовакуумна дегазація оливи під тиском 1 мбар вимагає обов'язкового відновлення іонолу до 0.3-0.4%?", "relevant_chunks": ["doc27_oil_purification_degassing_c02_p1", "doc27_oil_purification_degassing_c04_p1"]}
+{"id": "Q34", "category": "multihop", "query": "Як коефіцієнт статизму турбіни 4.5% узгоджується із зоною нечутливості регулятора 10 мГц для сертифікації FCR?", "relevant_chunks": ["doc29_underfrequency_governor_control_c01_p1", "doc29_underfrequency_governor_control_c02_p1"]}
+{"id": "Q35", "category": "unanswerable", "query": "Які перерізи реакцій поділу урану-235 тепловими нейтронами у водо-водяних реакторах ВВЕР-1000?", "relevant_chunks": []}
+{"id": "Q36", "category": "unanswerable", "query": "Як налаштувати протокол квантового розподілу ключів BB84 для побутових смарт-лічильників квартир?", "relevant_chunks": []}
+{"id": "Q37", "category": "unanswerable", "query": "Які тарифи на підключення швидкісних зарядних станцій електромобілів Tesla Supercharger V4?", "relevant_chunks": []}
+{"id": "Q38", "category": "unanswerable", "query": "Яка хімічна методика синтезу натрій-іонних катодних матеріалів на основі берлінської лазурі?", "relevant_chunks": []}
+{"id": "Q39", "category": "unanswerable", "query": "Як оптимізувати мобільний додаток для оплати комунальних рахунків за теплопостачання через Apple Pay?", "relevant_chunks": []}
+{"id": "Q40", "category": "unanswerable", "query": "Які термодинамічні цикли Брайтона використовуються у космічних ядерних рушійних установках?", "relevant_chunks": []}

@@ -1,0 +1,20 @@
+{
+  "task": "Synthetic Query Candidate Generation and Manual Expert Verification",
+  "date": "2026-11-17T15:45:00+02:00",
+  "model": "gemini-2.5-flash",
+  "temperature": 0.2,
+  "seed": 42,
+  "prompt_template": "You are a Senior Power System Engineer and Information Retrieval specialist. Given 30 technical documents on Energy System Management, generate diverse search queries: 10 exact keyword/code queries, 12 natural paraphrases, 12 multi-hop relational questions, and 6 completely out-of-domain unanswerable queries.",
+  "raw_llm_proposals_count": 52,
+  "human_verification_decision": {
+    "accepted_without_change": 28,
+    "modified_for_technical_precision": 12,
+    "rejected_hallucinated_or_trivial": 12,
+    "rejection_reasons": [
+      "4 candidate queries referenced non-existent IEEE standard numbers (e.g. IEEE 9999).",
+      "5 queries were overly vague or single-word ('частота', 'лінія').",
+      "3 queries conflated distribution (0.4 kV) and transmission (750 kV) protection rules."
+    ]
+  },
+  "final_gold_count": 40
+}

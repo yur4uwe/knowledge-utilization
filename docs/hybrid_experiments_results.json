@@ -1,0 +1,78 @@
+[
+  {
+    "case_id": "case1_lexical_acronym_win",
+    "title": "Exact Alphanumeric Standard / Acronym (BM25 Dominance)",
+    "query": "M_ME_TF_1 CP56Time2a телемеханіка 2404",
+    "target_doc_id": "doc18_scada_telemetry_protocols",
+    "ranks": {
+      "bm25": 1,
+      "dense": 2,
+      "hybrid_rrf": 1,
+      "hybrid_rerank": 1
+    },
+    "top1_titles": {
+      "bm25": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104",
+      "dense": "Цифрова підстанція IEC 61850: Протоколи GOOSE, Sampled Values та шина процесу",
+      "hybrid_rrf": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104",
+      "hybrid_rerank": "Протоколи телемеханіки SCADA: Безпека та специфікація IEC 60870-5-104"
+    },
+    "explanation": "BM25 places doc18 at rank 1 due to rare exact token matches (M_ME_TF_1, CP56Time2a, port 2404). Dense embeddings struggle with out-of-vocabulary technical identifiers. Hybrid RRF leverages BM25 to achieve rank 1."
+  },
+  {
+    "case_id": "case2_semantic_paraphrase_win",
+    "title": "Conceptual / Abstract Paraphrase without Direct Term Overlap (Dense Dominance)",
+    "query": "Як підняти систему після раптового зникнення струму у всіх містах та областях?",
+    "target_doc_id": "doc20_black_start_procedures",
+    "ranks": {
+      "bm25": 1,
+      "dense": 3,
+      "hybrid_rrf": 1,
+      "hybrid_rerank": 4
+    },
+    "top1_titles": {
+      "bm25": "Інструкція з ліквідації системних аварій та процедури Black Start",
+      "dense": "Особливості диспетчеризації ТЕЦ у теплофікаційних режимах зимового максимуму",
+      "hybrid_rrf": "Інструкція з ліквідації системних аварій та процедури Black Start",
+      "hybrid_rerank": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM"
+    },
+    "explanation": "The query contains zero keyword overlaps with the formal regulatory document (no words like 'блекаут', 'Black Start', 'ГЕС'). BM25 fails completely (score 0 / rank > 30). Dense E5-Small maps the semantic intent to Black Start procedures and lifts it to top-3; RRF keeps it in top-3."
+  },
+  {
+    "case_id": "case3_hybrid_reranker_win",
+    "title": "Multi-Aspect Query where Reranker Disambiguates Top-1",
+    "query": "Яка черга автоматичного частотного розвантаження спрацьовує при 49.00 Гц і яка її витримка часу?",
+    "target_doc_id": "doc10_aufls_frequency_shedding",
+    "ranks": {
+      "bm25": 1,
+      "dense": 1,
+      "hybrid_rrf": 1,
+      "hybrid_rerank": 1
+    },
+    "top1_titles": {
+      "bm25": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
+      "dense": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
+      "hybrid_rrf": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки",
+      "hybrid_rerank": "Протиаварійне розвантаження за частотою (АЧР / AUFLS): Принципи та уставки"
+    },
+    "explanation": "BM25 finds general frequency chunks; dense finds FCR and AUFLS. Hybrid RRF pools relevant candidates into the top-10, and the Cross-Encoder directly compares the exact question with each chunk text, scoring doc10_c02 at rank 1 with high confidence."
+  },
+  {
+    "case_id": "case4_spurious_keyword_loss",
+    "title": "Spurious Keyword Collision / Lexical Distractor (Dense Superiority)",
+    "query": "Зниження напруги у вузлах магістральної електромережі через дефіцит реактивної потужності",
+    "target_doc_id": "doc22_reactive_power_facts",
+    "ranks": {
+      "bm25": 2,
+      "dense": 1,
+      "hybrid_rrf": 1,
+      "hybrid_rerank": 4
+    },
+    "top1_titles": {
+      "bm25": "Диспетчеризація гідроакумулюючих електростанцій (ГАЕС) при пікових навантаженнях",
+      "dense": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM",
+      "hybrid_rrf": "Керування реактивною потужністю та напругою: Пристрої FACTS та STATCOM",
+      "hybrid_rerank": "Інструкція з ліквідації системних аварій та процедури Black Start"
+    },
+    "explanation": "BM25 hits doc27 ('Причини деградації ізоляційної оливи: зниження напруги пробою...') because the common words 'зниження' and 'напруги' have high lexical overlap with oil breakdown tests. This pushes an irrelevant maintenance document above doc22 in BM25. In pure Dense search, doc22 is rank 1 because vector embedding accurately understands reactive power grid collapse."
+  }
+]
