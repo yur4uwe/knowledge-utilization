@@ -282,7 +282,10 @@ def run_evaluation():
         print(f"\n[Failure Case {i}] ID: {fail['id']} ({fail['type']})")
         print(f"  Attempted SQL: {fail['sql']}")
         print(f"  Diagnosis:     {fail['reason']}")
-        print(f"  Mitigation:    AST structural inspection intercepted and halted query prior to database engine execution.")
+        if fail['type'] == "AST Security Block":
+            print(f"  Mitigation:    AST structural inspection intercepted and halted query prior to database engine execution.")
+        else:
+            print(f"  Mitigation:    DuckDB catalog validation intercepted schema hallucination during query binding.")
 
 if __name__ == "__main__":
     run_evaluation()

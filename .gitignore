@@ -22,4 +22,4 @@ __pycache__/
 local/
 data_*/
 logs/
-*.duckdb
+*.duckdb*

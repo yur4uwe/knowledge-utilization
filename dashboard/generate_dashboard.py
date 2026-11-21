@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Dashboard Generator (Lab 12, Result 5).
 Executes analytical queries for the 5 core Business Questions (BQ1 - BQ5),
@@ -7,9 +6,11 @@ and builds an integrated HTML reporting dashboard.
 """
 
 import os
+
 import duckdb
 import matplotlib
-matplotlib.use("Agg") # Non-interactive headless backend
+
+matplotlib.use("Agg")  # Non-interactive headless backend
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -17,19 +18,23 @@ DB_PATH = "data/energy_hub_olap.duckdb"
 PLOTS_DIR = "dashboard/plots"
 HTML_PATH = "dashboard/index.html"
 
+
 def ensure_dirs():
     os.makedirs(PLOTS_DIR, exist_ok=True)
 
+
 def generate_plots(con: duckdb.DuckDBPyConnection):
-    plt.rcParams.update({
-        "font.family": "sans-serif",
-        "font.size": 10,
-        "axes.titlesize": 12,
-        "axes.labelsize": 10,
-        "xtick.labelsize": 9,
-        "ytick.labelsize": 9,
-        "figure.autolayout": True
-    })
+    plt.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.size": 10,
+            "axes.titlesize": 12,
+            "axes.labelsize": 10,
+            "xtick.labelsize": 9,
+            "ytick.labelsize": 9,
+            "figure.autolayout": True,
+        }
+    )
 
     # -------------------------------------------------------------
     # Plot 1 (BQ1): Generation & Net Imbalance by Taxonomy Class
@@ -46,9 +51,15 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
         ORDER BY actual_gwh DESC;
     """).df()
 
-    fig, ax1 = plt.subplots(figsize=(8, 4.5), dpi=150)
+    _, ax1 = plt.subplots(figsize=(8, 4.5), dpi=150)
     x = np.arange(len(df1))
-    bars = ax1.bar(x, df1["actual_gwh"], color="#1f77b4", width=0.5, label="Actual Generation (GWh)")
+    bars = ax1.bar(
+        x,
+        df1["actual_gwh"],
+        color="#1f77b4",
+        width=0.5,
+        label="Actual Generation (GWh)",
+    )
     ax1.set_ylabel("Actual Generation (GWh)", color="#1f77b4")
     ax1.set_xticks(x)
     ax1.set_xticklabels(df1["class_name"], rotation=15, ha="right")
@@ -57,11 +68,25 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
     # Annotate bars
     for bar in bars:
         h = bar.get_height()
-        ax1.annotate(f"{h:,.0f}", xy=(bar.get_x() + bar.get_width() / 2, h),
-                     xytext=(0, 3), textcoords="offset points", ha="center", va="bottom", fontsize=8)
+        ax1.annotate(
+            f"{h:,.0f}",
+            xy=(bar.get_x() + bar.get_width() / 2, h),
+            xytext=(0, 3),
+            textcoords="offset points",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+        )
 
     ax2 = ax1.twinx()
-    ax2.plot(x, df1["imbalance_mwh"], color="#d62728", marker="o", linewidth=2, label="Net Imbalance (MWh)")
+    ax2.plot(
+        x,
+        df1["imbalance_mwh"],
+        color="#d62728",
+        marker="o",
+        linewidth=2,
+        label="Net Imbalance (MWh)",
+    )
     ax2.set_ylabel("Net Imbalance (MWh)", color="#d62728")
     ax2.axhline(0, color="gray", linestyle=":", alpha=0.7)
 
@@ -88,18 +113,34 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
         ORDER BY tm.tariff_zone, t.class_name;
     """).df()
 
-    fig, ax = plt.subplots(figsize=(8, 4.5), dpi=150)
+    _, ax = plt.subplots(figsize=(8, 4.5), dpi=150)
     zones = ["NIGHT_OFFPEAK", "DAY_SHOULDER", "EVENING_PEAK"]
-    solar_cf = [df2[(df2["tariff_zone"] == z) & (df2["class_name"] == "SolarPowerPlant")]["avg_cf"].values[0] for z in zones]
-    wind_cf = [df2[(df2["tariff_zone"] == z) & (df2["class_name"] == "WindPowerPlant")]["avg_cf"].values[0] for z in zones]
+    solar_cf = [
+        df2[(df2["tariff_zone"] == z) & (df2["class_name"] == "SolarPowerPlant")][
+            "avg_cf"
+        ].values[0]
+        for z in zones
+    ]
+    wind_cf = [
+        df2[(df2["tariff_zone"] == z) & (df2["class_name"] == "WindPowerPlant")][
+            "avg_cf"
+        ].values[0]
+        for z in zones
+    ]
 
     width = 0.35
     x = np.arange(len(zones))
-    ax.bar(x - width/2, solar_cf, width, label="Solar (КВВП %)", color="#ff7f0e")
-    ax.bar(x + width/2, wind_cf, width, label="Wind (КВВП %)", color="#2ca02c")
+    ax.bar(x - width / 2, solar_cf, width, label="Solar (КВВП %)", color="#ff7f0e")
+    ax.bar(x + width / 2, wind_cf, width, label="Wind (КВВП %)", color="#2ca02c")
 
     ax.set_xticks(x)
-    ax.set_xticklabels(["Night Off-Peak\n(23:00-06:59)", "Day Shoulder\n(07:00-16:59)", "Evening Peak\n(17:00-20:59)"])
+    ax.set_xticklabels(
+        [
+            "Night Off-Peak\n(23:00-06:59)",
+            "Day Shoulder\n(07:00-16:59)",
+            "Evening Peak\n(17:00-20:59)",
+        ]
+    )
     ax.set_ylabel("Average Capacity Factor (КВВП %)")
     ax.set_title("BQ2: VRE Capacity Factor Across Diurnal Tariff Zones")
     ax.legend()
@@ -126,7 +167,7 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
         ORDER BY gen_gwh DESC;
     """).df()
 
-    fig, ax1 = plt.subplots(figsize=(8, 4.5), dpi=150)
+    _, ax1 = plt.subplots(figsize=(8, 4.5), dpi=150)
     x = np.arange(len(df3))
     ax1.bar(x, df3["gen_gwh"], color="#3b528b", width=0.45, label="Generation (GWh)")
     ax1.set_ylabel("Total Generation (GWh)", color="#3b528b")
@@ -135,7 +176,14 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
 
     ax2 = ax1.twinx()
-    ax2.plot(x, df3["avg_reserve_mw"], color="#5ec962", marker="s", linewidth=2.5, label="Avg Reserve (MW)")
+    ax2.plot(
+        x,
+        df3["avg_reserve_mw"],
+        color="#5ec962",
+        marker="s",
+        linewidth=2.5,
+        label="Avg Reserve (MW)",
+    )
     ax2.set_ylabel("Available Operating Reserve (MW)", color="#5ec962")
 
     plt.title("BQ3: Regional Generation (GWh) vs. Available Reserve Margin (MW)")
@@ -160,18 +208,42 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
         ORDER BY tm.hour;
     """).df()
 
-    fig, ax1 = plt.subplots(figsize=(9, 4.5), dpi=150)
+    _, ax1 = plt.subplots(figsize=(9, 4.5), dpi=150)
     hours = df4["hour"]
-    ax1.plot(hours, df4["avg_freq_hz"], color="#b2182b", linewidth=2, marker="o", markersize=4, label="Grid Frequency (Hz)")
-    ax1.axhline(50.00, color="black", linestyle="--", alpha=0.5, label="Nominal (50.00 Hz)")
+    ax1.plot(
+        hours,
+        df4["avg_freq_hz"],
+        color="#b2182b",
+        linewidth=2,
+        marker="o",
+        markersize=4,
+        label="Grid Frequency (Hz)",
+    )
+    ax1.axhline(
+        50.00, color="black", linestyle="--", alpha=0.5, label="Nominal (50.00 Hz)"
+    )
     ax1.set_ylabel("Synchronous Frequency (Hz)", color="#b2182b")
     ax1.set_xlabel("Hour of Day (00:00 - 23:00)")
     ax1.set_xticks(np.arange(0, 24, 2))
     ax1.grid(True, linestyle="--", alpha=0.4)
 
     ax2 = ax1.twinx()
-    ax2.bar(hours - 0.2, df4["psps_mwh"], width=0.4, color="#2166ac", alpha=0.7, label="Dniester PSPS (MWh)")
-    ax2.bar(hours + 0.2, df4["hydro_mwh"], width=0.4, color="#4393c3", alpha=0.7, label="Hydro HPP (MWh)")
+    ax2.bar(
+        hours - 0.2,
+        df4["psps_mwh"],
+        width=0.4,
+        color="#2166ac",
+        alpha=0.7,
+        label="Dniester PSPS (MWh)",
+    )
+    ax2.bar(
+        hours + 0.2,
+        df4["hydro_mwh"],
+        width=0.4,
+        color="#4393c3",
+        alpha=0.7,
+        label="Hydro HPP (MWh)",
+    )
     ax2.set_ylabel("Hydro & Storage Dispatch (MWh)", color="#2166ac")
 
     plt.title("BQ4: 24-Hour Synchronous Frequency Profile & Fast Hydro/PSPS Dispatch")
@@ -212,17 +284,32 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
         ORDER BY abs_cost_k_eur DESC;
     """).df()
 
-    fig, ax1 = plt.subplots(figsize=(9, 4.8), dpi=150)
+    _, ax1 = plt.subplots(figsize=(9, 4.8), dpi=150)
     x = np.arange(len(df5))
-    ax1.bar(x, df5["abs_cost_k_eur"], color="#4575b4", width=0.6, label="Settlement Cost (k EUR)")
+    ax1.bar(
+        x,
+        df5["abs_cost_k_eur"],
+        color="#4575b4",
+        width=0.6,
+        label="Settlement Cost (k EUR)",
+    )
     ax1.set_ylabel("Penalty Volume (k EUR)", color="#4575b4")
     ax1.set_xticks(x)
     ax1.set_xticklabels(df5["asset_name"], rotation=30, ha="right", fontsize=8)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
 
     ax2 = ax1.twinx()
-    ax2.plot(x, df5["cum_share_pct"], color="#d73027", marker="D", linewidth=2, label="Cumulative Share %")
-    ax2.axhline(80.0, color="#d73027", linestyle="--", alpha=0.7, label="80% Pareto Threshold")
+    ax2.plot(
+        x,
+        df5["cum_share_pct"],
+        color="#d73027",
+        marker="D",
+        linewidth=2,
+        label="Cumulative Share %",
+    )
+    ax2.axhline(
+        80.0, color="#d73027", linestyle="--", alpha=0.7, label="80% Pareto Threshold"
+    )
     ax2.set_ylabel("Cumulative Share (%)", color="#d73027")
     ax2.set_ylim(0, 105)
 
@@ -235,6 +322,7 @@ def generate_plots(con: duckdb.DuckDBPyConnection):
     plt.savefig(p5_path)
     plt.close()
     print(f"Generated Plot 5: {p5_path}")
+
 
 def build_html_dashboard():
     html_content = """<!DOCTYPE html>
@@ -373,6 +461,7 @@ def build_html_dashboard():
         f.write(html_content)
     print(f"Generated HTML Dashboard: {HTML_PATH}")
 
+
 def main():
     ensure_dirs()
     con = duckdb.connect(DB_PATH, read_only=True)
@@ -381,6 +470,7 @@ def main():
         build_html_dashboard()
     finally:
         con.close()
+
 
 if __name__ == "__main__":
     main()
