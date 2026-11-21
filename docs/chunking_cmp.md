@@ -4,7 +4,7 @@
 
 The goal of this benchmark is to evaluate the influence of text segmentation strategies on retrieval effectiveness in the domain of **Energy System Management**. 
 
-Three strategies were implemented in `src/chunking.py`:
+Three strategies were implemented in `src/retrieval/chunking.py`:
 1. **Fixed-Window Chunking with Overlap (`fixed_window_overlap`)**: Text is sliced into contiguous character windows of size $L=250$ with an overlap step of $O=50$ characters, disregarding sentence and structural boundaries.
 2. **Structural / Section Chunking (`structural_section`)**: Documents are partitioned strictly along structural sections defined by engineering headers, keeping complete thematic units intact.
 3. **Semantic / Hierarchical Recursive Chunking (`semantic_recursive`)**: Documents are first parsed by structural sections, and sections exceeding 320 characters are recursively split at natural sentence delimiters (`[.!?]`), maintaining complete thoughts without character fragmentation.
@@ -19,7 +19,7 @@ Three strategies were implemented in `src/chunking.py`:
 
 ## 2. Quantitative Evaluation Results
 
-The empirical measurements obtained from `src/chunking.py` and logged in `docs/chunking_benchmark_results.json` are summarized below:
+The empirical measurements obtained from `src/retrieval/chunking.py` and logged in `docs/chunking_benchmark_results.json` are summarized below:
 
 | Strategy | Total Chunks | Avg Length (chars) | Recall@1 | Recall@3 | Recall@5 | MRR | Index Build Time (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |

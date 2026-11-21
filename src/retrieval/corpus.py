@@ -148,6 +148,9 @@ def build_corpus_and_chunks(kb_dir: Path, output_file: Path) -> list[dict[str, A
     return chunks
 
 
+build_corpus = build_corpus_and_chunks
+
+
 if __name__ == "__main__":
     kb_directory = Path("kb")
     out_path = Path("data/corpus.jsonl")

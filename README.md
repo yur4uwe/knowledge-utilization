@@ -134,29 +134,29 @@ docker run -d --name neo4j-lab09 \
 ### 2. Pipeline Scripts in Repository
 | Script Path | Description | Output Artifacts |
 | :--- | :--- | :--- |
-| `src/generate_graph_data.py` | Extracts all 26 entities from `data/kb.ttl` and supplements with Ukrainian grid topology | `data/nodes.csv`, `data/relationships.csv` |
-| `src/run_import.py` | Applies constraints & indexes, imports data idempotently via `MERGE`, tests violation | Database state, constraint validation test |
-| `src/run_queries.py` | Executes all 10 Cypher queries (CQ1–CQ8 + 2 Impact Analysis queries) | `docs/cypher_execution_results.json` |
-| `src/run_gds.py` | Runs GDS PageRank & Louvain, writes properties to nodes, profiles queries | `docs/gds_profile_data.json` |
-| `src/verify_graph.py` | Health check utility: verifies connection, counts, constraints, indexes, GDS properties | CLI verification report |
+| `src/graph/generate_data.py` | Extracts all 26 entities from `data/kb.ttl` and supplements with Ukrainian grid topology | `data/nodes.csv`, `data/relationships.csv` |
+| `src/graph/run_import.py` | Applies constraints & indexes, imports data idempotently via `MERGE`, tests violation | Database state, constraint validation test |
+| `src/graph/run_queries.py` | Executes all 10 Cypher queries (CQ1–CQ8 + 2 Impact Analysis queries) | `docs/cypher_execution_results.json` |
+| `src/graph/run_gds.py` | Runs GDS PageRank & Louvain, writes properties to nodes, profiles queries | `docs/gds_profile_data.json` |
+| `src/graph/verify_graph.py` | Health check utility: verifies connection, counts, constraints, indexes, GDS properties | CLI verification report |
 | `tests/eval_t2c.py` | Evaluates Text-to-Cypher pipeline with read-only, schema, and limit guardrails | `docs/t2c_eval_summary.json` |
 
 ### 3. Execution Commands
 ```bash
 # Generate normalized CSV datasets from ontology:
-uv run python src/generate_graph_data.py
+uv run python src/graph/generate_data.py
 
 # Import into Neo4j and verify constraints & idempotency:
-uv run python src/run_import.py
+uv run python src/graph/run_import.py
 
 # Execute analytical Cypher queries to competency questions:
-uv run python src/run_queries.py
+uv run python src/graph/run_queries.py
 
 # Execute Graph Data Science algorithms (PageRank, Louvain) & profiling:
-uv run python src/run_gds.py
+uv run python src/graph/run_gds.py
 
 # Run health check and graph integrity verification:
-uv run python src/verify_graph.py
+uv run python src/graph/verify_graph.py
 
 # Run Text-to-Cypher test suite:
 uv run pytest tests/eval_t2c.py -v
@@ -173,19 +173,19 @@ Reproducing Lab 10 deliverables from scratch:
 uv sync
 
 # 2. Generate and normalize domain corpus (>= 200 chunks, 30 documents)
-uv run python src/build_corpus.py
+uv run python src/retrieval/corpus.py
 
 # 3. Benchmark chunking strategies (Fixed window, Structural, Semantic Recursive)
-uv run python src/chunking.py
+uv run python src/retrieval/chunking.py
 
 # 4. Benchmark FAISS HNSW vector indexing, embeddings (E5 vs MiniLM), and verify dynamic upsert/delete
-uv run python src/index.py
+uv run python src/retrieval/index.py
 
 # 5. Execute hybrid search (BM25 + Dense + RRF k=60), metadata pre-filtering, and case studies
-uv run python src/hybrid.py
+uv run python src/retrieval/hybrid.py
 
 # 6. Evaluate gold standard (40 queries across 4 categories), calculate Cohen's Kappa and IR metrics
-uv run python src/evaluate_gold.py
+uv run python src/evaluation/evaluate_gold.py
 
 # 7. Compile report to OpenDocument format (.odt)
 ./reports/build.sh reports/labs/lw10.md reports/output/lw10.odt --overwrite

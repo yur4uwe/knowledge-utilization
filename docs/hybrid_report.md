@@ -2,7 +2,7 @@
 
 ## 1. Hybrid Search Architecture and Pipeline
 
-To address the limitations of standalone keyword matching and purely semantic vector spaces, a hybrid retrieval system was designed and verified in `src/hybrid.py`.
+To address the limitations of standalone keyword matching and purely semantic vector spaces, a hybrid retrieval system was designed and verified in `src/retrieval/hybrid.py`.
 
 ```mermaid
 flowchart TD
@@ -39,7 +39,7 @@ The pre-filtering subsystem enforces strict operational data governance by const
 
 ## 3. Case Studies: Qualitative Performance Analysis
 
-Four real-world industrial retrieval scenarios were evaluated in `src/hybrid.py` to compare BM25, Dense, Hybrid RRF, and Cross-Encoder Reranking:
+Four real-world industrial retrieval scenarios were evaluated in `src/retrieval/hybrid.py` to compare BM25, Dense, Hybrid RRF, and Cross-Encoder Reranking:
 
 ### Case 1 (Hybrid Win): Exact Alphanumeric Identifier & Protocol Profile
 - **Query**: `"M_ME_TF_1 CP56Time2a телемеханіка 2404"`

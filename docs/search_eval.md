@@ -39,7 +39,7 @@ The score $\kappa = 0.519$ falls within the **Moderate to Substantial Agreement*
 
 ## 3. Systematic Benchmarking of 4 Retrieval Configurations
 
-Retrieval quality and execution speed were evaluated across all answerable benchmark queries in `src/evaluate_gold.py`. Results are logged in `docs/search_eval_results.json`:
+Retrieval quality and execution speed were evaluated across all answerable benchmark queries in `src/evaluation/evaluate_gold.py`. Results are logged in `docs/search_eval_results.json`:
 
 | Retrieval Pipeline Configuration | Recall@5 | Recall@10 | MRR | nDCG@10 | Mean Latency (ms) | p95 Latency (ms) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |

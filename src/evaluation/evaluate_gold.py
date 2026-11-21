@@ -22,8 +22,8 @@ from typing import Any, Final, Literal, NamedTuple
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.hybrid import HybridSearchEngine
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from src.retrieval.hybrid import HybridSearchEngine
 
 GOLD_QUERIES = [
     # Category 1: Keywords / Codes / Alphanumeric Standards (10 queries)

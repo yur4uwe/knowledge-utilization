@@ -58,7 +58,7 @@ Each line in `data/corpus.jsonl` conforms to the canonical JSONL schema:
 
 ## 4. Text Normalization and Noise Reduction Pipeline
 
-The preprocessing pipeline implemented in `src/build_corpus.py` enforces deterministic cleaning steps:
+The preprocessing pipeline implemented in `src/retrieval/corpus.py` enforces deterministic cleaning steps:
 
 1. **Markup and Tag Stripping**: Regular expressions remove residual HTML, XML, Markdown anchors, and image tags.
 2. **Typography & Unicode Normalization**:

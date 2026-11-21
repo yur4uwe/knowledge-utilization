@@ -19,8 +19,8 @@ import faiss
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.build_corpus import clean_text, load_all_kb_documents
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from src.retrieval.corpus import clean_text, load_all_kb_documents
 
 
 class BaseChunker:

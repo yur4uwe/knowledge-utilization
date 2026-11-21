@@ -10,8 +10,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from src.graph_context import GraphContextExtractor
-from src.hybrid import HybridSearchEngine
+from src.graph.extractor import GraphContextExtractor
+from src.retrieval.hybrid import HybridSearchEngine
 from src.rag.citations import extract_citations, validate_citations
 from src.rag.client import LLMClient
 from src.rag.constants import (

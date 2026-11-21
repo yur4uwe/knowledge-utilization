@@ -46,7 +46,7 @@ Both models generate identical 384-dimensional dense vectors, yielding identical
 ### 4.1 Industrial HNSW Constraint and Solution Architecture
 In the FAISS implementation, graph nodes in `IndexHNSWFlat` do not support in-place edge deletion (`remove_ids` is unimplemented because dynamic graph edge rewiring on arbitrary node removal is computationally intractable).
 
-To address this requirement without complete index recomputation, `VectorIndexManager` in `src/index.py` implements a **tombstone soft-deletion with over-fetching** pattern:
+To address this requirement without complete index recomputation, `VectorIndexManager` in `src/retrieval/index.py` implements a **tombstone soft-deletion with over-fetching** pattern:
 1. **Deletion**:
    - The string ID is marked as tombstoned in `deleted_int_ids` and removed from `metadata_store`.
    - The integer ID remains in the HNSW graph structure, but during search, candidate vectors matching deleted IDs are dynamically filtered out.
@@ -58,7 +58,7 @@ To address this requirement without complete index recomputation, `VectorIndexMa
 
 ### 4.2 Empirical Verification on 5 Test Documents
 
-The dynamic workflow was validated across 5 distinct chunks in `src/index.py`:
+The dynamic workflow was validated across 5 distinct chunks in `src/retrieval/index.py`:
 
 | Verified Chunk ID | Initial State | Deletion Verification | Upsert Verification | Unique Content Retrieved |
 | :--- | :---: | :---: | :---: | :---: |

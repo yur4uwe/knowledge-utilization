@@ -1,17 +1,9 @@
 """
-Facade for RAG Pipeline with Citations, Abstention, and Conflict Handling.
-Maintains backward compatibility with Lab 11 artifacts and imports.
+Demo runner for grounded hybrid RAG pipeline.
+Executes 5 domain benchmark queries and prints response, citations, and metrics.
 """
 
-from src.rag.client import LLMClient
-from src.rag.constants import (
-    DEFAULT_CANDIDATES_K,
-    DEFAULT_RETRIEVAL_MODE,
-    DEFAULT_TOP_K,
-    ROLE_SENSITIVITY_MAP,
-)
 from src.rag.pipeline import RAGPipeline
-from src.rag.prompt import assemble_prompt, load_prompt_template
 
 
 def run_pipeline_demo() -> None:
@@ -43,15 +35,3 @@ def run_pipeline_demo() -> None:
 
 if __name__ == "__main__":
     run_pipeline_demo()
-
-__all__ = [
-    "DEFAULT_CANDIDATES_K",
-    "DEFAULT_RETRIEVAL_MODE",
-    "DEFAULT_TOP_K",
-    "ROLE_SENSITIVITY_MAP",
-    "LLMClient",
-    "RAGPipeline",
-    "assemble_prompt",
-    "load_prompt_template",
-    "run_pipeline_demo",
-]

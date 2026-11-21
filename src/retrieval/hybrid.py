@@ -20,8 +20,8 @@ import numpy as np
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.index import VectorIndexManager, load_corpus
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+from src.retrieval.index import VectorIndexManager, load_corpus
 
 
 def tokenize(text: str) -> list[str]:
