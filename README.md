@@ -190,3 +190,32 @@ uv run python src/evaluation/evaluate_gold.py
 # 7. Compile report to OpenDocument format (.odt)
 ./reports/build.sh reports/labs/lw10.md reports/output/lw10.odt --overwrite
 ```
+
+---
+
+## Lab 12: OLAP Cube Based on Taxonomy
+
+Reproducing Lab 12 deliverables from scratch:
+
+```bash
+# 1. Synchronize dependencies (DuckDB, PyArrow, Pandas, Matplotlib, SqlGlot, PyYAML)
+uv sync
+
+# 2. Run ELT pipeline (Star Schema creation, ENTSO-E ingestion, DQ checks, Parquet export)
+uv run python etl/load.py
+
+# 3. Execute and verify all 9 OLAP queries (ROLLUP, CUBE, slice, dice, pivot, window, pandas cross-verification)
+uv run python tests/verify_olap.py
+
+# 4. Compile Semantic Layer metrics and verify multi-path query consistency
+uv run python semantic/compiler.py --verify
+
+# 5. Run guarded Text-to-SQL benchmark evaluation (AST, LIMIT, timeout, error analysis)
+uv run python tests/t2sql_runner.py
+
+# 6. Generate analytical dashboard visualisations and HTML interface
+uv run python dashboard/generate_dashboard.py
+
+# 7. Compile report to OpenDocument format (.odt)
+./reports/build.sh reports/labs/lw12.md reports/output/lw12.odt --overwrite
+```

@@ -1,0 +1,129 @@
+# Semantic Layer Metrics Definition
+# Domain: Energy System Management (Domain Knowledge Hub)
+# Specification conforming to modern Semantic Layer / Metrics Store paradigms (dbt/Cube)
+
+version: 1
+metrics:
+  - id: total_generation_mwh
+    name: "Total Electricity Generation"
+    name_uk: "Загальний виробіток електроенергії"
+    definition: "Сумарний фактичний обсяг виробленої електроенергії всіма генеруючими одиницями енергосистеми за розрахунковий період."
+    formula: "ROUND(SUM(f.actual_mwh), 2)"
+    unit: "MWh"
+    owner: "Ukrenergo Dispatch Directorate"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins:
+        - "JOIN dim_taxonomy t ON f.taxonomy_key = t.taxonomy_key"
+    filters:
+      - "t.domain_category = 'GenerationAsset'"
+    dimensions_supported:
+      - "dim_time.date"
+      - "dim_time.month_name"
+      - "dim_time.tariff_zone"
+      - "dim_location.region_name"
+      - "dim_taxonomy.class_name"
+      - "dim_asset.asset_name"
+
+  - id: net_imbalance_mwh
+    name: "Net System Imbalance"
+    name_uk: "Сальдований небаланс енергосистеми"
+    definition: "Алгебраїчна сума різниць фактичної та планової потужності всіх учасників ринку (фактичний мінус договірний графік)."
+    formula: "ROUND(SUM(f.imbalance_mwh), 2)"
+    unit: "MWh"
+    owner: "Balancing Market Administrator"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins: []
+    filters: []
+    dimensions_supported:
+      - "dim_time.date"
+      - "dim_time.hour"
+      - "dim_location.region_name"
+      - "dim_taxonomy.class_name"
+      - "dim_asset.asset_name"
+
+  - id: renewable_curtailment_rate_pct
+    name: "Renewable Curtailment Rate"
+    name_uk: "Рівень диспетчерського обмеження ВДЕ"
+    definition: "Відношення примусово обмеженої потужності стохастичних СЕС/ВЕС до потенційного можливого виробництва (вироблено + обмежено)."
+    formula: "ROUND((SUM(f.curtailment_mwh) / NULLIF(SUM(f.actual_mwh) + SUM(f.curtailment_mwh), 0)) * 100.0, 2)"
+    unit: "%"
+    owner: "Renewable Energy Integration Desk"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins:
+        - "JOIN dim_taxonomy t ON f.taxonomy_key = t.taxonomy_key"
+    filters:
+      - "t.subclass_of_name = 'VREGeneration'"
+    dimensions_supported:
+      - "dim_time.tariff_zone"
+      - "dim_time.date"
+      - "dim_location.region_name"
+      - "dim_taxonomy.class_name"
+      - "dim_asset.asset_name"
+
+  - id: total_imbalance_settlement_cost_eur
+    name: "Total Imbalance Settlement Cost"
+    name_uk: "Сумарні витрати на врегулювання небалансів"
+    definition: "Фінансовий обсяг взаєморозрахунків та штрафних санкцій балансуючого ринку за допущені режимні відхилення від графіка."
+    formula: "ROUND(SUM(f.imbalance_settlement_cost_eur), 2)"
+    unit: "EUR"
+    owner: "Financial Settlement Department"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins: []
+    filters: []
+    dimensions_supported:
+      - "dim_time.month_name"
+      - "dim_location.region_name"
+      - "dim_taxonomy.class_name"
+      - "dim_asset.asset_name"
+
+  - id: evening_peak_reserve_margin_mw
+    name: "Average Evening Peak Available Reserve Margin"
+    name_uk: "Середній оперативний резерв у вечірній пік"
+    definition: "Середня доступна обертова та швидка потужність резервів (FCR/aFRR) під час вечірньої пікової напруги енергосистеми."
+    formula: "ROUND(AVG(f.reserve_capacity_available_mw), 2)"
+    unit: "MW"
+    owner: "Operational Security & Reliability Department"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins:
+        - "JOIN dim_time tm ON f.time_key = tm.time_key"
+    filters:
+      - "tm.tariff_zone = 'EVENING_PEAK'"
+    dimensions_supported:
+      - "dim_location.region_name"
+      - "dim_time.date"
+      - "dim_taxonomy.class_name"
+
+  - id: nuclear_baseload_share_pct
+    name: "Nuclear Baseload Generation Share"
+    name_uk: "Частка атомної генерації в балансі"
+    definition: "Питома вага виробництва атомних електростанцій у структурі всієї генерації об'єднаної енергосистеми."
+    formula: "ROUND((SUM(CASE WHEN t.class_name = 'NuclearPowerPlant' THEN f.actual_mwh ELSE 0 END) / NULLIF(SUM(f.actual_mwh), 0)) * 100.0, 2)"
+    unit: "%"
+    owner: "Strategic Energy Balance Planning Group"
+    review_date: "2026-11-20"
+    status: "VERIFIED_PRODUCTION"
+    sources:
+      fact: "fact_dispatch_events f"
+      joins:
+        - "JOIN dim_taxonomy t ON f.taxonomy_key = t.taxonomy_key"
+    filters:
+      - "t.domain_category = 'GenerationAsset'"
+    dimensions_supported:
+      - "dim_time.date"
+      - "dim_time.tariff_zone"
+      - "dim_location.region_name"

@@ -1,0 +1,35 @@
+{
+  "DQ1_PK_Uniqueness": {
+    "passed": true,
+    "details": {
+      "dim_taxonomy": "total=8, distinct=8",
+      "dim_asset": "total=16, distinct=16",
+      "dim_time": "total=1080, distinct=1080",
+      "dim_location": "total=5, distinct=5",
+      "dim_event_type": "total=6, distinct=6",
+      "fact_dispatch_events": "total=17280, distinct=17280"
+    }
+  },
+  "DQ2_Referential_Integrity": {
+    "passed": true,
+    "details": {
+      "orphan_time_keys": 0,
+      "orphan_asset_keys": 0,
+      "orphan_taxonomy_keys": 0,
+      "orphan_location_keys": 0,
+      "orphan_event_type_keys": 0
+    }
+  },
+  "DQ3_Not_Null_Constraints": {
+    "passed": true,
+    "details": "Null occurrences in mandatory columns: 0"
+  },
+  "DQ4_Physical_Range_Bounds": {
+    "passed": true,
+    "details": "Range violations count: 0"
+  },
+  "DQ5_Mathematical_Balance_Consistency": {
+    "passed": true,
+    "details": "Inconsistent formula records: 0"
+  }
+}

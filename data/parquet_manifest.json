@@ -1,0 +1,38 @@
+{
+  "dataset_version": "v1.0.0",
+  "generated_at": "2026-11-21T18:46:06.403393Z",
+  "random_seed": 42,
+  "source": "ENTSO-E Transparency Platform & Domain Knowledge Hub Topology (CIM IEC 61970)",
+  "tables": {
+    "dim_taxonomy": {
+      "file": "data/parquet/dim_taxonomy.parquet",
+      "rows": 8,
+      "size_kb": 2.69
+    },
+    "dim_asset": {
+      "file": "data/parquet/dim_asset.parquet",
+      "rows": 16,
+      "size_kb": 3.16
+    },
+    "dim_time": {
+      "file": "data/parquet/dim_time.parquet",
+      "rows": 1080,
+      "size_kb": 10.25
+    },
+    "dim_location": {
+      "file": "data/parquet/dim_location.parquet",
+      "rows": 5,
+      "size_kb": 1.71
+    },
+    "dim_event_type": {
+      "file": "data/parquet/dim_event_type.parquet",
+      "rows": 6,
+      "size_kb": 1.54
+    },
+    "fact_dispatch_events": {
+      "file": "data/parquet/fact_dispatch_events.parquet",
+      "rows": 17280,
+      "size_kb": 325.44
+    }
+  }
+}
