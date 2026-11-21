@@ -8,9 +8,9 @@ Tests:
 5. Rate limiting protection (HTTP 429 Too Many Requests).
 """
 
-import pytest
 from fastapi.testclient import TestClient
-from api.main import app, request_history, RATE_LIMIT_MAX_REQUESTS
+
+from api.main import RATE_LIMIT_MAX_REQUESTS, app, request_history
 
 client = TestClient(app)
 

@@ -21,6 +21,11 @@ dependencies = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+extraPaths = ["."]
+
 [tool.uv.sources]
 torch = [
   { index = "pytorch-cpu" },
