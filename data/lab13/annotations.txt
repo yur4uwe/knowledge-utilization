@@ -1,0 +1,293 @@
+# English sentencizer index | type:subject | predicate | type:object
+# Draft span annotations by GPT-6.2 Sol against the frozen EIA/DOE excerpt snapshot.
+[eia_electricity]
+2 | r:coal | converts | o:electrical power
+2 | r:natural gas | converts | o:electrical power
+2 | r:nuclear energy | converts | o:electrical power
+2 | r:solar energy | converts | o:electrical power
+2 | r:wind energy | converts | o:electrical power
+3 | o:Electricity | converts | o:mechanical energy
+3 | o:Electricity | converts | o:heat
+7 | h:people | uses | o:electricity
+8 | a:candles | produces | o:light
+8 | a:whale oil lamps | produces | o:light
+8 | a:kerosene lamps | produces | o:light
+8 | a:coal-burning stoves | produces | o:heat
+
+[eia_generation]
+0 | r:form of energy | converts | o:electricity
+3 | p:moving a magnet | causes | q:electric current
+5 | a:Electromagnetic generators | uses | a:electromagnet
+6 | a:insulated wire coils | part_of | a:electromagnetic generator
+6 | a:rotor | part_of | a:electromagnetic generator
+7 | p:Turning the rotor | causes | q:electric current
+11 | a:electric power plants | uses | a:turbine
+13 | q:force of the fluid | causes | p:spins (rotates) the rotor shaft
+14 | o:mechanical (kinetic) energy | converts | o:electrical energy
+16 | a:Steam turbines | produces | o:electricity
+17 | a:steam turbines | uses | a:boiler
+18 | a:Nuclear power reactors | uses | r:nuclear fuel rods
+18 | a:Nuclear power reactors | produces | o:steam
+19 | a:Solar thermal power plants | uses | a:steam turbines
+19 | a:geothermal power plants | uses | a:steam turbines
+21 | a:Combustion gas turbines | uses | r:gaseous or liquid fuels
+23 | a:Combined-cycle systems | uses | r:combustion gases
+23 | a:Combined-cycle systems | produces | o:electricity
+24 | a:generators | part_of | a:combined-cycle systems
+
+[eia_delivery]
+0 | a:power plants | produces | o:Electricity
+1 | a:electricity substations | part_of | a:grid
+1 | a:transformers | part_of | a:grid
+1 | a:power lines | part_of | a:grid
+3 | a:high-voltage power lines | part_of | a:electricity grid
+3 | a:low-voltage power lines | part_of | a:electricity grid
+6 | h:electric utilities | produces | o:electricity
+6 | h:electric utilities | uses | a:power plants
+10 | h:Bonneville Power Administration | produces | o:power
+10 | h:Tennessee Valley Authority | produces | o:power
+12 | a:Power plants | produces | o:electricity
+12 | a:Power plants | supplies | h:customers
+
+[eia_storage]
+0 | a:energy storage system | uses | o:electricity
+0 | a:energy storage system | uses | r:solar-thermal energy
+0 | a:energy storage system | produces | o:electricity
+3 | p:electrolysis | produces | r:Hydrogen
+4 | a:Thermal ice-storage systems | uses | o:electricity
+6 | h:electricity end users | uses | a:solar photovoltaic systems
+10 | a:ESSs | uses | o:electricity
+12 | a:storage system | produces | o:electricity
+
+[eia_hydro]
+0 | h:People | uses | r:water
+0 | r:water | converts | o:mechanical energy
+6 | r:Solar energy | causes | p:water to evaporate
+7 | r:Water vapor | converts | r:clouds
+9 | q:amount of precipitation | causes | q:amount of water
+11 | a:hydroelectric power plants | uses | r:water
+12 | q:volume of the water flow | causes | q:amount of available energy
+12 | q:change in elevation | causes | q:amount of available energy
+13 | a:hydropower plant | produces | o:electricity
+14 | a:blades | part_of | a:turbine
+14 | a:generator | produces | o:electricity
+
+[eia_wind]
+0 | p:uneven heating | causes | r:Wind
+0 | r:sun | causes | p:uneven heating
+4 | r:cooler air | causes | r:wind
+7 | r:wind energy | converts | o:electricity
+8 | a:Water-pumping windmills | supplies | h:livestock
+
+[eia_wind_types]
+1 | q:length of the blades | causes | q:amount of electricity
+1 | a:wind turbine | produces | o:electricity
+2 | a:Small wind turbines | supplies | h:home
+5 | a:Wind turbines | part_of | a:wind power plants
+5 | a:wind farms | supplies | a:electric-power grids
+6 | a:blades | part_of | a:Horizontal-axis turbines
+8 | a:Taller turbines | produces | o:electricity
+10 | a:blades | part_of | a:Vertical-axis turbines
+15 | a:wind turbines | part_of | a:Wind farms
+15 | a:wind turbines | produces | o:electricity
+16 | a:turbines | part_of | a:wind farm
+
+[eia_wind_geography]
+3 | a:mountain gaps | causes | r:wind
+10 | r:strong winter winds | causes | r:more intense winds
+12 | h:people | uses | o:electricity
+13 | h:people | uses | o:electricity
+
+[eia_solar]
+0 | r:sun | produces | o:energy
+1 | h:People | uses | r:sun's rays
+4 | h:John Herschel | uses | a:solar oven
+6 | r:sunlight | converts | o:electricity
+7 | a:Small PV cells | supplies | a:calculators
+7 | a:Small PV cells | supplies | a:watches
+8 | a:solar cells | part_of | a:PV panels
+8 | a:PV panels | part_of | a:arrays
+8 | a:arrays | produces | o:electricity
+9 | a:arrays | part_of | a:PV power plants
+9 | a:arrays | produces | o:electricity
+
+[eia_pv]
+0 | r:sunlight | converts | o:electricity
+1 | r:artificial light | converts | o:electricity
+4 | r:semiconductor material | part_of | a:PV cell
+9 | p:movement of electrons | causes | q:imbalance of electrical charge
+13 | a:PV cell | part_of | a:PV system
+15 | a:PV cell | produces | q:1 or 2 Watts
+16 | a:PV cells | part_of | a:PV panel
+17 | a:PV panels | produces | o:electricity
+19 | a:PV panels | part_of | a:PV array
+21 | q:number of PV panels | causes | q:amount of electricity
+
+[eia_solar_thermal]
+0 | a:Solar thermal-electric power systems | uses | r:sunlight
+1 | a:solar energy collectors | part_of | a:solar thermal-electric power systems
+1 | a:reflectors | part_of | a:solar energy collectors
+1 | a:receivers | part_of | a:solar energy collectors
+2 | r:heat-transfer fluid | causes | o:steam
+3 | o:steam | converts | o:mechanical energy
+3 | a:generator | produces | o:electricity
+4 | a:tracking systems | part_of | a:Solar thermal power systems
+4 | a:tracking systems | regulates | r:sunlight
+5 | a:collectors | part_of | a:Solar thermal power plants
+5 | a:collectors | supplies | a:turbine
+5 | a:collectors | supplies | a:generator
+7 | a:thermal energy storage system | part_of | a:Solar thermal power systems
+7 | o:heat | converts | o:electricity
+8 | a:Solar thermal power plants | uses | r:natural gas
+9 | a:Linear concentrating systems | uses | a:mirrors
+10 | a:mirrors | regulates | r:sunlight
+11 | r:concentrated sunlight | causes | p:heats a fluid
+12 | a:steam-turbine generator | produces | o:electricity
+13 | a:collectors | part_of | a:linear concentrating collector power plant
+
+[eia_geothermal]
+2 | r:earth | produces | o:heat
+3 | h:People | uses | o:geothermal heat
+
+[eia_geothermal_use]
+0 | p:applications of geothermal energy | uses | q:earth's temperatures
+1 | a:district heating systems | uses | r:hot water
+2 | h:Ancient Roman, Chinese, and Native American cultures | uses | r:hot mineral springs
+4 | a:district heating systems | uses | o:Geothermal energy
+6 | a:district heating system | supplies | a:buildings
+8 | p:Geothermal electricity generation | uses | r:water
+8 | p:Geothermal electricity generation | uses | o:steam
+10 | a:geothermal power plants | produces | q:16 billion kilowatthours
+
+[eia_biomass]
+1 | r:Biomass | converts | o:heat
+1 | r:Biomass | converts | r:liquid and gaseous fuels
+2 | p:Direct combustion | uses | r:biomass
+3 | r:biomass | converts | o:electricity
+4 | p:pyrolysis | part_of | p:Thermochemical conversion of biomass
+4 | p:gasification | part_of | p:Thermochemical conversion of biomass
+7 | p:Pyrolysis | uses | r:organic materials
+8 | p:Biomass pyrolysis | produces | r:charcoal
+8 | p:Biomass pyrolysis | produces | r:bio-oil
+8 | p:Biomass pyrolysis | produces | r:methane
+8 | p:Biomass pyrolysis | produces | r:hydrogen
+9 | p:Hydrotreating | uses | r:hydrogen
+9 | p:Hydrotreating | uses | r:bio-oil
+9 | p:Hydrotreating | produces | r:renewable diesel
+10 | p:Gasification | produces | r:syngas
+11 | a:diesel engines | uses | r:Syngas
+12 | a:fuel cells | uses | r:syngas
+14 | p:fermentation | produces | r:ethanol
+14 | p:anaerobic digestion | produces | r:biogas
+16 | a:anaerobic digesters | produces | r:Biogas
+
+[eia_biogas]
+0 | r:biomass | converts | r:Biogas
+1 | r:methane | part_of | r:Biogas
+1 | r:carbon dioxide | part_of | r:Biogas
+4 | r:Raw biogas | converts | o:electricity
+5 | r:Raw biogas | converts | r:RNG
+6 | r:RNG | converts | r:compressed natural gas
+7 | p:Anaerobic decomposition | produces | r:biogas
+8 | a:anaerobic digesters | produces | r:Biogas
+10 | h:municipal sewage treatment plants | uses | a:anaerobic digesters
+12 | h:facilities | uses | r:biogas
+12 | h:facilities | produces | o:electricity
+13 | h:dairy farms | uses | a:anaerobic digesters
+13 | a:anaerobic digesters | produces | r:biogas
+15 | r:methane | converts | o:electricity
+16 | p:Thermochemical conversion | uses | o:heat
+
+[eia_nuclear]
+0 | r:nucleus | part_of | r:atom
+0 | r:protons | part_of | r:nucleus
+0 | r:neutrons | part_of | r:nucleus
+5 | p:nuclear fission | produces | o:energy
+6 | a:nuclear power plants | uses | p:nuclear fission
+6 | a:nuclear power plants | uses | r:uranium atoms
+7 | p:nuclear fission | produces | o:heat
+7 | p:nuclear fission | produces | o:radiation
+8 | p:uranium atom splits | causes | r:neutrons
+11 | a:nuclear power plant reactors | produces | o:heat
+11 | o:heat | converts | o:electricity
+13 | p:Fusion | produces | o:energy
+16 | a:nuclear plants | uses | r:Uranium
+18 | a:Nuclear power plants | uses | r:U-235
+
+[eia_reactors]
+0 | a:Nuclear power reactors | uses | o:heat
+0 | a:Nuclear power reactors | produces | o:pressurized steam
+1 | a:magnetic generators | produces | o:electricity
+5 | a:core | part_of | a:nuclear reactor
+5 | r:fuel | part_of | a:core
+6 | r:Uranium ore | converts | r:ceramic pellets
+7 | r:ceramic pellet | produces | o:energy
+8 | r:pellets | part_of | a:fuel rods
+8 | a:fuel rods | part_of | a:reactor fuel assembly
+9 | a:concrete domes | regulates | e:accidental releases of radiation
+11 | a:nuclear power plants | uses | r:water
+12 | a:nuclear reactors | part_of | a:nuclear power plants
+
+[doe_hydro]
+0 | r:Hydropower | uses | a:dam
+0 | r:Hydropower | uses | a:diversion structure
+1 | r:Hydropower | uses | r:water
+1 | r:Hydropower | produces | o:electricity
+2 | a:hydropower facilities | uses | o:kinetic energy
+3 | r:Hydropower | uses | a:turbines
+3 | r:Hydropower | uses | a:generators
+3 | o:kinetic energy | converts | o:electricity
+5 | q:volume of the water flow | causes | q:energy available
+5 | q:change in elevation | causes | q:energy available
+7 | a:blades | part_of | a:turbine
+7 | a:generator | produces | o:electricity
+
+[doe_pumped]
+12 | a:Open-loop pumped storage hydropower systems | uses | a:turbine/pump
+12 | a:Open-loop pumped storage hydropower systems | uses | a:generator/motor
+12 | a:Open-loop pumped storage hydropower systems | produces | o:electricity
+13 | a:Closed-loop pumped storage hydropower systems | uses | a:turbine/pump
+13 | a:Closed-loop pumped storage hydropower systems | uses | a:generator/motor
+13 | a:Closed-loop pumped storage hydropower systems | produces | o:electricity
+
+[doe_wind]
+0 | a:wind turbines | uses | r:wind
+0 | a:wind turbines | produces | o:electricity
+1 | a:propeller-like blades | part_of | a:turbine
+1 | a:generator | produces | o:electricity
+3 | h:Humans | uses | r:wind flow
+4 | r:wind | converts | o:mechanical power
+4 | r:wind | converts | o:electricity
+5 | o:mechanical power | converts | o:electricity
+6 | r:wind energy | converts | o:electricity
+6 | a:wind turbine | uses | q:aerodynamic force
+8 | q:difference in air pressure | causes | q:lift
+8 | q:difference in air pressure | causes | q:drag
+9 | q:force of the lift | causes | p:rotor to spin
+10 | a:gears | regulates | p:rotation
+
+[doe_solar]
+0 | r:sunlight | converts | o:electrical energy
+2 | a:PV cell | produces | q:1 or 2 watts of power
+3 | r:semiconductor materials | part_of | a:cells
+6 | a:Modules | part_of | a:arrays
+7 | a:arrays | part_of | a:PV system
+9 | a:PV modules | part_of | a:PV system
+9 | a:arrays | part_of | a:PV system
+10 | a:mounting structures | regulates | a:panels
+10 | a:modules | produces | o:direct-current (DC) electricity
+10 | o:direct-current (DC) electricity | converts | o:alternating-current (AC) electricity
+
+[doe_fuel_cells]
+0 | a:fuel cell | uses | r:hydrogen
+0 | a:fuel cell | produces | o:electricity
+2 | a:Fuel cells | uses | r:fuels
+2 | a:Fuel cells | supplies | a:utility power station
+2 | a:Fuel cells | supplies | a:laptop computer
+6 | a:electrodes | part_of | a:fuel cell
+6 | a:anode | part_of | a:fuel cell
+6 | a:cathode | part_of | a:fuel cell
+6 | r:electrolyte | part_of | a:fuel cell
+8 | r:hydrogen molecules | converts | r:protons
+8 | r:hydrogen molecules | converts | r:electrons
+9 | r:electrons | causes | q:flow of electricity

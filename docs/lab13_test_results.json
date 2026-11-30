@@ -1,0 +1,986 @@
+{
+  "documents": [
+    "doe_solar",
+    "eia_biogas",
+    "eia_biomass",
+    "eia_geothermal",
+    "eia_geothermal_use",
+    "eia_nuclear",
+    "eia_reactors",
+    "eia_solar_thermal"
+  ],
+  "reference_claims": 101,
+  "rules": {
+    "claims": 47,
+    "strict": {
+      "overall": {
+        "tp": 3,
+        "fp": 44,
+        "fn": 98,
+        "support": 101,
+        "precision": 0.06382978723404255,
+        "recall": 0.0297029702970297,
+        "f1": 0.04054054054054054
+      },
+      "relations": {
+        "uses": {
+          "tp": 0,
+          "fp": 14,
+          "fn": 26,
+          "support": 26,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "produces": {
+          "tp": 1,
+          "fp": 24,
+          "fn": 26,
+          "support": 27,
+          "precision": 0.04,
+          "recall": 0.037037037037037035,
+          "f1": 0.038461538461538464
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 4,
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "part_of": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 24,
+          "support": 24,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 12,
+          "support": 14,
+          "precision": 0.6666666666666666,
+          "recall": 0.14285714285714285,
+          "f1": 0.23529411764705882
+        }
+      }
+    },
+    "normalized": {
+      "overall": {
+        "tp": 3,
+        "fp": 43,
+        "fn": 96,
+        "support": 99,
+        "precision": 0.06521739130434782,
+        "recall": 0.030303030303030304,
+        "f1": 0.041379310344827586
+      },
+      "relations": {
+        "uses": {
+          "tp": 0,
+          "fp": 14,
+          "fn": 26,
+          "support": 26,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "produces": {
+          "tp": 1,
+          "fp": 23,
+          "fn": 25,
+          "support": 26,
+          "precision": 0.041666666666666664,
+          "recall": 0.038461538461538464,
+          "f1": 0.04
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 4,
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "part_of": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "support": 23,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 12,
+          "support": 14,
+          "precision": 0.6666666666666666,
+          "recall": 0.14285714285714285,
+          "f1": 0.23529411764705882
+        }
+      }
+    },
+    "entities": {
+      "overall": {
+        "tp": 31,
+        "fp": 46,
+        "fn": 145,
+        "support": 176,
+        "precision": 0.4025974025974026,
+        "recall": 0.17613636363636365,
+        "f1": 0.2450592885375494
+      },
+      "types": {
+        "asset": {
+          "tp": 3,
+          "fp": 9,
+          "fn": 55,
+          "support": 58,
+          "precision": 0.25,
+          "recall": 0.05172413793103448,
+          "f1": 0.08571428571428572
+        },
+        "process": {
+          "tp": 1,
+          "fp": 6,
+          "fn": 19,
+          "support": 20,
+          "precision": 0.14285714285714285,
+          "recall": 0.05,
+          "f1": 0.07407407407407407
+        },
+        "resource": {
+          "tp": 9,
+          "fp": 15,
+          "fn": 50,
+          "support": 59,
+          "precision": 0.375,
+          "recall": 0.15254237288135594,
+          "f1": 0.21686746987951808
+        },
+        "output": {
+          "tp": 17,
+          "fp": 14,
+          "fn": 13,
+          "support": 30,
+          "precision": 0.5483870967741935,
+          "recall": 0.5666666666666667,
+          "f1": 0.5573770491803278
+        },
+        "quantity": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "actor": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "support": 5,
+          "precision": 0.5,
+          "recall": 0.2,
+          "f1": 0.2857142857142857
+        },
+        "event": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "support": 1,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "error_review": {
+      "counts": {
+        "unmatched_prediction": 43,
+        "span_or_type": 1,
+        "missed_reference": 98
+      },
+      "examples": {
+        "unmatched_prediction": [
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "electricity",
+              "relation": "produces",
+              "object": "current",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "electricity",
+              "relation": "supplies",
+              "object": "home",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "electricity",
+              "relation": "uses",
+              "object": "home",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "energy",
+              "relation": "produces",
+              "object": "biomass",
+              "evidence": "Biogas, which is also called renewable natural gas (RNG) or biomethane, is an energy-rich gas produced from biomass.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "electricity",
+              "relation": "uses",
+              "object": "electric power",
+              "evidence": "Some facilities use biogas to generate electricity to use at the facility or to sell to the electric power grid.",
+              "offset": 1661
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "heating",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "Raw biogas can be burned directly as a fuel for heating or for generating electricity for onsite use or for sale to the electric power grid.",
+              "offset": 475
+            },
+            "reference": null
+          }
+        ],
+        "span_or_type": [
+          {
+            "claim": {
+              "doc": "eia_solar_thermal",
+              "subject": "generator",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "The fluid is sent to a heat exchanger to boil water in a conventional steam-turbine generator to produce electricity.",
+              "offset": 1660
+            },
+            "reference": {
+              "doc": "eia_solar_thermal",
+              "subject": "generator",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "The steam is converted into mechanical energy in a turbine, which powers a generator to produce electricity.",
+              "offset": 463
+            }
+          }
+        ],
+        "missed_reference": [
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV cell",
+              "relation": "produces",
+              "object": "1 or 2 watts of power",
+              "evidence": "An individual PV cell is usually small, typically producing about 1 or 2 watts of power.",
+              "offset": 120
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "Modules",
+              "relation": "part_of",
+              "object": "arrays",
+              "evidence": "Modules can be used individually, or several can be connected to form arrays.",
+              "offset": 565
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "arrays",
+              "relation": "part_of",
+              "object": "PV system",
+              "evidence": "One or more arrays are then connected to the electrical grid as part of a complete PV system.",
+              "offset": 643
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV modules",
+              "relation": "part_of",
+              "object": "PV system",
+              "evidence": "PV modules and arrays are just one part of a PV system.",
+              "offset": 853
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "arrays",
+              "relation": "part_of",
+              "object": "PV system",
+              "evidence": "PV modules and arrays are just one part of a PV system.",
+              "offset": 853
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "mounting structures",
+              "relation": "regulates",
+              "object": "panels",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          }
+        ]
+      }
+    },
+    "audit": {
+      "cost_per_document_usd": 0,
+      "selected_candidates": 47,
+      "selected_without_quote": 0,
+      "without_quote_rate": 0
+    }
+  },
+  "llm": {
+    "claims": 158,
+    "strict": {
+      "overall": {
+        "tp": 20,
+        "fp": 138,
+        "fn": 81,
+        "support": 101,
+        "precision": 0.12658227848101267,
+        "recall": 0.19801980198019803,
+        "f1": 0.15444015444015444
+      },
+      "relations": {
+        "uses": {
+          "tp": 4,
+          "fp": 40,
+          "fn": 22,
+          "support": 26,
+          "precision": 0.09090909090909091,
+          "recall": 0.15384615384615385,
+          "f1": 0.11428571428571428
+        },
+        "produces": {
+          "tp": 3,
+          "fp": 32,
+          "fn": 24,
+          "support": 27,
+          "precision": 0.08571428571428572,
+          "recall": 0.1111111111111111,
+          "f1": 0.0967741935483871
+        },
+        "regulates": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "causes": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "part_of": {
+          "tp": 8,
+          "fp": 14,
+          "fn": 16,
+          "support": 24,
+          "precision": 0.36363636363636365,
+          "recall": 0.3333333333333333,
+          "f1": 0.34782608695652173
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 4,
+          "fp": 34,
+          "fn": 10,
+          "support": 14,
+          "precision": 0.10526315789473684,
+          "recall": 0.2857142857142857,
+          "f1": 0.15384615384615385
+        }
+      }
+    },
+    "normalized": {
+      "overall": {
+        "tp": 35,
+        "fp": 122,
+        "fn": 64,
+        "support": 99,
+        "precision": 0.2229299363057325,
+        "recall": 0.35353535353535354,
+        "f1": 0.2734375
+      },
+      "relations": {
+        "uses": {
+          "tp": 7,
+          "fp": 37,
+          "fn": 19,
+          "support": 26,
+          "precision": 0.1590909090909091,
+          "recall": 0.2692307692307692,
+          "f1": 0.2
+        },
+        "produces": {
+          "tp": 11,
+          "fp": 23,
+          "fn": 15,
+          "support": 26,
+          "precision": 0.3235294117647059,
+          "recall": 0.4230769230769231,
+          "f1": 0.36666666666666664
+        },
+        "regulates": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 3,
+          "support": 4,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4
+        },
+        "causes": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "part_of": {
+          "tp": 9,
+          "fp": 13,
+          "fn": 14,
+          "support": 23,
+          "precision": 0.4090909090909091,
+          "recall": 0.391304347826087,
+          "f1": 0.4
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 3,
+          "support": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 7,
+          "fp": 31,
+          "fn": 7,
+          "support": 14,
+          "precision": 0.18421052631578946,
+          "recall": 0.5,
+          "f1": 0.2692307692307692
+        }
+      }
+    },
+    "entities": {
+      "overall": {
+        "tp": 81,
+        "fp": 174,
+        "fn": 95,
+        "support": 176,
+        "precision": 0.3176470588235294,
+        "recall": 0.4602272727272727,
+        "f1": 0.37587006960556846
+      },
+      "types": {
+        "asset": {
+          "tp": 34,
+          "fp": 37,
+          "fn": 24,
+          "support": 58,
+          "precision": 0.4788732394366197,
+          "recall": 0.5862068965517241,
+          "f1": 0.5271317829457365
+        },
+        "process": {
+          "tp": 8,
+          "fp": 16,
+          "fn": 12,
+          "support": 20,
+          "precision": 0.3333333333333333,
+          "recall": 0.4,
+          "f1": 0.36363636363636365
+        },
+        "resource": {
+          "tp": 23,
+          "fp": 50,
+          "fn": 36,
+          "support": 59,
+          "precision": 0.3150684931506849,
+          "recall": 0.3898305084745763,
+          "f1": 0.3484848484848485
+        },
+        "output": {
+          "tp": 14,
+          "fp": 54,
+          "fn": 16,
+          "support": 30,
+          "precision": 0.20588235294117646,
+          "recall": 0.4666666666666667,
+          "f1": 0.2857142857142857
+        },
+        "quantity": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "support": 3,
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "actor": {
+          "tp": 2,
+          "fp": 13,
+          "fn": 3,
+          "support": 5,
+          "precision": 0.13333333333333333,
+          "recall": 0.4,
+          "f1": 0.2
+        },
+        "event": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      }
+    },
+    "error_review": {
+      "counts": {
+        "unmatched_prediction": 120,
+        "span_or_type": 16,
+        "direction": 2,
+        "missed_reference": 81
+      },
+      "examples": {
+        "unmatched_prediction": [
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV device",
+              "relation": "part_of",
+              "object": "cell",
+              "evidence": "A single PV device is known as a cell.",
+              "offset": 81
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV cell",
+              "relation": "produces",
+              "object": "power",
+              "evidence": "An individual PV cell is usually small, typically producing about 1 or 2 watts of power.",
+              "offset": 120
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV cells",
+              "relation": "part_of",
+              "object": "modules or panels",
+              "evidence": "To boost the power output of PV cells, they are connected in chains to form larger units known as modules or panels.",
+              "offset": 448
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "arrays",
+              "relation": "supplies",
+              "object": "electrical grid",
+              "evidence": "One or more arrays are then connected to the electrical grid as part of a complete PV system.",
+              "offset": 643
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "mounting structures",
+              "relation": "part_of",
+              "object": "Systems",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "components",
+              "relation": "part_of",
+              "object": "Systems",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          }
+        ],
+        "span_or_type": [
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "anaerobic digesters",
+              "relation": "produces",
+              "object": "Biogas",
+              "evidence": "Biogas can also be produced under controlled conditions in special tanks called anaerobic digesters.",
+              "offset": 1045
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "anaerobic digesters",
+              "relation": "produces",
+              "object": "biogas",
+              "evidence": "Some dairy farms and livestock operations use anaerobic digesters to produce biogas from manure and from used bedding material in their barns.",
+              "offset": 1775
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "facilities",
+              "relation": "uses",
+              "object": "biogas",
+              "evidence": "Some facilities use biogas to generate electricity to use at the facility or to sell to the electric power grid.",
+              "offset": 1661
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "facilities",
+              "relation": "uses",
+              "object": "biogas",
+              "evidence": "Some facilities use biogas to generate electricity to use at the facility or to sell to the electric power grid.",
+              "offset": 1661
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "anaerobic digesters",
+              "relation": "produces",
+              "object": "biogas",
+              "evidence": "Some dairy farms and livestock operations use anaerobic digesters to produce biogas from manure and from used bedding material in their barns.",
+              "offset": 1775
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "anaerobic digesters",
+              "relation": "produces",
+              "object": "biogas",
+              "evidence": "Some dairy farms and livestock operations use anaerobic digesters to produce biogas from manure and from used bedding material in their barns.",
+              "offset": 1775
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "Anaerobic decomposition",
+              "relation": "produces",
+              "object": "biogas",
+              "evidence": "RNG treatment includes removing moisture and reducing:\n\nAnaerobic decomposition, which is often used on farms or livestock operations, occurs when these bacteria eat and break down, or digest, biomass and produce biogas.",
+              "offset": 824
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "Anaerobic decomposition",
+              "relation": "produces",
+              "object": "biogas",
+              "evidence": "RNG treatment includes removing moisture and reducing:\n\nAnaerobic decomposition, which is often used on farms or livestock operations, occurs when these bacteria eat and break down, or digest, biomass and produce biogas.",
+              "offset": 824
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "carbon dioxide (CO2)",
+              "relation": "part_of",
+              "object": "Biogas",
+              "evidence": "Biogas is made up mostly of methane (CH4) (the main compound in fossil-based natural gas) and carbon dioxide (CO2).",
+              "offset": 117
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "carbon dioxide",
+              "relation": "part_of",
+              "object": "Biogas",
+              "evidence": "Biogas is made up mostly of methane (CH4) (the main compound in fossil-based natural gas) and carbon dioxide (CO2).",
+              "offset": 117
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_biogas",
+              "subject": "biomass",
+              "relation": "converts",
+              "object": "Biogas",
+              "evidence": "Biogas is produced from biomass primarily through two processes: anaerobic decomposition and thermochemical conversion.",
+              "offset": 354
+            },
+            "reference": {
+              "doc": "eia_biogas",
+              "subject": "biomass",
+              "relation": "converts",
+              "object": "Biogas",
+              "evidence": "Biogas, which is also called renewable natural gas (RNG) or biomethane, is an energy-rich gas produced from biomass.",
+              "offset": 0
+            }
+          }
+        ],
+        "direction": [
+          {
+            "claim": {
+              "doc": "eia_biomass",
+              "subject": "Syngas",
+              "relation": "uses",
+              "object": "diesel engines",
+              "evidence": "Syngas can be used as a fuel for diesel engines, for heating, and for generating electricity in gas turbines.",
+              "offset": 2060
+            },
+            "reference": {
+              "doc": "eia_biomass",
+              "subject": "diesel engines",
+              "relation": "uses",
+              "object": "Syngas",
+              "evidence": "Syngas can be used as a fuel for diesel engines, for heating, and for generating electricity in gas turbines.",
+              "offset": 2060
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_reactors",
+              "subject": "water",
+              "relation": "uses",
+              "object": "nuclear power plants",
+              "evidence": "Some nuclear power plants use water from lakes, rivers, or the ocean for cooling.",
+              "offset": 1144
+            },
+            "reference": {
+              "doc": "eia_reactors",
+              "subject": "nuclear power plants",
+              "relation": "uses",
+              "object": "water",
+              "evidence": "Some nuclear power plants use water from lakes, rivers, or the ocean for cooling.",
+              "offset": 1144
+            }
+          }
+        ],
+        "missed_reference": [
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "PV cell",
+              "relation": "produces",
+              "object": "1 or 2 watts of power",
+              "evidence": "An individual PV cell is usually small, typically producing about 1 or 2 watts of power.",
+              "offset": 120
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "Modules",
+              "relation": "part_of",
+              "object": "arrays",
+              "evidence": "Modules can be used individually, or several can be connected to form arrays.",
+              "offset": 565
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "arrays",
+              "relation": "part_of",
+              "object": "PV system",
+              "evidence": "One or more arrays are then connected to the electrical grid as part of a complete PV system.",
+              "offset": 643
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "mounting structures",
+              "relation": "regulates",
+              "object": "panels",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "modules",
+              "relation": "produces",
+              "object": "direct-current (DC) electricity",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_solar",
+              "subject": "direct-current (DC) electricity",
+              "relation": "converts",
+              "object": "alternating-current (AC) electricity",
+              "evidence": "Systems also include mounting structures that point panels toward the sun, along with the components that take the direct-current (DC) electricity produced by modules and convert it to the alternating-current (AC) electricity used to power the appliances in your home.",
+              "offset": 909
+            },
+            "reference": null
+          }
+        ]
+      }
+    },
+    "audit": {
+      "attempts": 69,
+      "billing_records": 69,
+      "cost_per_document_usd": 0.0,
+      "selected_candidates": 178,
+      "selected_without_quote": 0,
+      "without_quote_rate": 0.0,
+      "all_attempts_without_quote": 2,
+      "all_attempts_known_rejections": 85
+    }
+  }
+}

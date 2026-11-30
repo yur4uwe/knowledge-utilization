@@ -219,3 +219,58 @@ uv run python dashboard/generate_dashboard.py
 # 7. Compile report to OpenDocument format (.odt)
 ./reports/build.sh reports/labs/lw12.md reports/output/lw12.odt --overwrite
 ```
+
+## Lab 13: Knowledge Extraction from Text
+
+Use branch `lab13`, Python ≥3.12, `uv`, and OpenCode v2.4.2 (headless `opencode run`).
+The frozen English EIA/DOE corpus and document split (seed `13`) are in
+[`data/lab13/`](data/lab13/), alongside the reference, agreement labels, and
+RDF graph. Model and rule outputs are in `data/lab13/predictions/`.
+Use the existing OpenAI provider in OpenCode with `gpt-5.6-luna#none` (reasoning
+disabled). Only public EIA/DOE snapshots are sent to the provider. Four numbered
+sentences share each request; the validator resolves evidence to the exact source
+and records offsets. `--resume` reuses completed chunks. Use a separate audit path
+when changing models or chunk size. The hosted CLI does not expose seed or
+temperature for these runs; `13` is the corpus split seed.
+
+```bash
+uv sync
+uv pip install 'spacy==3.8.18' \
+  'https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl'
+opencode models
+
+# Rebuild offsets without changing annotations or re-downloading the source text.
+uv run --no-sync python -m src.extraction.reference
+for split in dev test; do
+  uv run --no-sync python -m src.extraction.extract_rules --split "$split" \
+    --output "data/lab13/predictions/rules_${split}.jsonl"
+  uv run --no-sync python -m src.extraction.extract_llm --split "$split" \
+    --model 'openai/gpt-5.6-luna#none' --sentences-per-request 4 --workers 4 \
+    --resume --output "data/lab13/predictions/llm_${split}.jsonl" --audit "llm_log/lab13/llm-${split}.jsonl"
+  uv run --no-sync python -m src.extraction.eval --split "$split" \
+    --output "docs/lab13_${split}_results.json"
+done
+uv run --no-sync python -m src.extraction.agreement --second-model 'openai/gpt-5.6-luna#none'
+uv run --no-sync python -m src.extraction.graph
+uv run --no-sync python -m src.extraction.claims
+./claim.bash stats
+```
+
+- [Schema and annotation guide](docs/extraction_schema.md)
+- [Reference set and sources](docs/gold_card.md)
+- [Held-out evaluation](docs/extraction_eval.md)
+- [Graph and patterns](docs/patterns.md)
+- [LLM audit](llm_log/lab13/README.md)
+
+For an independent human/AI agreement measurement, first export the unlabeled
+units, classify them using the guide, then score against the saved independent AI labels:
+
+```bash
+mkdir -p local
+uv run --no-sync python -m src.extraction.agreement --human-template local/lab13_labels.jsonl
+uv run --no-sync python -m src.extraction.agreement --human-labels local/lab13_labels.jsonl
+```
+
+Record semantic decisions with `./claim.bash verify` or `./claim.bash reject`.
+Build the templated report with
+`./reports/build.sh reports/labs/lw13.md reports/output/lw13.odt`.

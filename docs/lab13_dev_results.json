@@ -1,0 +1,971 @@
+{
+  "documents": [
+    "doe_fuel_cells",
+    "doe_hydro",
+    "doe_pumped",
+    "doe_wind",
+    "eia_delivery",
+    "eia_electricity",
+    "eia_generation",
+    "eia_hydro",
+    "eia_pv",
+    "eia_solar",
+    "eia_storage",
+    "eia_wind",
+    "eia_wind_geography",
+    "eia_wind_types"
+  ],
+  "reference_claims": 147,
+  "rules": {
+    "claims": 72,
+    "strict": {
+      "overall": {
+        "tp": 17,
+        "fp": 55,
+        "fn": 130,
+        "support": 147,
+        "precision": 0.2361111111111111,
+        "recall": 0.11564625850340136,
+        "f1": 0.1552511415525114
+      },
+      "relations": {
+        "uses": {
+          "tp": 5,
+          "fp": 16,
+          "fn": 31,
+          "support": 36,
+          "precision": 0.23809523809523808,
+          "recall": 0.1388888888888889,
+          "f1": 0.17543859649122806
+        },
+        "produces": {
+          "tp": 4,
+          "fp": 26,
+          "fn": 28,
+          "support": 32,
+          "precision": 0.13333333333333333,
+          "recall": 0.125,
+          "f1": 0.12903225806451613
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 20,
+          "support": 21,
+          "precision": 0.25,
+          "recall": 0.047619047619047616,
+          "f1": 0.08
+        },
+        "part_of": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 25,
+          "support": 27,
+          "precision": 0.6666666666666666,
+          "recall": 0.07407407407407407,
+          "f1": 0.13333333333333333
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 8,
+          "support": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 5,
+          "fp": 2,
+          "fn": 17,
+          "support": 22,
+          "precision": 0.7142857142857143,
+          "recall": 0.22727272727272727,
+          "f1": 0.3448275862068966
+        }
+      }
+    },
+    "normalized": {
+      "overall": {
+        "tp": 15,
+        "fp": 48,
+        "fn": 128,
+        "support": 143,
+        "precision": 0.23809523809523808,
+        "recall": 0.1048951048951049,
+        "f1": 0.14563106796116504
+      },
+      "relations": {
+        "uses": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 31,
+          "support": 35,
+          "precision": 0.23529411764705882,
+          "recall": 0.11428571428571428,
+          "f1": 0.15384615384615385
+        },
+        "produces": {
+          "tp": 3,
+          "fp": 23,
+          "fn": 26,
+          "support": 29,
+          "precision": 0.11538461538461539,
+          "recall": 0.10344827586206896,
+          "f1": 0.10909090909090909
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 20,
+          "support": 21,
+          "precision": 0.25,
+          "recall": 0.047619047619047616,
+          "f1": 0.08
+        },
+        "part_of": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 25,
+          "support": 27,
+          "precision": 0.6666666666666666,
+          "recall": 0.07407407407407407,
+          "f1": 0.13333333333333333
+        },
+        "supplies": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 8,
+          "support": 8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 17,
+          "support": 22,
+          "precision": 0.8333333333333334,
+          "recall": 0.22727272727272727,
+          "f1": 0.35714285714285715
+        }
+      }
+    },
+    "entities": {
+      "overall": {
+        "tp": 62,
+        "fp": 62,
+        "fn": 186,
+        "support": 248,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333333333333333
+      },
+      "types": {
+        "asset": {
+          "tp": 10,
+          "fp": 24,
+          "fn": 95,
+          "support": 105,
+          "precision": 0.29411764705882354,
+          "recall": 0.09523809523809523,
+          "f1": 0.14388489208633093
+        },
+        "process": {
+          "tp": 1,
+          "fp": 4,
+          "fn": 8,
+          "support": 9,
+          "precision": 0.2,
+          "recall": 0.1111111111111111,
+          "f1": 0.14285714285714285
+        },
+        "resource": {
+          "tp": 12,
+          "fp": 12,
+          "fn": 33,
+          "support": 45,
+          "precision": 0.5,
+          "recall": 0.26666666666666666,
+          "f1": 0.34782608695652173
+        },
+        "output": {
+          "tp": 32,
+          "fp": 18,
+          "fn": 20,
+          "support": 52,
+          "precision": 0.64,
+          "recall": 0.6153846153846154,
+          "f1": 0.6274509803921569
+        },
+        "quantity": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 23,
+          "support": 23,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "actor": {
+          "tp": 7,
+          "fp": 3,
+          "fn": 7,
+          "support": 14,
+          "precision": 0.7,
+          "recall": 0.5,
+          "f1": 0.5833333333333334
+        },
+        "event": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        }
+      }
+    },
+    "error_review": {
+      "counts": {
+        "unmatched_prediction": 55,
+        "missed_reference": 130
+      },
+      "examples": {
+        "unmatched_prediction": [
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "uses",
+              "object": "chemical energy",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuels",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "energy",
+              "relation": "uses",
+              "object": "dam",
+              "evidence": "Hydropower, or hydroelectric power, is a renewable source of energy that generates power by using a dam or diversion structure to alter the natural flow of a river or other body of water.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "electricity",
+              "relation": "uses",
+              "object": "fuel",
+              "evidence": "Hydropower relies on the endless, constantly recharging system of the water cycle to produce electricity, using a fuel—water—that is not reduced or eliminated in the process.",
+              "offset": 188
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "water",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "Hydropower relies on the endless, constantly recharging system of the water cycle to produce electricity, using a fuel—water—that is not reduced or eliminated in the process.",
+              "offset": 188
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "water",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "Because hydropower uses water to generate electricity, plants are usually located on or near a water source.",
+              "offset": 682
+            },
+            "reference": null
+          }
+        ],
+        "missed_reference": [
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "uses",
+              "object": "hydrogen",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "supplies",
+              "object": "utility power station",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "supplies",
+              "object": "laptop computer",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "uses",
+              "object": "fuels",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "electrodes",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": null
+          }
+        ]
+      }
+    },
+    "audit": {
+      "cost_per_document_usd": 0,
+      "selected_candidates": 72,
+      "selected_without_quote": 0,
+      "without_quote_rate": 0
+    }
+  },
+  "llm": {
+    "claims": 227,
+    "strict": {
+      "overall": {
+        "tp": 47,
+        "fp": 180,
+        "fn": 100,
+        "support": 147,
+        "precision": 0.20704845814977973,
+        "recall": 0.3197278911564626,
+        "f1": 0.25133689839572193
+      },
+      "relations": {
+        "uses": {
+          "tp": 8,
+          "fp": 35,
+          "fn": 28,
+          "support": 36,
+          "precision": 0.18604651162790697,
+          "recall": 0.2222222222222222,
+          "f1": 0.20253164556962025
+        },
+        "produces": {
+          "tp": 13,
+          "fp": 15,
+          "fn": 19,
+          "support": 32,
+          "precision": 0.4642857142857143,
+          "recall": 0.40625,
+          "f1": 0.43333333333333335
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 1,
+          "fp": 35,
+          "fn": 20,
+          "support": 21,
+          "precision": 0.027777777777777776,
+          "recall": 0.047619047619047616,
+          "f1": 0.03508771929824561
+        },
+        "part_of": {
+          "tp": 14,
+          "fp": 20,
+          "fn": 13,
+          "support": 27,
+          "precision": 0.4117647058823529,
+          "recall": 0.5185185185185185,
+          "f1": 0.45901639344262296
+        },
+        "supplies": {
+          "tp": 1,
+          "fp": 33,
+          "fn": 7,
+          "support": 8,
+          "precision": 0.029411764705882353,
+          "recall": 0.125,
+          "f1": 0.047619047619047616
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 10,
+          "fp": 36,
+          "fn": 12,
+          "support": 22,
+          "precision": 0.21739130434782608,
+          "recall": 0.45454545454545453,
+          "f1": 0.29411764705882354
+        }
+      }
+    },
+    "normalized": {
+      "overall": {
+        "tp": 65,
+        "fp": 154,
+        "fn": 78,
+        "support": 143,
+        "precision": 0.2968036529680365,
+        "recall": 0.45454545454545453,
+        "f1": 0.35911602209944754
+      },
+      "relations": {
+        "uses": {
+          "tp": 14,
+          "fp": 26,
+          "fn": 21,
+          "support": 35,
+          "precision": 0.35,
+          "recall": 0.4,
+          "f1": 0.37333333333333335
+        },
+        "produces": {
+          "tp": 14,
+          "fp": 13,
+          "fn": 15,
+          "support": 29,
+          "precision": 0.5185185185185185,
+          "recall": 0.4827586206896552,
+          "f1": 0.5
+        },
+        "regulates": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 1,
+          "support": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "causes": {
+          "tp": 5,
+          "fp": 31,
+          "fn": 16,
+          "support": 21,
+          "precision": 0.1388888888888889,
+          "recall": 0.23809523809523808,
+          "f1": 0.17543859649122806
+        },
+        "part_of": {
+          "tp": 15,
+          "fp": 18,
+          "fn": 12,
+          "support": 27,
+          "precision": 0.45454545454545453,
+          "recall": 0.5555555555555556,
+          "f1": 0.5
+        },
+        "supplies": {
+          "tp": 1,
+          "fp": 33,
+          "fn": 7,
+          "support": 8,
+          "precision": 0.029411764705882353,
+          "recall": 0.125,
+          "f1": 0.047619047619047616
+        },
+        "monitors": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "support": 0,
+          "precision": 0,
+          "recall": 0,
+          "f1": 0
+        },
+        "converts": {
+          "tp": 16,
+          "fp": 27,
+          "fn": 6,
+          "support": 22,
+          "precision": 0.37209302325581395,
+          "recall": 0.7272727272727273,
+          "f1": 0.49230769230769234
+        }
+      }
+    },
+    "entities": {
+      "overall": {
+        "tp": 144,
+        "fp": 209,
+        "fn": 104,
+        "support": 248,
+        "precision": 0.40793201133144474,
+        "recall": 0.5806451612903226,
+        "f1": 0.47920133111480867
+      },
+      "types": {
+        "asset": {
+          "tp": 67,
+          "fp": 70,
+          "fn": 38,
+          "support": 105,
+          "precision": 0.48905109489051096,
+          "recall": 0.638095238095238,
+          "f1": 0.5537190082644629
+        },
+        "process": {
+          "tp": 2,
+          "fp": 7,
+          "fn": 7,
+          "support": 9,
+          "precision": 0.2222222222222222,
+          "recall": 0.2222222222222222,
+          "f1": 0.2222222222222222
+        },
+        "resource": {
+          "tp": 20,
+          "fp": 56,
+          "fn": 25,
+          "support": 45,
+          "precision": 0.2631578947368421,
+          "recall": 0.4444444444444444,
+          "f1": 0.3305785123966942
+        },
+        "output": {
+          "tp": 40,
+          "fp": 45,
+          "fn": 12,
+          "support": 52,
+          "precision": 0.47058823529411764,
+          "recall": 0.7692307692307693,
+          "f1": 0.583941605839416
+        },
+        "quantity": {
+          "tp": 3,
+          "fp": 10,
+          "fn": 20,
+          "support": 23,
+          "precision": 0.23076923076923078,
+          "recall": 0.13043478260869565,
+          "f1": 0.16666666666666666
+        },
+        "actor": {
+          "tp": 12,
+          "fp": 13,
+          "fn": 2,
+          "support": 14,
+          "precision": 0.48,
+          "recall": 0.8571428571428571,
+          "f1": 0.6153846153846154
+        },
+        "event": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 0,
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0,
+          "f1": 0.0
+        }
+      }
+    },
+    "error_review": {
+      "counts": {
+        "unmatched_prediction": 156,
+        "span_or_type": 22,
+        "direction": 2,
+        "missed_reference": 100
+      },
+      "examples": {
+        "unmatched_prediction": [
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "uses",
+              "object": "chemical energy of hydrogen",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "uses",
+              "object": "other fuels",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "negative electrode",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "positive electrode",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen",
+              "relation": "converts",
+              "object": "electricity",
+              "evidence": "If hydrogen is the fuel, the only products are electricity, water, and heat.",
+              "offset": 100
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen",
+              "relation": "converts",
+              "object": "water",
+              "evidence": "If hydrogen is the fuel, the only products are electricity, water, and heat.",
+              "offset": 100
+            },
+            "reference": null
+          }
+        ],
+        "span_or_type": [
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "electrolyte",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": {
+              "doc": "doe_fuel_cells",
+              "subject": "electrolyte",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            }
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen molecules",
+              "relation": "converts",
+              "object": "protons",
+              "evidence": "In a hydrogen fuel cell, a catalyst at the anode separates hydrogen molecules into protons and electrons, which take different paths to the cathode.",
+              "offset": 1036
+            },
+            "reference": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen molecules",
+              "relation": "converts",
+              "object": "protons",
+              "evidence": "In a hydrogen fuel cell, a catalyst at the anode separates hydrogen molecules into protons and electrons, which take different paths to the cathode.",
+              "offset": 1036
+            }
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen molecules",
+              "relation": "converts",
+              "object": "electrons",
+              "evidence": "In a hydrogen fuel cell, a catalyst at the anode separates hydrogen molecules into protons and electrons, which take different paths to the cathode.",
+              "offset": 1036
+            },
+            "reference": {
+              "doc": "doe_fuel_cells",
+              "subject": "hydrogen molecules",
+              "relation": "converts",
+              "object": "electrons",
+              "evidence": "In a hydrogen fuel cell, a catalyst at the anode separates hydrogen molecules into protons and electrons, which take different paths to the cathode.",
+              "offset": 1036
+            }
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "hydropower",
+              "relation": "uses",
+              "object": "water",
+              "evidence": "Because hydropower uses water to generate electricity, plants are usually located on or near a water source.",
+              "offset": 682
+            },
+            "reference": {
+              "doc": "doe_hydro",
+              "subject": "Hydropower",
+              "relation": "uses",
+              "object": "water",
+              "evidence": "Hydropower relies on the endless, constantly recharging system of the water cycle to produce electricity, using a fuel—water—that is not reduced or eliminated in the process.",
+              "offset": 188
+            }
+          },
+          {
+            "claim": {
+              "doc": "doe_hydro",
+              "subject": "kinetic energy",
+              "relation": "converts",
+              "object": "electricity",
+              "evidence": "Hydropower utilizes turbines and generators to convert that kinetic energy into electricity, which is then fed into the electrical grid to power homes, businesses, and industries.",
+              "offset": 501
+            },
+            "reference": {
+              "doc": "doe_hydro",
+              "subject": "kinetic energy",
+              "relation": "converts",
+              "object": "electricity",
+              "evidence": "Hydropower utilizes turbines and generators to convert that kinetic energy into electricity, which is then fed into the electrical grid to power homes, businesses, and industries.",
+              "offset": 501
+            }
+          },
+          {
+            "claim": {
+              "doc": "doe_wind",
+              "subject": "Wind turbines",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "Wind turbines work on a simple principle: instead of using electricity to make wind—like a fan—wind turbines use wind to make electricity.",
+              "offset": 0
+            },
+            "reference": {
+              "doc": "doe_wind",
+              "subject": "wind turbines",
+              "relation": "produces",
+              "object": "electricity",
+              "evidence": "Wind turbines work on a simple principle: instead of using electricity to make wind—like a fan—wind turbines use wind to make electricity.",
+              "offset": 0
+            }
+          }
+        ],
+        "direction": [
+          {
+            "claim": {
+              "doc": "eia_pv",
+              "subject": "PV cell",
+              "relation": "part_of",
+              "object": "semiconductor material",
+              "evidence": "A PV cell is made of semiconductor material.",
+              "offset": 374
+            },
+            "reference": {
+              "doc": "eia_pv",
+              "subject": "semiconductor material",
+              "relation": "part_of",
+              "object": "PV cell",
+              "evidence": "A PV cell is made of semiconductor material.",
+              "offset": 374
+            }
+          },
+          {
+            "claim": {
+              "doc": "eia_storage",
+              "subject": "electricity",
+              "relation": "uses",
+              "object": "energy storage system",
+              "evidence": "Net generation is gross generation minus electricity used to recharge the storage system and the electricity consumed to operate the energy storage system itself.",
+              "offset": 2684
+            },
+            "reference": {
+              "doc": "eia_storage",
+              "subject": "energy storage system",
+              "relation": "uses",
+              "object": "electricity",
+              "evidence": "An energy storage system (ESS) for electricity generation uses electricity (or some other energy source, such as solar-thermal energy) to charge an energy storage system or device, which is discharged to supply (generate) electricity when needed at desired levels and quality.",
+              "offset": 0
+            }
+          }
+        ],
+        "missed_reference": [
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "fuel cell",
+              "relation": "uses",
+              "object": "hydrogen",
+              "evidence": "A fuel cell uses the chemical energy of hydrogen or other fuels to efficiently produce electricity.",
+              "offset": 0
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "supplies",
+              "object": "utility power station",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "supplies",
+              "object": "laptop computer",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "Fuel cells",
+              "relation": "uses",
+              "object": "fuels",
+              "evidence": "Fuel cells are unique in terms of the variety of their potential applications; they can use a wide range of fuels (from numerous feedstocks) and can provide power for systems as large as a utility power station and as small as a laptop computer.",
+              "offset": 177
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "electrodes",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": null
+          },
+          {
+            "claim": {
+              "doc": "doe_fuel_cells",
+              "subject": "electrolyte",
+              "relation": "part_of",
+              "object": "fuel cell",
+              "evidence": "A fuel cell consists of two electrodes—a negative electrode (or anode) and a positive electrode (or cathode)—sandwiched around an electrolyte.",
+              "offset": 815
+            },
+            "reference": null
+          }
+        ]
+      }
+    },
+    "audit": {
+      "attempts": 106,
+      "billing_records": 106,
+      "cost_per_document_usd": 0.0,
+      "selected_candidates": 254,
+      "selected_without_quote": 1,
+      "without_quote_rate": 0.003937007874015748,
+      "all_attempts_without_quote": 3,
+      "all_attempts_known_rejections": 130
+    }
+  }
+}
