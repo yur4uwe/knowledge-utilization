@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix lab: <https://example.org/energy-hub/lab15/> .
+
+lab:ProposalShape a sh:NodeShape ;
+    sh:targetClass rdf:Statement ;
+    sh:property [ sh:path rdf:subject ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdf:predicate ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path rdf:object ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:nodeKind sh:IRI ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path lab:evidence ; sh:datatype xsd:string ; sh:minLength 12 ; sh:minCount 1 ] ;
+    sh:property [ sh:path lab:snapshotHash ; sh:pattern "^[0-9a-f]{64}$" ; sh:minCount 1 ] ;
+    sh:property [ sh:path lab:start ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:minCount 1 ] ;
+    sh:property [ sh:path lab:end ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ] .

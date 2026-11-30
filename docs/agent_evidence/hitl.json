@@ -1,0 +1,66 @@
+{
+  "audit": [
+    {
+      "id": "7a70cffaa71ceb4df2bdc914",
+      "subject": "coal",
+      "scope": "annotation",
+      "risk": "low",
+      "source": "https://www.eia.gov/energyexplained/electricity/",
+      "evidence": "The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power.",
+      "proposed": "2026-11-30T18:50:34.629926+00:00",
+      "status": "approved",
+      "decided": "2026-11-30T18:50:34.629926+00:00",
+      "reviewer": "policy",
+      "reason": "Grounded staging annotation",
+      "review_seconds": 0.0
+    },
+    {
+      "id": "480b3e238aa40f864b70bd45",
+      "subject": "natural gas",
+      "scope": "shared",
+      "risk": "medium",
+      "source": "https://www.eia.gov/energyexplained/electricity/",
+      "evidence": "The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power.",
+      "proposed": "2026-11-30T18:50:34.643353+00:00",
+      "status": "approved",
+      "decided": "2026-11-30T18:58:50.181495+00:00",
+      "reviewer": "Student via OpenCode",
+      "reason": "The EIA source supports this as a general reference.",
+      "review_seconds": 495.538142
+    },
+    {
+      "id": "7c97cf19fa7f33c6f5a03ca0",
+      "subject": "wind energy",
+      "scope": "operational",
+      "risk": "high",
+      "source": "https://www.eia.gov/energyexplained/electricity/",
+      "evidence": "The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power.",
+      "proposed": "2026-11-30T18:50:34.650148+00:00",
+      "status": "rejected",
+      "decided": "2026-11-30T18:58:51.379500+00:00",
+      "reviewer": "Student via OpenCode",
+      "reason": "The source supports only a general fact and gives no operational evidence.",
+      "review_seconds": 496.729352
+    }
+  ],
+  "accepted_rdf": [
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <https://example.org/energy-hub/lab13/entity/1b97d43e90def3eafd6fba45> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <https://example.org/energy-hub/lab13/relation/converts> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <https://example.org/energy-hub/lab13/entity/c85b57e31fe4557f3666eb09> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.eia.gov/energyexplained/electricity/> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <https://example.org/energy-hub/lab15/end> \"358\"^^<http://www.w3.org/2001/XMLSchema#integer> .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <https://example.org/energy-hub/lab15/evidence> \"The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power.\" .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <https://example.org/energy-hub/lab15/snapshotHash> \"455537329109dd01381e19830b17dc907042c32b2bca0afbdf4445f40669b799\" .",
+    "<https://example.org/energy-hub/lab15/proposal/480b3e238aa40f864b70bd45> <https://example.org/energy-hub/lab15/start> \"148\"^^<http://www.w3.org/2001/XMLSchema#integer> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <http://www.w3.org/1999/02/22-rdf-syntax-ns#object> <https://example.org/energy-hub/lab13/entity/1b97d43e90def3eafd6fba45> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <http://www.w3.org/1999/02/22-rdf-syntax-ns#predicate> <https://example.org/energy-hub/lab13/relation/converts> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <http://www.w3.org/1999/02/22-rdf-syntax-ns#subject> <https://example.org/energy-hub/lab13/entity/f013865ad097af5ab036603b> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/1999/02/22-rdf-syntax-ns#Statement> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <http://www.w3.org/ns/prov#wasDerivedFrom> <https://www.eia.gov/energyexplained/electricity/> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <https://example.org/energy-hub/lab15/end> \"358\"^^<http://www.w3.org/2001/XMLSchema#integer> .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <https://example.org/energy-hub/lab15/evidence> \"The electricity we use is a secondary energy source because it is produced by converting primary sources of energy such as coal, natural gas, nuclear energy, solar energy, and wind energy into electrical power.\" .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <https://example.org/energy-hub/lab15/snapshotHash> \"455537329109dd01381e19830b17dc907042c32b2bca0afbdf4445f40669b799\" .",
+    "<https://example.org/energy-hub/lab15/proposal/7a70cffaa71ceb4df2bdc914> <https://example.org/energy-hub/lab15/start> \"148\"^^<http://www.w3.org/2001/XMLSchema#integer> ."
+  ]
+}

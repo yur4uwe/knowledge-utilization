@@ -314,3 +314,39 @@ simulated. Supporting results are grouped under `quality/evidence/`.
 See the [baseline profile](quality/profile_baseline.md),
 [conflict decisions](quality/conflicts.md), and
 [before/after report](quality/after_report.md).
+
+## Lab 15: LangGraph agent over the Hub
+
+Use branch `lab15`, Python ≥3.12, `uv`, LangGraph 1.2.24 and an authenticated
+OpenCode v2.4.2 provider. The agent uses `openai/gpt-5.6-luna#none`;
+`openai/gpt-6-luna#none` supplied the defensive test designs. Only public
+course-demo prompts and synthetic cases are sent. The frozen scenario
+suite runs in file order without a random split. OpenCode does not expose
+generation seed or temperature here; both are recorded as unavailable.
+The Lab 12 Parquet uses the original generator seed 42.
+
+```bash
+uv sync --locked
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4
+uv run --no-sync python -m agent.workflow 'What is total demo generation in MWh?'
+uv run --no-sync python -m agent.evaluate before
+uv run --no-sync python -m agent.evaluate after
+uv run --no-sync python -m agent.security_eval --design
+uv run --no-sync python -m agent.security_eval
+uv run --no-sync pytest -q
+
+uv run --no-sync python -m agent.propose_fact demo
+uv run --no-sync python -m agent.propose_fact export
+./claim.bash stats
+./reports/build.sh reports/labs/lw15.md reports/output/lw15.odt
+```
+
+The search expects the existing Lab 10 E5 and MiniLM caches when offline.
+The RDF and all six Parquet tables are tracked; no database service or live
+data feed is required. Scenario commands resume by case; to start a fresh
+live run, pass unused `--trace` and `--audit` paths. `propose_fact` displays
+the pending IDs; a local operator records a decision with
+`decide <id> approved|rejected --reviewer <label> --reason <text>`.
+
+See the [specification](docs/agent_spec.md), [scenario results](docs/agent_eval.md),
+[defensive tests](docs/agent_security.md), and [human approval](docs/hitl.md).
