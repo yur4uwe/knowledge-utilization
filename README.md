@@ -274,3 +274,43 @@ uv run --no-sync python -m src.extraction.agreement --human-labels local/lab13_l
 Record semantic decisions with `./claim.bash verify` or `./claim.bash reject`.
 Build the templated report with
 `./reports/build.sh reports/labs/lw13.md reports/output/lw13.odt`.
+
+## Lab 14: Knowledge Quality and RAG Evaluation
+
+Use branch `lab14`, Python ≥3.12, `uv`, and OpenCode v2.4.2. The lockfile
+includes RAGAS, RapidFuzz, JSON Schema, pySHACL, and pytest. Lab 14 pins the
+Labs 8–11 data at baseline commit `49e5040`, with SHA-256 hashes in
+[`quality/metrics.json`](quality/metrics.json). The cleaned copy is
+`data/lab14/cleaned/`. The deduplication split and accuracy sample use seed 14.
+
+```bash
+uv sync --locked
+uv run --no-sync python -m quality.snapshot
+uv run --no-sync python -m quality.dedup
+uv run --no-sync python -m quality.profile --as-of 2026-11-30
+uv run --no-sync python -m quality.gate data --output quality/evidence/gate/gate_before.json # expected exit 1
+uv run --no-sync python -m quality.gate data/lab14/cleaned --output quality/evidence/gate/gate_after.json
+uv run --no-sync pytest quality/tests -q -s
+```
+
+Use `--make-gold` on the deduplication command only to regenerate the frozen
+pair labels from the original projection. The deduplication and retrieval
+steps use the existing multilingual E5 cache; the Lab 11 retrieval engine
+also loads its existing MiniLM reranker. Set `HF_HUB_OFFLINE=1` and
+`TRANSFORMERS_OFFLINE=1` when using cached weights.
+
+```bash
+uv run --no-sync python -m quality.review
+uv run --no-sync python -m quality.rag data quality/evidence/rag/rag_before.jsonl
+uv run --no-sync python -m quality.rag data/lab14/cleaned quality/evidence/rag/rag_after.jsonl
+./claim.bash use lab14
+./claim.bash stats
+```
+
+The RAG commands checkpoint successful calls in `llm_log/lab14/` and use
+`openai/gpt-5.6-luna#none` for both generation and judging. The hosted
+backend saw the course demo corpus, whose access classifications are
+simulated. Supporting results are grouped under `quality/evidence/`.
+See the [baseline profile](quality/profile_baseline.md),
+[conflict decisions](quality/conflicts.md), and
+[before/after report](quality/after_report.md).

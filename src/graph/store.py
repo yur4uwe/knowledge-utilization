@@ -40,6 +40,7 @@ class GraphStore:
         password: str | None = None,
         nodes_csv: Path = Path("data/nodes.csv"),
         rels_csv: Path = Path("data/relationships.csv"),
+        use_neo4j: bool = True,
     ):
         self.uri = uri or os.getenv("NEO4J_URI", "bolt://localhost:7687")
         self.user = user or os.getenv("NEO4J_USER", "neo4j")
@@ -52,7 +53,7 @@ class GraphStore:
         self._load_csv_cache()
 
         self.driver = None
-        if GraphDatabase:
+        if GraphDatabase and use_neo4j:
             try:
                 drv = GraphDatabase.driver(self.uri, auth=(self.user, self.password))
                 with drv.session() as s:
@@ -92,8 +93,8 @@ class GraphStore:
                 with open(self.rels_csv, "r", encoding="utf-8") as f:
                     reader = csv.DictReader(f)
                     for r in reader:
-                        src = r.get("source")
-                        tgt = r.get("target")
+                        src = r.get("start_id") or r.get("source")
+                        tgt = r.get("end_id") or r.get("target")
                         if src in self.adj:
                             self.adj[src].append(r)
                         if tgt in self.adj:
@@ -186,8 +187,8 @@ class GraphStore:
             curr_id, hop = queue.pop(0)
             edges = self.adj.get(curr_id, [])
             for e in edges:
-                src_id = e.get("source")
-                tgt_id = e.get("target")
+                src_id = e.get("start_id") or e.get("source")
+                tgt_id = e.get("end_id") or e.get("target")
                 rel_type = e.get("type", "CONNECTED_TO")
                 rel_id = e.get("id", f"{src_id}_{rel_type}_{tgt_id}")
                 edge_key = (src_id, rel_type, tgt_id)
@@ -208,7 +209,8 @@ class GraphStore:
                         "rel_props": {
                             k: v
                             for k, v in e.items()
-                            if k not in ("id", "source", "target", "type", "_reverse")
+                            if k not in ("id", "target", "start_id", "end_id", "type", "_reverse")
+                            and (k != "source" or "start_id" in e)
                         },
                         "target_id": tgt_id,
                         "target_name": tgt_node.get("name", tgt_id),

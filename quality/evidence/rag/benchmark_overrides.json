@@ -1,0 +1,17 @@
+{
+  "eval_04": {
+    "old": "doc04_n_minus_one_criterion_c01_p1",
+    "new": "doc04_n_minus_one_criterion_c01",
+    "reason": "Unsplit chunk retains the referenced N−1 requirement."
+  },
+  "eval_11": {
+    "old": "doc11_bess_frequency_response_c01_p1",
+    "new": "doc11_bess_frequency_response_c02_p1",
+    "reason": "The introduction describes components; the FCR/FFR section supports the intended speed question. The corpus gives a different, equipment-specific response time from the old answer key; that discrepancy remains recorded. This benchmark checks evidence retrieval and grounding, not agreement with that numeric key."
+  },
+  "eval_12": {
+    "old": "doc12_pumped_hydro_dispatch_c01_p1",
+    "new": "doc12_pumped_hydro_dispatch_c01",
+    "reason": "Unsplit chunk contains the night pumping and morning/evening generation schedule."
+  }
+}

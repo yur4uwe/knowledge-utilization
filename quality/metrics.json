@@ -1,0 +1,142 @@
+{
+  "baseline_git": "49e5040",
+  "as_of": "2026-11-30",
+  "sample_seed": 14,
+  "benchmark_sha256": {
+    "eval/rag_eval.jsonl": "8cbcc94b56e4e295797c79127483da0e2b96b8d486377849e75490b922534ec8",
+    "prompts/rag_v1.md": "0b4d4f30422c01194a30ef88c647dcaec1ec406592859f70316eb73710cb8fe9",
+    "quality/evidence/rag/benchmark_overrides.json": "01c2e8232fd5c2e00bb7a9633cf912b233c66de125fd3b3387df5c57325b28d7"
+  },
+  "before": {
+    "snapshot": "data",
+    "sha256": {
+      "kb.ttl": "2ebc54a7927273c042e42971289e046f0e8f8228ae55738f8e3dfbacc1596027",
+      "nodes.csv": "9fc8ceefe1925db0d1ce7dc22ad1f499f79079ee31b2eda4743be4d68f5aad05",
+      "relationships.csv": "708e0dabbec284ee4fb590f22c2cbeda2ea96d7373ec69ba7b849318fd10e966",
+      "corpus.jsonl": "ad893e1dbee8c129efca715aed3e4f5427c1220d57f93730b74b659372d901ac"
+    },
+    "metrics": {
+      "completeness": {
+        "value": 1.0,
+        "numerator": 223,
+        "denominator": 223,
+        "target": ">=0.99"
+      },
+      "consistency": {
+        "value": 2,
+        "target": "<=0"
+      },
+      "accuracy_source_fidelity": {
+        "value": 0.8333333333333334,
+        "numerator": 25,
+        "denominator": 30,
+        "target": ">=0.95"
+      },
+      "freshness_1095_days": {
+        "value": 0.547085201793722,
+        "numerator": 122,
+        "denominator": 223,
+        "target": ">=0.9"
+      },
+      "entity_uniqueness": {
+        "value": 0.8833333333333333,
+        "numerator": 159,
+        "denominator": 180,
+        "target": ">=1.0"
+      },
+      "origin_metadata": {
+        "value": 1.0,
+        "numerator": 492,
+        "denominator": 492,
+        "target": ">=1.0"
+      },
+      "validation_violations": {
+        "value": 286,
+        "target": "<=0"
+      },
+      "accessibility_by_id": {
+        "value": 1.0,
+        "numerator": 223,
+        "denominator": 223,
+        "target": ">=1.0"
+      },
+      "edge_reference_integrity": {
+        "value": 1.0,
+        "numerator": 269,
+        "denominator": 269,
+        "target": ">=1.0"
+      }
+    },
+    "counts": {
+      "nodes": 154,
+      "relationships": 269,
+      "chunks": 223
+    }
+  },
+  "after": {
+    "snapshot": "data/lab14/cleaned",
+    "sha256": {
+      "kb.ttl": "2ebc54a7927273c042e42971289e046f0e8f8228ae55738f8e3dfbacc1596027",
+      "nodes.csv": "302044575e23031aae19b1c4323cb08d3f2cfd7d6c46bc8d751ebdd0a378038c",
+      "relationships.csv": "c45791b81881abb621e562741b5b65b34f7f8374b5d2b72e091c9e1632baee4a",
+      "corpus.jsonl": "6c3cc5c5920e299cfe300beb20d2856fd13d291b7cf7fddbe3fad7eafd622975"
+    },
+    "metrics": {
+      "completeness": {
+        "value": 1.0,
+        "numerator": 223,
+        "denominator": 223,
+        "target": ">=0.99"
+      },
+      "consistency": {
+        "value": 0,
+        "target": "<=0"
+      },
+      "accuracy_source_fidelity": {
+        "value": 1.0,
+        "numerator": 30,
+        "denominator": 30,
+        "target": ">=0.95"
+      },
+      "freshness_1095_days": {
+        "value": 0.547085201793722,
+        "numerator": 122,
+        "denominator": 223,
+        "target": ">=0.9"
+      },
+      "entity_uniqueness": {
+        "value": 1.0,
+        "numerator": 159,
+        "denominator": 159,
+        "target": ">=1.0"
+      },
+      "origin_metadata": {
+        "value": 1.0,
+        "numerator": 492,
+        "denominator": 492,
+        "target": ">=1.0"
+      },
+      "validation_violations": {
+        "value": 0,
+        "target": "<=0"
+      },
+      "accessibility_by_id": {
+        "value": 1.0,
+        "numerator": 223,
+        "denominator": 223,
+        "target": ">=1.0"
+      },
+      "edge_reference_integrity": {
+        "value": 1.0,
+        "numerator": 269,
+        "denominator": 269,
+        "target": ">=1.0"
+      }
+    },
+    "counts": {
+      "nodes": 154,
+      "relationships": 269,
+      "chunks": 223
+    }
+  }
+}

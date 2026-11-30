@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-30T17:29:54.194819+00:00",
+  "rules": {
+    "CSV-DGA-UNIT": [],
+    "CSV-EDGE-ENDS": [],
+    "CSV-EDGE-SOURCE": [],
+    "CSV-NODE-ID": [],
+    "CSV-PLACEHOLDER-DATE": [],
+    "IDENTIFIER": [],
+    "JSON-SCHEMA": [],
+    "JSONL-CHUNK-ID": [],
+    "LAB08-SHACL": [],
+    "LABEL": [],
+    "OWL-DISJOINT": [],
+    "POWER": [],
+    "SPARQL-ASSET-REF": [],
+    "SPARQL-ID-UNIQUE": [],
+    "SPARQL-LINE-SELF": [],
+    "TRIP": []
+  },
+  "snapshot": "data/lab14/cleaned"
+}

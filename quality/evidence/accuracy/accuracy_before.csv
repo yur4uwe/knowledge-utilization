@@ -1,0 +1,31 @@
+kind,id,evidence,matches,findings,human_review
+graph,Autotransformer_AT1_Zakhidna,data/kb.ttl#Autotransformer_AT1_Zakhidna,0,capacityMW: 0.0 vs 1000.0,pending
+graph,Dniester_PSPS_Unit,data/kb.ttl#Dniester_PSPS_Unit,1,,pending
+graph,Dnipro_HPP_Unit1,data/kb.ttl#Dnipro_HPP_Unit1,1,,pending
+graph,FCR_Primary_Frequency_Response,data/kb.ttl#FCR_Primary_Frequency_Response,1,,pending
+graph,Frequency_Drop_Event_50Hz,data/kb.ttl#Frequency_Drop_Event_50Hz,1,,pending
+graph,Kakhovka_Solar_SES,data/kb.ttl#Kakhovka_Solar_SES,1,,pending
+graph,KhmelnytskyiNPP_Unit1,data/kb.ttl#KhmelnytskyiNPP_Unit1,1,,pending
+graph,Kyiv_Residential_Consumer,data/kb.ttl#Kyiv_Residential_Consumer,0,status: CONNECTED vs LOAD_ACTIVE_BASE,pending
+graph,Kyivska_Substation_750kV,data/kb.ttl#Kyivska_Substation_750kV,1,,pending
+graph,Line_Overload_Vinnytska_330kV,data/kb.ttl#Line_Overload_Vinnytska_330kV,1,,pending
+graph,Lviv_Industrial_Consumer,data/kb.ttl#Lviv_Industrial_Consumer,0,status: CONNECTED vs LOAD_ACTIVE_DR_ENABLED,pending
+graph,OverheadLine_Vinnytska_Kyivska_750kV,data/kb.ttl#OverheadLine_Vinnytska_Kyivska_750kV,1,,pending
+graph,OverheadLine_Zakhidna_Vinnytska_750kV,data/kb.ttl#OverheadLine_Zakhidna_Vinnytska_750kV,1,,pending
+graph,Pokrovska_Solar_SES,data/kb.ttl#Pokrovska_Solar_SES,1,,pending
+graph,RelayProtection_Trip_Line750,data/kb.ttl#RelayProtection_Trip_Line750,0,tripTimeMS: None vs 65,pending
+graph,ShortCircuit_Fault_Line750,data/kb.ttl#ShortCircuit_Fault_Line750,1,,pending
+graph,Substation_Vinnytska_750kV,data/kb.ttl#Substation_Vinnytska_750kV,1,,pending
+graph,Substation_Zakhidnoukrainska_750kV,data/kb.ttl#Substation_Zakhidnoukrainska_750kV,1,,pending
+graph,Transformer_T1_Kyivska,data/kb.ttl#Transformer_T1_Kyivska,0,capacityMW: 0.0 vs 1000.0,pending
+graph,Trypilska_ThermalPowerPlant,data/kb.ttl#Trypilska_ThermalPowerPlant,1,,pending
+graph,Zaporizhia_Wind_WPP,data/kb.ttl#Zaporizhia_Wind_WPP,1,,pending
+corpus,doc04_n_minus_one_criterion_c01,kb/doc04_n_minus_one_criterion.md,1,,pending
+corpus,doc20_black_start_procedures_c01_p1,kb/doc20_black_start_procedures.md,1,,pending
+corpus,doc23_synchrophasors_wams_c01_p1,kb/doc23_synchrophasors_wams.md,1,,pending
+corpus,doc25_chp_cogeneration_dispatch_c01_p1,kb/doc25_chp_cogeneration_dispatch.md,1,,pending
+corpus,doc21_sf6_gas_monitoring_c01_p1,kb/doc21_sf6_gas_monitoring.md,1,,pending
+corpus,doc17_imbalance_settlement_c01_p1,kb/doc17_imbalance_settlement.md,1,,pending
+corpus,doc08_transformer_protection_c01_p1,kb/doc08_transformer_protection.md,1,,pending
+corpus,doc09_distance_protection_c01_p1,kb/doc09_distance_protection.md,1,,pending
+corpus,doc28_wams_damping_algorithms_c01_p1,kb/doc28_wams_damping_algorithms.md,1,,pending

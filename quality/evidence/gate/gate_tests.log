@@ -1,0 +1,5 @@
+...POWER: ["http://www.semanticweb.org/ontologies/2026/energy-system#Pokrovska_Solar_SES: http://www.semanticweb.org/ontologies/2026/energy-system#hasRatedActivePowerMW"]
+.JSON-SCHEMA: ["doc01_entsoe_frequency_c01_p1: 'invalid' is not one of ['public', 'internal', 'restricted']"]
+.CSV-EDGE-ENDS: [["Substation_Zakhidnoukrainska_750kV", "missing-fixture-node"]]
+.
+6 passed, 2928 warnings in 4.56s

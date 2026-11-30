@@ -1,0 +1,101 @@
+split,left,right,duplicate,evidence
+dev,rdf:Kakhovka_Solar_SES,csv:Kakhovka_Solar_SES,1,Same named individual in the documented RDF projection
+dev,rdf:ShortCircuit_Fault_Line750,csv:ShortCircuit_Fault_Line750,1,Same named individual in the documented RDF projection
+dev,rdf:Dnipro_HPP_Unit1,csv:Dnipro_HPP_Unit1,1,Same named individual in the documented RDF projection
+dev,rdf:Zaporizhia_Wind_WPP,csv:Zaporizhia_Wind_WPP,1,Same named individual in the documented RDF projection
+dev,rdf:Pokrovska_Solar_SES,csv:Pokrovska_Solar_SES,1,Same named individual in the documented RDF projection
+dev,rdf:Substation_Zakhidnoukrainska_750kV,csv:Substation_Zakhidnoukrainska_750kV,1,Same named individual in the documented RDF projection
+dev,rdf:Dniester_PSPS_Unit,csv:Dniester_PSPS_Unit,1,Same named individual in the documented RDF projection
+dev,rdf:Frequency_Drop_Event_50Hz,csv:Frequency_Drop_Event_50Hz,1,Same named individual in the documented RDF projection
+dev,rdf:Kyivska_Substation_750kV,csv:Kyivska_Substation_750kV,1,Same named individual in the documented RDF projection
+dev,rdf:Substation_Vinnytska_750kV,csv:Substation_Vinnytska_750kV,1,Same named individual in the documented RDF projection
+dev,rdf:FCR_Primary_Frequency_Response,csv:FCR_Primary_Frequency_Response,1,Same named individual in the documented RDF projection
+dev,csv:Dniester_PSPS_Unit,csv:Dniester_PSPS_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:RivneNPP_Unit1,csv:RivneNPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:RivneNPP_Unit1,csv:RivneNPP_Unit3,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:RivneNPP_Unit2,csv:RivneNPP_Unit3,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Kharkivska_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Odeska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Chernivecka_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Kharkivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Kakhovka_Solar_SES,csv:Pokrovska_Solar_SES,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:KhmelnytskyiNPP_Unit2,csv:RivneNPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Odeska_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_IvanoFrankivska_330kV,csv:Substation_Kharkivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Kyiv_PSPS_Unit1,csv:Tashlyk_PSPS_Unit1,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Chernivecka_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Brovarska_110kV,csv:Substation_Uman_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Fastivska_110kV,csv:Substation_Uman_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Odeska_330kV,csv:Substation_Zhytomyrska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Chernivecka_330kV,csv:Substation_Kharkivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:KhmelnytskyiNPP_Unit2,csv:RivneNPP_Unit1,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:KhmelnytskyiNPP_Unit2,csv:RivneNPP_Unit3,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Chernivecka_330kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Dnipro_HPP_Unit1,csv:Kremenchuk_HPP_Unit1,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_IvanoFrankivska_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Kremenchutska_330kV,csv:Substation_Rivnenska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Kyivska_Substation_750kV,csv:Substation_Vinnytska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Kharkivska_330kV,csv:Substation_Odeska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Nikopol_110kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Brovarska_110kV,csv:Substation_Fastivska_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Cherkaska_330kV,csv:Substation_Zhytomyrska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Fastivska_110kV,csv:Substation_Kharkivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Nikopol_110kV,csv:Substation_Uman_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Odeska_330kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Chernivecka_330kV,csv:Substation_Kremenchutska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Kharkivska_330kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Substation_Rivnenska_330kV,csv:Substation_Ternopilska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Oryol_WPP,csv:Zaporizhia_Wind_WPP,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+dev,csv:Kyivska_Substation_750kV,csv:Substation_Kharkivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,rdf:Line_Overload_Vinnytska_330kV,csv:Line_Overload_Vinnytska_330kV,1,Same named individual in the documented RDF projection
+test,rdf:OverheadLine_Zakhidna_Vinnytska_750kV,csv:OverheadLine_Zakhidna_Vinnytska_750kV,1,Same named individual in the documented RDF projection
+test,rdf:Autotransformer_AT1_Zakhidna,csv:Autotransformer_AT1_Zakhidna,1,Same named individual in the documented RDF projection
+test,rdf:KhmelnytskyiNPP_Unit1,csv:KhmelnytskyiNPP_Unit1,1,Same named individual in the documented RDF projection
+test,rdf:RelayProtection_Trip_Line750,csv:RelayProtection_Trip_Line750,1,Same named individual in the documented RDF projection
+test,rdf:Lviv_Industrial_Consumer,csv:Lviv_Industrial_Consumer,1,Same named individual in the documented RDF projection
+test,rdf:OverheadLine_Vinnytska_Kyivska_750kV,csv:OverheadLine_Vinnytska_Kyivska_750kV,1,Same named individual in the documented RDF projection
+test,rdf:Transformer_T1_Kyivska,csv:Transformer_T1_Kyivska,1,Same named individual in the documented RDF projection
+test,rdf:Kyiv_Residential_Consumer,csv:Kyiv_Residential_Consumer,1,Same named individual in the documented RDF projection
+test,rdf:Trypilska_ThermalPowerPlant,csv:Trypilska_ThermalPowerPlant,1,Same named individual in the documented RDF projection
+test,csv:SouthUkraineNPP_Unit1,csv:SouthUkraineNPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Ladyzhyn_TPP_Unit1,csv:Ladyzhyn_TPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Dniester_HPP_Unit1,csv:Dnipro_HPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Mykolaivska_330kV,csv:Substation_Poltavska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Zakhidna_IvanoFrankivska,csv:Line_330_Zakhidna_Lvivska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Zakhidna_Lvivska,csv:OverheadLine_Zakhidna_Vinnytska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Dniprovska_Kryvorizka,csv:OverheadLine_Dniprovska_Zaporizka_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_110_Lvivska_Drohobytska,csv:Line_110_Lvivska_Stryiska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Lvivska_330kV,csv:Substation_Poltavska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Dniprovska_750kV,csv:Substation_Donbaska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Koziatyn_110kV,csv:Substation_Stryiska_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Burshtyn_TPP_Unit1,csv:Ladyzhyn_TPP_Unit1,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kyivska_Cherkaska,csv:Line_330_Mykolaivska_Khersonska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Lvivska_Rivnenska,csv:Line_330_Poltavska_Kharkivska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_110_Kyivska_Brovarska,csv:Line_110_Kyivska_Fastivska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Mykolaivska_Khersonska,csv:Line_330_Poltavska_Kharkivska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Zakhidna_IvanoFrankivska,csv:OverheadLine_Zakhidna_Vinnytska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Khersonska_330kV,csv:Substation_Khmelnytska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Lvivska_330kV,csv:Substation_Mykolaivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Vinnytska_Zhytomyrska,csv:OverheadLine_Vinnytska_Kyivska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_110_Dniprovska_Pavlohrad,csv:OverheadLine_Dniprovska_Zaporizka_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Chernivecka_Vinnytska,csv:Line_330_Rivnenska_Khmelnytska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kharkivska_Donbaska,csv:Line_330_Kyivska_Cherkaska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Zakhidna_Lvivska,csv:OverheadLine_Pivdenna_Dniprovska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:OverheadLine_Pivdenna_Dniprovska_750kV,csv:OverheadLine_Zakhidna_Vinnytska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Burshtyn_TPP_Unit1,csv:Kryvorizka_TPP_Unit1,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Burshtyn_TPP_Unit1,csv:Ladyzhyn_TPP_Unit2,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_110_Dniprovska_Pavlohrad,csv:Line_330_Dniprovska_Kryvorizka,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Drohobytska_110kV,csv:Substation_Stryiska_110kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Khersonska_330kV,csv:Substation_Poltavska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Khmelnytska_330kV,csv:Substation_Lvivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Kryvorizka_330kV,csv:Substation_Lvivska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kyivska_Cherkaska,csv:Line_330_Poltavska_Kharkivska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kharkivska_Donbaska,csv:Line_330_Lvivska_Rivnenska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Dniprovska_750kV,csv:Substation_Poltavska_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Substation_Khersonska_330kV,csv:Substation_Kryvorizka_330kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kharkivska_Donbaska,csv:Line_330_Mykolaivska_Khersonska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Lvivska_Rivnenska,csv:Line_330_Mykolaivska_Khersonska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_110_Vinnytska_Koziatyn,csv:OverheadLine_Vinnytska_Kyivska_750kV,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"
+test,csv:Line_330_Kyivska_Cherkaska,csv:Line_330_Lvivska_Rivnenska,0,"Distinct registered assets; compare the named site, unit, phase or endpoints"

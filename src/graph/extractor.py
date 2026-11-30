@@ -20,6 +20,7 @@ class GraphContextExtractor:
         password: str | None = None,
         nodes_csv: Path = Path("data/nodes.csv"),
         rels_csv: Path = Path("data/relationships.csv"),
+        use_neo4j: bool = True,
     ):
         self.store = GraphStore(
             uri=uri,
@@ -27,6 +28,7 @@ class GraphContextExtractor:
             password=password,
             nodes_csv=nodes_csv,
             rels_csv=rels_csv,
+            use_neo4j=use_neo4j,
         )
         self.linker = EntityLinker(self.store.nodes)
         self.formatter = GraphFormatter()

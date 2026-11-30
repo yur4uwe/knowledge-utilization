@@ -1,0 +1,34 @@
+@prefix q: <urn:lab14:rule:> .
+@prefix e: <http://www.semanticweb.org/ontologies/2026/energy-system#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+q:RDF-LABEL a sh:NodeShape ;
+    sh:targetClass owl:NamedIndividual ;
+    sh:property q:LABEL .
+q:LABEL a sh:PropertyShape ;
+    sh:path rdfs:label ; sh:minCount 1 ; sh:uniqueLang true .
+
+q:RDF-ID a sh:NodeShape ;
+    sh:targetClass owl:NamedIndividual ;
+    sh:property q:IDENTIFIER .
+q:IDENTIFIER a sh:PropertyShape ;
+    sh:path e:hasAssetIdentifier ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:string ; sh:pattern "^[A-Z0-9_-]+$" .
+
+q:RDF-TRIP a sh:NodeShape ;
+    sh:targetClass e:RelayProtectionAction ;
+    sh:property q:TRIP .
+q:TRIP a sh:PropertyShape ;
+    sh:path e:hasTripTimeMS ; sh:minCount 1 ; sh:maxCount 1 ;
+    sh:datatype xsd:integer ; sh:minInclusive 10 ; sh:maxInclusive 5000 .
+
+q:RDF-POWER a sh:NodeShape ;
+    sh:targetSubjectsOf e:hasRatedActivePowerMW ;
+    sh:property q:POWER .
+q:POWER a sh:PropertyShape ;
+    sh:path e:hasRatedActivePowerMW ; sh:maxCount 1 ;
+    sh:datatype xsd:double ; sh:minExclusive 0 .

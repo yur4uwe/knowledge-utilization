@@ -1,0 +1,208 @@
+{
+  "pair-judge-v1": [
+    {
+      "claim": "Dniester_PSPS_Unit vs Dniester_PSPS_Unit2",
+      "supported": false,
+      "reason": "Same site and type, but different hydro units."
+    },
+    {
+      "claim": "RivneNPP_Unit1 vs RivneNPP_Unit2",
+      "supported": false,
+      "reason": "Same site and type, but different nuclear units."
+    },
+    {
+      "claim": "SouthUkraineNPP_Unit1 vs SouthUkraineNPP_Unit2",
+      "supported": false,
+      "reason": "Same site and type, but different nuclear units."
+    },
+    {
+      "claim": "Ladyzhyn_TPP_Unit1 vs Ladyzhyn_TPP_Unit2",
+      "supported": false,
+      "reason": "Same site and type, but different thermal blocks."
+    }
+  ],
+  "correction-review-v1": [
+    {
+      "claim": "The RDF source records 1000 MW on each of the two transformer IDs; the CSV export drops those values to 0. Copy the RDF values as projection fidelity, without claiming real-world nameplate accuracy.",
+      "supported": true,
+      "reason": "The proposed correction follows if the supplied comparison verifies both the RDF values and the CSV zero values; copying source values addresses projection fidelity without asserting independent physical accuracy."
+    },
+    {
+      "claim": "RDF distinguishes separate operating status values for two consumers; the CSV generator substitutes CONNECTED for both. Preserve the RDF status values.",
+      "supported": true,
+      "reason": "If the comparison establishes distinct RDF statuses and a generator substitution, preserving the source distinctions follows directly."
+    },
+    {
+      "claim": "The generator populates dgaH2Ppm with an integer trip time for protection rows. Move it to tripTimeMS; retain genuine transformer DGA readings.",
+      "supported": true,
+      "reason": "The field relocation follows if the comparison verifies that the integer represents trip time rather than hydrogen concentration. The semantic interpretation and identification of genuine DGA readings require verification."
+    },
+    {
+      "claim": "The generator assigns one default timestamp for all rows without a supplied date, whereas the mapping document defines validFrom as a telemetry capture date. Treat those defaults as unknown, preserving separately any supplied dates.",
+      "supported": true,
+      "reason": "A shared fallback timestamp is not evidence of a telemetry capture date, so treating it as unknown follows from the stated comparison. The supplied dates still need validation as actual capture dates."
+    },
+    {
+      "claim": "The imported RDF action and frequency-control process are labelled ProtectionDevice. Use SystemProcess in the projection, leaving hardware rows unchanged.",
+      "supported": true,
+      "reason": "The correction follows if the comparison confirms these are processes rather than hardware. The classification should receive owner review because it changes semantic type mappings."
+    },
+    {
+      "claim": "The BESS corpus section's charge-to-discharge timing is equipment response and does not establish a universal procurement deadline for FFR.",
+      "supported": true,
+      "reason": "A measured or described equipment response time does not by itself establish a procurement deadline. The distinction depends on the corpus wording and any separate market or contractual evidence."
+    }
+  ],
+  "accuracy-review-v2": [
+    {
+      "claim": "Autotransformer_AT1_Zakhidna",
+      "supported": false,
+      "reason": "capacityMW differs: reference 1000.0, projection 0.0."
+    },
+    {
+      "claim": "Dniester_PSPS_Unit",
+      "supported": true,
+      "reason": "All supplied fields match."
+    },
+    {
+      "claim": "Dnipro_HPP_Unit1",
+      "supported": true,
+      "reason": "All supplied fields match."
+    },
+    {
+      "claim": "FCR_Primary_Frequency_Response",
+      "supported": true,
+      "reason": "The supplied name matches."
+    },
+    {
+      "claim": "Frequency_Drop_Event_50Hz",
+      "supported": true,
+      "reason": "Both supplied fields match."
+    },
+    {
+      "claim": "Kakhovka_Solar_SES",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "KhmelnytskyiNPP_Unit1",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Kyiv_Residential_Consumer",
+      "supported": false,
+      "reason": "Status differs: reference is LOAD_ACTIVE_BASE, projection is CONNECTED."
+    },
+    {
+      "claim": "Kyivska_Substation_750kV",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Line_Overload_Vinnytska_330kV",
+      "supported": true,
+      "reason": "The supplied name matches exactly."
+    },
+    {
+      "claim": "Lviv_Industrial_Consumer",
+      "supported": false,
+      "reason": "status differs: reference LOAD_ACTIVE_DR_ENABLED, projection CONNECTED"
+    },
+    {
+      "claim": "OverheadLine_Vinnytska_Kyivska_750kV",
+      "supported": true,
+      "reason": "All supplied fields match."
+    },
+    {
+      "claim": "OverheadLine_Zakhidna_Vinnytska_750kV",
+      "supported": true,
+      "reason": "All supplied fields match."
+    },
+    {
+      "claim": "Pokrovska_Solar_SES",
+      "supported": true,
+      "reason": "All supplied fields match."
+    },
+    {
+      "claim": "RelayProtection_Trip_Line750",
+      "supported": false,
+      "reason": "tripTimeMS is missing in the projection; reference value is 65."
+    },
+    {
+      "claim": "ShortCircuit_Fault_Line750",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Substation_Vinnytska_750kV",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Substation_Zakhidnoukrainska_750kV",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Transformer_T1_Kyivska",
+      "supported": false,
+      "reason": "capacityMW differs: reference is 1000.0, projection is 0.0."
+    },
+    {
+      "claim": "Trypilska_ThermalPowerPlant",
+      "supported": true,
+      "reason": "All supplied fields match; numeric values are equal."
+    },
+    {
+      "claim": "Zaporizhia_Wind_WPP",
+      "supported": true,
+      "reason": "All supplied graph fields match; numeric strings equal the reference values."
+    },
+    {
+      "claim": "doc04_n_minus_one_criterion_c01",
+      "supported": true,
+      "reason": "The projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc20_black_start_procedures_c01_p1",
+      "supported": true,
+      "reason": "The projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc23_synchrophasors_wams_c01_p1",
+      "supported": true,
+      "reason": "The projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc25_chp_cogeneration_dispatch_c01_p1",
+      "supported": true,
+      "reason": "The projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc21_sf6_gas_monitoring_c01_p1",
+      "supported": true,
+      "reason": "Projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc17_imbalance_settlement_c01_p1",
+      "supported": true,
+      "reason": "Projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc08_transformer_protection_c01_p1",
+      "supported": true,
+      "reason": "Projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc09_distance_protection_c01_p1",
+      "supported": true,
+      "reason": "Projected text is an exact excerpt of the reference."
+    },
+    {
+      "claim": "doc28_wams_damping_algorithms_c01_p1",
+      "supported": true,
+      "reason": "Projected text is an exact excerpt of the reference."
+    }
+  ]
+}

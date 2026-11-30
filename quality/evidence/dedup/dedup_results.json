@@ -1,0 +1,156 @@
+{
+  "seed": 14,
+  "threshold": 0.95,
+  "dev": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 0,
+    "tn": 39,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "blocked_out": 5
+  },
+  "test": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 40,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "blocked_out": 2
+  },
+  "source_records": 180,
+  "canonical_entities": 159,
+  "unmerge_round_trip": true,
+  "all_pair_blocking_rejections": 11985,
+  "proposed_matches": [
+    {
+      "left": "csv:Autotransformer_AT1_Zakhidna",
+      "right": "rdf:Autotransformer_AT1_Zakhidna",
+      "score": 0.9999999642372133,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Dniester_PSPS_Unit",
+      "right": "rdf:Dniester_PSPS_Unit",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Dnipro_HPP_Unit1",
+      "right": "rdf:Dnipro_HPP_Unit1",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:FCR_Primary_Frequency_Response",
+      "right": "rdf:FCR_Primary_Frequency_Response",
+      "score": 0.95,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Frequency_Drop_Event_50Hz",
+      "right": "rdf:Frequency_Drop_Event_50Hz",
+      "score": 0.9500000357627869,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Kakhovka_Solar_SES",
+      "right": "rdf:Kakhovka_Solar_SES",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:KhmelnytskyiNPP_Unit1",
+      "right": "rdf:KhmelnytskyiNPP_Unit1",
+      "score": 1.000000035762787,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Kyiv_Residential_Consumer",
+      "right": "rdf:Kyiv_Residential_Consumer",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Kyivska_Substation_750kV",
+      "right": "rdf:Kyivska_Substation_750kV",
+      "score": 0.9999999642372133,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Line_Overload_Vinnytska_330kV",
+      "right": "rdf:Line_Overload_Vinnytska_330kV",
+      "score": 0.9500000357627869,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Lviv_Industrial_Consumer",
+      "right": "rdf:Lviv_Industrial_Consumer",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:OverheadLine_Vinnytska_Kyivska_750kV",
+      "right": "rdf:OverheadLine_Vinnytska_Kyivska_750kV",
+      "score": 1.000000035762787,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:OverheadLine_Zakhidna_Vinnytska_750kV",
+      "right": "rdf:OverheadLine_Zakhidna_Vinnytska_750kV",
+      "score": 1.000000035762787,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Pokrovska_Solar_SES",
+      "right": "rdf:Pokrovska_Solar_SES",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:RelayProtection_Trip_Line750",
+      "right": "rdf:RelayProtection_Trip_Line750",
+      "score": 0.95,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:ShortCircuit_Fault_Line750",
+      "right": "rdf:ShortCircuit_Fault_Line750",
+      "score": 0.95,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Substation_Vinnytska_750kV",
+      "right": "rdf:Substation_Vinnytska_750kV",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Substation_Zakhidnoukrainska_750kV",
+      "right": "rdf:Substation_Zakhidnoukrainska_750kV",
+      "score": 1.000000035762787,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Transformer_T1_Kyivska",
+      "right": "rdf:Transformer_T1_Kyivska",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Trypilska_ThermalPowerPlant",
+      "right": "rdf:Trypilska_ThermalPowerPlant",
+      "score": 1.0,
+      "projection_identity_verified": true
+    },
+    {
+      "left": "csv:Zaporizhia_Wind_WPP",
+      "right": "rdf:Zaporizhia_Wind_WPP",
+      "score": 1.0,
+      "projection_identity_verified": true
+    }
+  ]
+}

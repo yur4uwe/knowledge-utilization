@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "doc_id", "title", "section", "type", "date", "sensitivity", "source_url", "text"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^doc[0-9]+_[a-z0-9_]+_c[0-9]+(?:_p[0-9]+)?$"},
+    "doc_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "section": {"type": "string", "minLength": 1},
+    "type": {"enum": ["regulation", "technical_spec", "manual"]},
+    "date": {"type": "string", "format": "date"},
+    "sensitivity": {"enum": ["public", "internal", "restricted"]},
+    "source_url": {"type": "string", "pattern": "^https?://[^ ]+$"},
+    "text": {"type": "string", "minLength": 1}
+  }
+}
