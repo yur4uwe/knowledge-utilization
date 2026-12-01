@@ -150,7 +150,7 @@ def main():
     for row in rules + llm:
         if row["doc_id"] not in docs or row["source_sha256"] != docs[row["doc_id"]]["sha256"]:
             raise ValueError("Prediction written against a different corpus or split")
-    logs = read_jsonl(f"llm_log/lab13/llm-{args.split}.jsonl")
+    logs = read_jsonl(f"docs/llm_log/lab13/llm-{args.split}.jsonl")
     results = evaluate(set(docs), gold, rules, llm, logs)
     Path(args.output).write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
     for method in ("rules", "llm"):

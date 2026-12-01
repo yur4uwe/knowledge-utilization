@@ -17,7 +17,7 @@ DEFAULT_FALLBACK_PROMPT = (
 )
 
 
-def load_prompt_template(path: Path = Path("prompts/rag_v1.md")) -> str:
+def load_prompt_template(path: Path = Path("src/rag/prompts/rag_v1.md")) -> str:
     """
     Loads prompt template from disk, with fallback upon missing file or read errors.
     """

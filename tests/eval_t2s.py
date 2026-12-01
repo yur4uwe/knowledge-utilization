@@ -1,7 +1,7 @@
 """
 Text-to-SPARQL Evaluation Pipeline
 Pipeline stages:
-1. Load gold dataset (tests/t2s.jsonl) and LLM outputs (llm_log/...)
+1. Load gold dataset (tests/t2s.jsonl) and LLM outputs (docs/llm_log/...)
 2. SPARQL Syntax Parser (rdflib SPARQL parser)
 3. Schema Adherence Checker (validates against vocabulary in data/kb.ttl)
 4. Triplestore Execution with LIMIT against Fuseki endpoint
@@ -18,8 +18,8 @@ from rdflib.plugins.sparql.parser import parseQuery
 FUSEKI_ENDPOINT = "http://localhost:3030/energy/sparql"
 KB_FILE = "data/kb.ttl"
 T2S_GOLD_FILE = "tests/t2s.jsonl"
-LOG_V1 = "llm_log/t2s_prompt_v1_baseline.json"
-LOG_V2 = "llm_log/t2s_prompt_v2_refined.json"
+LOG_V1 = "docs/llm_log/t2s_prompt_v1_baseline.json"
+LOG_V2 = "docs/llm_log/t2s_prompt_v2_refined.json"
 
 
 def extract_schema_vocabulary(ttl_path: str):

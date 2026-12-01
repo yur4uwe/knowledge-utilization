@@ -4,11 +4,11 @@ from datetime import timedelta
 
 from fastapi.testclient import TestClient
 
-from reco.api import app
-from reco.catalog import AS_OF, FRESHNESS_DAYS, Catalog
-from reco.demo import demo
-from reco.interactions import TEST
-from reco.recommend import paraphrases
+from src.reco.api import app
+from src.reco.catalog import AS_OF, FRESHNESS_DAYS, Catalog
+from src.reco.demo import demo
+from src.reco.interactions import TEST
+from src.reco.recommend import paraphrases
 
 
 def test_catalog_filters():

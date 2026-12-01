@@ -15,7 +15,7 @@ URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 USER = os.getenv("NEO4J_USER", "neo4j")
 PASSWORD = os.getenv("NEO4J_PASSWORD", "password123")
 
-IMPORT_DIR = Path(__file__).resolve().parent.parent.parent / "import"
+IMPORT_DIR = Path(__file__).resolve().parent.parent.parent / "infra" / "import"
 
 
 def run_cypher_file(session, file_path):

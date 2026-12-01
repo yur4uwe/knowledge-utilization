@@ -1,6 +1,6 @@
-# Not realted to the repo, just adjacent for convenience
-instructions/
-reports/
+# Local course materials
+/docs/instructions/
+/docs/reports/
 
 # Lab pdf files
 *.zip

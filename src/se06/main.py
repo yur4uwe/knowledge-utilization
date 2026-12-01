@@ -178,8 +178,8 @@ def run_pipeline() -> Dict[str, Any]:
         ],
     }
 
-    # Persist results in reports/resources/se06_results.json
-    res_dir = root_dir / "reports" / "resources"
+    # Persist results in docs/reports/resources/se06_results.json
+    res_dir = root_dir / "docs" / "reports" / "resources"
     res_dir.mkdir(parents=True, exist_ok=True)
     out_file = res_dir / "se06_results.json"
     with out_file.open("w", encoding="utf-8") as f:

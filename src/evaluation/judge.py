@@ -18,7 +18,7 @@ class FaithfulnessJudge:
     def __init__(
         self,
         llm_client: LLMClient | None = None,
-        log_path: Path = Path("llm_log/rag_judge_eval.jsonl"),
+        log_path: Path = Path("docs/llm_log/rag_judge_eval.jsonl"),
     ):
         self.llm = llm_client or LLMClient.cli(effort="low")
         self.log_path = log_path

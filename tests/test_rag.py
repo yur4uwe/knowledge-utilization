@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from api.security import SlidingWindowRateLimiter
+from src.api.security import SlidingWindowRateLimiter
 from src.evaluation.metrics import (
     calculate_cohens_kappa,
     calculate_latency_percentiles,

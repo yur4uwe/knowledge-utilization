@@ -1,5 +1,5 @@
 """
-Execute all Cypher queries (CQ1-CQ8 + Impact Analysis 1-2) against Neo4j and format results for docs/cypher_results.md
+Execute all Cypher queries (CQ1-CQ8 + Impact Analysis 1-2) against Neo4j and format results for docs/lab09/cypher_results.md
 """
 
 import json
@@ -15,7 +15,7 @@ URI = os.getenv("NEO4J_URI", "bolt://localhost:7687")
 USER = os.getenv("NEO4J_USER", "neo4j")
 PASSWORD = os.getenv("NEO4J_PASSWORD", "password123")
 
-QUERIES_DIR = Path(__file__).resolve().parent.parent.parent / "queries"
+QUERIES_DIR = Path(__file__).resolve().parent.parent.parent / "infra" / "queries"
 
 
 def main():
@@ -44,7 +44,7 @@ def main():
 
     out_json = (
         Path(__file__).resolve().parent.parent.parent
-        / "docs"
+        / "docs" / "lab09"
         / "cypher_execution_results.json"
     )
     with open(out_json, "w", encoding="utf-8") as f:

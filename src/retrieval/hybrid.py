@@ -306,7 +306,7 @@ def run_hybrid_experiments():
             f"  Ranks -> BM25: {r_bm25}, Dense: {r_dense}, RRF: {r_rrf}, Rerank: {r_rerank}"
         )
 
-    out_file = Path("docs/hybrid_experiments_results.json")
+    out_file = Path("docs/lab10/hybrid_experiments_results.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(case_results, f, indent=2, ensure_ascii=False)
     print(f"\nCase study results written to {out_file}")

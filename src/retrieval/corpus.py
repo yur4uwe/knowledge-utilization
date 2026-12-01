@@ -1,6 +1,6 @@
 """
 Corpus construction and preprocessing pipeline for Lab 10: Vector Storage & Semantic Search.
-Reads Markdown knowledge base files directly from kb/*.md.
+Reads Markdown knowledge base files directly from data/kb/*.md.
 Parses YAML frontmatter and H2 section titles, normalizes text, and produces data/corpus.jsonl.
 """
 
@@ -32,7 +32,7 @@ def clean_text(text: str) -> str:
 
 def parse_kb_markdown_file(filepath: Path) -> dict[str, Any]:
     """
-    Parses a single kb/*.md file, extracting frontmatter and H2 sections.
+    Parses a single data/kb/*.md file, extracting frontmatter and H2 sections.
     """
     raw_content = filepath.read_text(encoding="utf-8")
 
@@ -76,8 +76,8 @@ def parse_kb_markdown_file(filepath: Path) -> dict[str, Any]:
     }
 
 
-def load_all_kb_documents(kb_dir: Path = Path("kb")) -> list[dict[str, Any]]:
-    """Loads and parses all markdown files in the kb/ directory."""
+def load_all_kb_documents(kb_dir: Path = Path("data/kb")) -> list[dict[str, Any]]:
+    """Loads and parses all markdown files in the data/kb/ directory."""
     md_files = sorted(kb_dir.glob("*.md"))
     docs = [parse_kb_markdown_file(f) for f in md_files]
     return docs
@@ -152,7 +152,7 @@ build_corpus = build_corpus_and_chunks
 
 
 if __name__ == "__main__":
-    kb_directory = Path("kb")
+    kb_directory = Path("data/kb")
     out_path = Path("data/corpus.jsonl")
     result = build_corpus_and_chunks(kb_directory, out_path)
     print(

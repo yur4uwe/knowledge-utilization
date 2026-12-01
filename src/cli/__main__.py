@@ -22,11 +22,11 @@ def main() -> None:
     subparsers.add_parser("verify-graph", help="Check Neo4j graph connectivity and constraints")
 
     # Retrieval commands
-    subparsers.add_parser("build-corpus", help="Build and normalize data/corpus.jsonl from kb/*.md")
+    subparsers.add_parser("build-corpus", help="Build and normalize data/corpus.jsonl from data/kb/*.md")
     subparsers.add_parser("chunking", help="Benchmark chunking strategies")
     subparsers.add_parser("index", help="Benchmark FAISS vector indexing and tombstone deletion")
     subparsers.add_parser("hybrid", help="Run hybrid search (BM25 + Dense RRF) verification")
-    subparsers.add_parser("populate-kb", help="Populate kb/ directory from markdown templates")
+    subparsers.add_parser("populate-kb", help="Populate data/kb/ directory from markdown templates")
 
     # Evaluation & RAG commands
     subparsers.add_parser("evaluate-gold", help="Evaluate retrieval against gold standard queries")
@@ -58,7 +58,7 @@ def main() -> None:
     elif args.command == "build-corpus":
         from pathlib import Path
         from src.retrieval.corpus import build_corpus_and_chunks
-        build_corpus_and_chunks(Path("kb"), Path("data/corpus.jsonl"))
+        build_corpus_and_chunks(Path("data/kb"), Path("data/corpus.jsonl"))
     elif args.command == "chunking":
         from src.retrieval.chunking import evaluate_chunking_strategies
         evaluate_chunking_strategies()
@@ -71,7 +71,7 @@ def main() -> None:
     elif args.command == "populate-kb":
         from pathlib import Path
         from src.retrieval.populate_kb import generate_kb_files
-        generate_kb_files(Path("kb"))
+        generate_kb_files(Path("data/kb"))
     elif args.command == "evaluate-gold":
         from src.evaluation.evaluate_gold import run_full_evaluation
         run_full_evaluation()

@@ -1,7 +1,7 @@
 """
 Text-to-Cypher Evaluation Pipeline (Tests & Metrics)
 Pipeline stages:
-1. Load gold dataset (tests/t2c.jsonl) and LLM outputs (llm_log/t2c_prompt_v1_baseline.json, llm_log/t2c_prompt_v2_refined.json)
+1. Load gold dataset (tests/t2c.jsonl) and LLM outputs (docs/llm_log/t2c_prompt_v1_baseline.json, docs/llm_log/t2c_prompt_v2_refined.json)
 2. Read-only role validator (blocks mutation statements)
 3. Schema adherence checker (labels and relationship types against LPG schema)
 4. LIMIT clause safety checker / injector
@@ -116,7 +116,7 @@ def test_t2c_pipeline():
         "v1_baseline": res_v1,
         "v2_refined": res_v2
     }
-    with open(base_dir / "docs" / "t2c_eval_summary.json", "w", encoding="utf-8") as f:
+    with open(base_dir / "docs" / "lab09" / "t2c_eval_summary.json", "w", encoding="utf-8") as f:
         json.dump(eval_summary, f, ensure_ascii=False, indent=2)
 
     assert res_v2["execution_accuracy"] >= 0.90, "Refined prompt execution accuracy should be >= 90%"

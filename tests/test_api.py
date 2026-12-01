@@ -1,5 +1,5 @@
 """
-Automated Integration and RBAC Test Suite for Lab 11 REST API (api/main.py).
+Automated Integration and RBAC Test Suite for Lab 11 REST API (src/api/main.py).
 Tests:
 1. Health endpoint (GET /health).
 2. API Key authentication & RBAC sensitivity filtering (PUBLIC vs RESTRICTED).
@@ -10,7 +10,7 @@ Tests:
 
 from fastapi.testclient import TestClient
 
-from api.main import RATE_LIMIT_MAX_REQUESTS, app, request_history
+from src.api.main import RATE_LIMIT_MAX_REQUESTS, app, request_history
 
 client = TestClient(app)
 
@@ -84,7 +84,7 @@ def test_ask_validation_error():
 def test_rate_limiting():
     key = "key-test-rate-limit"
     # insert dummy key for testing
-    from api.main import API_KEYS
+    from src.api.main import API_KEYS
     API_KEYS[key] = {"role": "public", "description": "Temp Rate Limit Key"}
     request_history[key].clear()
 

@@ -207,7 +207,7 @@ def evaluate_chunking_strategies(
     query_texts = [q["query"] for q in BENCHMARK_QUERIES]
     q_embeddings = model.encode(query_texts, normalize_embeddings=True)
 
-    raw_docs = load_all_kb_documents(Path("kb"))
+    raw_docs = load_all_kb_documents(Path("data/kb"))
     results = {}
 
     for strat in strategies:
@@ -288,9 +288,9 @@ if __name__ == "__main__":
     import os
 
     res = evaluate_chunking_strategies()
-    out_file = Path("docs/chunking_benchmark_results.json")
+    out_file = Path("docs/lab10/chunking_benchmark_results.json")
     out_file.parent.mkdir(parents=True, exist_ok=True)
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=2, ensure_ascii=False)
-    print("Benchmark complete. Results saved to docs/chunking_benchmark_results.json")
+    print("Benchmark complete. Results saved to docs/lab10/chunking_benchmark_results.json")
     os._exit(0)

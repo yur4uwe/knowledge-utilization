@@ -165,7 +165,7 @@ def main():
         }
 
         with open(
-            Path(__file__).resolve().parent.parent.parent / "docs" / "gds_profile_data.json",
+            Path(__file__).resolve().parent.parent.parent / "docs" / "lab09" / "gds_profile_data.json",
             "w",
             encoding="utf-8",
         ) as f:

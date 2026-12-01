@@ -16,7 +16,7 @@ DB_PATH = "data/energy_hub_olap.duckdb"
 
 def run_and_verify():
     con = duckdb.connect(DB_PATH, read_only=True)
-    sql_files = sorted(glob.glob("sql/olap/*.sql"))
+    sql_files = sorted(glob.glob("infra/sql/olap/*.sql"))
     print(f"Found {len(sql_files)} OLAP SQL files.")
     
     results = {}

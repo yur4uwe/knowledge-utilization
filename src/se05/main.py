@@ -25,7 +25,7 @@ from src.se05.taxonomy_builder import (
 
 def run_pipeline(
     terms_path: str = "src/se05/terms.json",
-    output_dir: str = "reports/resources",
+    output_dir: str = "docs/reports/resources",
 ) -> Dict[str, Any]:
     terms = load_terms(terms_path)
 

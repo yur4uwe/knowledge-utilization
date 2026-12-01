@@ -45,7 +45,7 @@ def run_all(live: bool = False) -> None:
                 print(f"[OK, знайдено: {count} записів]")
         save_cached_results(data)
     else:
-        print("Завантаження верифікованих результатів із reports/resources/se08_results.json:")
+        print("Завантаження верифікованих результатів із docs/reports/resources/se08_results.json:")
         data = load_cached_results()
         queries_res = data.get("queries", {})
         for qid, qdata in QUERIES.items():

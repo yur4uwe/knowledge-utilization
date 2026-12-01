@@ -5,11 +5,11 @@ import duckdb
 import pytest
 from jsonschema import ValidationError
 
-from agent.propose_fact import main as review_cli
-from agent.security_eval import check
-from agent.tools import DIMENSIONS, METRICS, Hub, evidence
-from agent.workflow import verify_draft
-from quality.model import jsonl
+from src.agent.propose_fact import main as review_cli
+from src.agent.security_eval import check
+from src.agent.tools import DIMENSIONS, METRICS, Hub, evidence
+from src.agent.workflow import verify_draft
+from src.quality.model import jsonl
 
 
 def test_read_adapters_enforce_tool_contracts():

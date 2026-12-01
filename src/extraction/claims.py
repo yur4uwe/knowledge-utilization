@@ -9,16 +9,16 @@ from src.extraction.corpus import read_jsonl
 from src.extraction.extract_llm import selected_document_attempts
 
 
-LEDGER = Path("claims/lab13.csv")
+LEDGER = Path("docs/verification/claims/lab13.csv")
 CLAIM_ID = re.compile(r"lab13-\d+")
 
 
 def cli(*args):
-    return subprocess.check_output(["./claim.bash", *args], text=True).strip()
+    return subprocess.check_output(["./docs/verification/claim.bash", *args], text=True).strip()
 
 
 def scoped_candidates():
-    for doc in read_jsonl("llm_log/lab13/llm-test.jsonl"):
+    for doc in read_jsonl("docs/llm_log/lab13/llm-test.jsonl"):
         selected = selected_document_attempts(doc)
         for row in (row for call in selected for row in call["accepted"]):
             location = f"{doc['doc_id']}:{row['subject']['start']}:{row['object']['start']}"

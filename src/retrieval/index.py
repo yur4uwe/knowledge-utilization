@@ -410,7 +410,7 @@ def evaluate_models_on_corpus():
         "upsert_delete_verification": upsert_delete_log,
     }
 
-    out_file = Path("docs/embeddings_benchmark_results.json")
+    out_file = Path("docs/lab10/embeddings_benchmark_results.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(output_res, f, indent=2, ensure_ascii=False)
     print(f"Benchmark results successfully written to {out_file}")

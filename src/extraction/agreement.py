@@ -92,7 +92,7 @@ def main():
     parser.add_argument("--corpus", default="data/lab13/corpus.jsonl")
     parser.add_argument("--gold", default="data/lab13/gold.jsonl")
     parser.add_argument("--output", default="data/lab13/agreement.jsonl")
-    parser.add_argument("--audit", default="llm_log/lab13/agreement.jsonl")
+    parser.add_argument("--audit", default="docs/llm_log/lab13/agreement.jsonl")
     parser.add_argument("--second-model", default=AGREEMENT_MODEL)
     parser.add_argument("--human-template", help="Write unlabeled units to this path, then exit")
     parser.add_argument("--human-labels", help="Read completed template with one label per unit")

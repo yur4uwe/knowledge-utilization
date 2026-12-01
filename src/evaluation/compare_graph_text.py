@@ -1,7 +1,7 @@
 """
 Comparative Evaluation: Text-only RAG vs Text + Subgraph (Knowledge Graph) for Lab 11 Result 2.
 Evaluates 10 complex topology and dependency queries on the Ukrainian Power Grid.
-Generates docs/graph_vs_text.md with comparative tables, token costs, and qualitative insights.
+Generates docs/lab11/graph_vs_text.md with comparative tables, token costs, and qualitative insights.
 """
 
 from pathlib import Path
@@ -19,7 +19,7 @@ def run_comparative_experiment() -> None:
     pipeline = RAGPipeline(top_k=4)
     results = run_comparative_benchmark(pipeline)
 
-    out_path = generate_graph_vs_text_report(results, output_path=Path("docs/graph_vs_text.md"))
+    out_path = generate_graph_vs_text_report(results, output_path=Path("docs/lab11/graph_vs_text.md"))
     print(f"\nSaved comparative report to {out_path}")
 
 

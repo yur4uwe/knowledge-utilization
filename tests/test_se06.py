@@ -145,6 +145,6 @@ def test_pipeline_persistence(pipeline_results):
     assert pipeline_results["corrections_count"] >= 5
     assert pipeline_results["overall_pearson_r"] > 0.90
 
-    out_file = Path("reports/resources/se06_results.json")
+    out_file = Path("docs/reports/resources/se06_results.json")
     assert out_file.exists()
     assert out_file.stat().st_size > 500

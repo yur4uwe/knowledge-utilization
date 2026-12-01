@@ -1,7 +1,7 @@
 """
 Gold Standard Construction and Systematic Evaluation Pipeline for Lab 10.
 Implements:
-1. Generation of eval/gold.jsonl (40 queries across 4 categories: keyword, paraphrase, multihop, unanswerable)
+1. Generation of data/eval/gold.jsonl (40 queries across 4 categories: keyword, paraphrase, multihop, unanswerable)
 2. Dual-annotator agreement evaluation (Cohen's Kappa) on 10 queries
 3. Systematic benchmarking of 4 configurations:
    - BM25
@@ -9,7 +9,7 @@ Implements:
    - Hybrid RRF (k=60)
    - Hybrid RRF + Cross-Encoder Rerank
 4. Measurement of Recall@5, Recall@10, MRR, nDCG@10, and Latency
-5. Generation of llm_log/synthetic_queries_generation.json audit record
+5. Generation of docs/llm_log/synthetic_queries_generation.json audit record
 """
 
 import json
@@ -476,10 +476,10 @@ class BConf(NamedTuple):
 def run_full_evaluation():
     engine = HybridSearchEngine()
 
-    gold_path = Path("eval/gold.jsonl")
+    gold_path = Path("data/eval/gold.jsonl")
     write_gold_file(gold_path)
 
-    log_path = Path("llm_log/synthetic_queries_generation.json")
+    log_path = Path("docs/llm_log/synthetic_queries_generation.json")
     write_llm_expert_log(log_path)
 
     kappa_res = compute_cohens_kappa_on_sample(engine)
@@ -561,7 +561,7 @@ def run_full_evaluation():
 
     final_payload = {"cohens_kappa": kappa_res, "evaluation_summary": eval_summary}
 
-    out_file = Path("docs/search_eval_results.json")
+    out_file = Path("docs/lab10/search_eval_results.json")
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(final_payload, f, indent=2, ensure_ascii=False)
     print(f"\nAll benchmark evaluation metrics saved to {out_file}")

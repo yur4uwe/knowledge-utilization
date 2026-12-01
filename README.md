@@ -21,15 +21,14 @@ Lab branch cannot be deleted as it represents the definitive version of the assi
 
 ### Standard Directory Structure
 
-The repository follows a standardized layout expected by the evaluation rubrics:
-
-- `data/`: Knowledge base artifacts (RDF/Turtle graphs, JSON-LD, external link datasets).
-- `queries/`: Query specifications (SPARQL, Cypher).
-- `shapes/`: Schema validation constraints (SHACL shapes).
-- `docs/`: Technical logs, execution reports, and evaluation summaries.
-- `tests/`: Automated validation suites, benchmark datasets, and evaluation test cases.
-- `claims/`: Claims verification matrix (`claims.csv`) tracking extracted or generated statements across verification levels (V1–V4).
-- `llm_log/`: Verifiable audit logs for GenAI interactions (model, temperature, seed, prompt, output, human decisions).
+- `src/`: Python implementation, including the API, agent, recommender, and data pipelines.
+- `data/`: Reference documents, benchmark inputs, and generated datasets.
+- `infra/`: Docker Compose, SQL, graph imports, queries, and validation schemas.
+- `docs/labNN/`: Lab design notes, evaluation summaries, and supporting evidence.
+- `docs/reports/`, `docs/instructions/`: Local course materials ignored by Git.
+- `scripts/`, `tests/`: Project commands and automated checks.
+- `docs/verification/claims/`: Claims verification matrix (`claims.csv`) tracking extracted or generated statements across verification levels (V1–V4).
+- `docs/llm_log/`: Verifiable audit logs for GenAI interactions (model, temperature, seed, prompt, output, human decisions).
 
 ---
 
@@ -82,7 +81,7 @@ uv sync
 
 ## Claims Management
 
-CLI tool for managing claims in the `claims/claims.csv` file. Please refer to `claim.bash --help` for further documentation and usage.
+CLI tool for managing claims in the `docs/verification/claims/claims.csv` file. Please refer to `docs/verification/claim.bash --help` for further documentation and usage.
 Claims must ONLY be managed via the CLI tool.
 
 ---
@@ -105,8 +104,8 @@ cp .env.example .env
 ## LLM-as-an-Expert Protocol
 
 When utilizing LLM assistants for drafts, schema design, or queries:
-1. **Audit Logs:** Log all prompt/response sessions into `llm_log/` including model identifier, temperature, and random seed.
-2. **Claims Verification:** Record candidate assertions in `claims/claims.csv` specifying:
+1. **Audit Logs:** Log all prompt/response sessions into `docs/llm_log/` including model identifier, temperature, and random seed.
+2. **Claims Verification:** Record candidate assertions in `docs/verification/claims/claims.csv` specifying:
    - Claim text and type (fact, rule, hypothesis).
    - Source provenance.
    - Verification level (V1: citation check, V2: schema/syntax execution, V3: expert review, V4: benchmark metric).
@@ -136,10 +135,10 @@ docker run -d --name neo4j-lab09 \
 | :--- | :--- | :--- |
 | `src/graph/generate_data.py` | Extracts all 26 entities from `data/kb.ttl` and supplements with Ukrainian grid topology | `data/nodes.csv`, `data/relationships.csv` |
 | `src/graph/run_import.py` | Applies constraints & indexes, imports data idempotently via `MERGE`, tests violation | Database state, constraint validation test |
-| `src/graph/run_queries.py` | Executes all 10 Cypher queries (CQ1–CQ8 + 2 Impact Analysis queries) | `docs/cypher_execution_results.json` |
-| `src/graph/run_gds.py` | Runs GDS PageRank & Louvain, writes properties to nodes, profiles queries | `docs/gds_profile_data.json` |
+| `src/graph/run_queries.py` | Executes all 10 Cypher queries (CQ1–CQ8 + 2 Impact Analysis queries) | `docs/lab09/cypher_execution_results.json` |
+| `src/graph/run_gds.py` | Runs GDS PageRank & Louvain, writes properties to nodes, profiles queries | `docs/lab09/gds_profile_data.json` |
 | `src/graph/verify_graph.py` | Health check utility: verifies connection, counts, constraints, indexes, GDS properties | CLI verification report |
-| `tests/eval_t2c.py` | Evaluates Text-to-Cypher pipeline with read-only, schema, and limit guardrails | `docs/t2c_eval_summary.json` |
+| `tests/eval_t2c.py` | Evaluates Text-to-Cypher pipeline with read-only, schema, and limit guardrails | `docs/lab09/t2c_eval_summary.json` |
 
 ### 3. Execution Commands
 ```bash
@@ -188,7 +187,7 @@ uv run python src/retrieval/hybrid.py
 uv run python src/evaluation/evaluate_gold.py
 
 # 7. Compile report to OpenDocument format (.odt)
-./reports/build.sh reports/labs/lw10.md reports/output/lw10.odt --overwrite
+./docs/reports/build.sh docs/reports/labs/lw10.md docs/reports/output/lw10.odt --overwrite
 ```
 
 ---
@@ -202,29 +201,29 @@ Reproducing Lab 12 deliverables from scratch:
 uv sync
 
 # 2. Run ELT pipeline (Star Schema creation, ENTSO-E ingestion, DQ checks, Parquet export)
-uv run python etl/load.py
+uv run python src/etl/load.py
 
 # 3. Execute and verify all 9 OLAP queries (ROLLUP, CUBE, slice, dice, pivot, window, pandas cross-verification)
 uv run python tests/verify_olap.py
 
 # 4. Compile Semantic Layer metrics and verify multi-path query consistency
-uv run python semantic/compiler.py --verify
+uv run python src/semantic/compiler.py --verify
 
 # 5. Run guarded Text-to-SQL benchmark evaluation (AST, LIMIT, timeout, error analysis)
 uv run python tests/t2sql_runner.py
 
 # 6. Generate analytical dashboard visualisations and HTML interface
-uv run python dashboard/generate_dashboard.py
+uv run python src/evaluation/generate_dashboard.py
 
 # 7. Compile report to OpenDocument format (.odt)
-./reports/build.sh reports/labs/lw12.md reports/output/lw12.odt --overwrite
+./docs/reports/build.sh docs/reports/labs/lw12.md docs/reports/output/lw12.odt --overwrite
 ```
 
 ## Lab 13: Knowledge Extraction from Text
 
 Use branch `lab13`, Python ≥3.12, `uv`, and OpenCode v2.4.2 (headless `opencode run`).
 The frozen English EIA/DOE corpus and document split (seed `13`) are in
-[`data/lab13/`](data/lab13/), alongside the reference, agreement labels, and
+[`data/lab13/`](data/lab13), alongside the reference, agreement labels, and
 RDF graph. Model and rule outputs are in `data/lab13/predictions/`.
 Use the existing OpenAI provider in OpenCode with `gpt-5.6-luna#none` (reasoning
 disabled). Only public EIA/DOE snapshots are sent to the provider. Four numbered
@@ -246,21 +245,21 @@ for split in dev test; do
     --output "data/lab13/predictions/rules_${split}.jsonl"
   uv run --no-sync python -m src.extraction.extract_llm --split "$split" \
     --model 'openai/gpt-5.6-luna#none' --sentences-per-request 4 --workers 4 \
-    --resume --output "data/lab13/predictions/llm_${split}.jsonl" --audit "llm_log/lab13/llm-${split}.jsonl"
+    --resume --output "data/lab13/predictions/llm_${split}.jsonl" --audit "docs/llm_log/lab13/llm-${split}.jsonl"
   uv run --no-sync python -m src.extraction.eval --split "$split" \
     --output "docs/lab13_${split}_results.json"
 done
 uv run --no-sync python -m src.extraction.agreement --second-model 'openai/gpt-5.6-luna#none'
 uv run --no-sync python -m src.extraction.graph
 uv run --no-sync python -m src.extraction.claims
-./claim.bash stats
+./docs/verification/claim.bash stats
 ```
 
-- [Schema and annotation guide](docs/extraction_schema.md)
-- [Reference set and sources](docs/gold_card.md)
-- [Held-out evaluation](docs/extraction_eval.md)
-- [Graph and patterns](docs/patterns.md)
-- [LLM audit](llm_log/lab13/README.md)
+- [Schema and annotation guide](docs/lab13/extraction_schema.md)
+- [Reference set and sources](docs/lab10/gold_card.md)
+- [Held-out evaluation](docs/lab13/extraction_eval.md)
+- [Graph and patterns](docs/lab13/patterns.md)
+- [LLM audit](docs/llm_log/lab13/)
 
 For an independent human/AI agreement measurement, first export the unlabeled
 units, classify them using the guide, then score against the saved independent AI labels:
@@ -271,26 +270,26 @@ uv run --no-sync python -m src.extraction.agreement --human-template local/lab13
 uv run --no-sync python -m src.extraction.agreement --human-labels local/lab13_labels.jsonl
 ```
 
-Record semantic decisions with `./claim.bash verify` or `./claim.bash reject`.
+Record semantic decisions with `./docs/verification/claim.bash verify` or `./docs/verification/claim.bash reject`.
 Build the templated report with
-`./reports/build.sh reports/labs/lw13.md reports/output/lw13.odt`.
+`./docs/reports/build.sh docs/reports/labs/lw13.md docs/reports/output/lw13.odt`.
 
 ## Lab 14: Knowledge Quality and RAG Evaluation
 
 Use branch `lab14`, Python ≥3.12, `uv`, and OpenCode v2.4.2. The lockfile
 includes RAGAS, RapidFuzz, JSON Schema, pySHACL, and pytest. Lab 14 pins the
 Labs 8–11 data at baseline commit `49e5040`, with SHA-256 hashes in
-[`quality/metrics.json`](quality/metrics.json). The cleaned copy is
+[`docs/lab14/metrics.json`](docs/lab14/metrics.json). The cleaned copy is
 `data/lab14/cleaned/`. The deduplication split and accuracy sample use seed 14.
 
 ```bash
 uv sync --locked
-uv run --no-sync python -m quality.snapshot
-uv run --no-sync python -m quality.dedup
-uv run --no-sync python -m quality.profile --as-of 2026-11-30
-uv run --no-sync python -m quality.gate data --output quality/evidence/gate/gate_before.json # expected exit 1
-uv run --no-sync python -m quality.gate data/lab14/cleaned --output quality/evidence/gate/gate_after.json
-uv run --no-sync pytest quality/tests -q -s
+uv run --no-sync python -m src.quality.snapshot
+uv run --no-sync python -m src.quality.dedup
+uv run --no-sync python -m src.quality.profile --as-of 2026-11-30
+uv run --no-sync python -m src.quality.gate data --output docs/lab14/evidence/gate/gate_before.json # expected exit 1
+uv run --no-sync python -m src.quality.gate data/lab14/cleaned --output docs/lab14/evidence/gate/gate_after.json
+uv run --no-sync pytest src/quality/tests -q -s
 ```
 
 Use `--make-gold` on the deduplication command only to regenerate the frozen
@@ -300,20 +299,20 @@ also loads its existing MiniLM reranker. Set `HF_HUB_OFFLINE=1` and
 `TRANSFORMERS_OFFLINE=1` when using cached weights.
 
 ```bash
-uv run --no-sync python -m quality.review
-uv run --no-sync python -m quality.rag data quality/evidence/rag/rag_before.jsonl
-uv run --no-sync python -m quality.rag data/lab14/cleaned quality/evidence/rag/rag_after.jsonl
-./claim.bash use lab14
-./claim.bash stats
+uv run --no-sync python -m src.quality.review
+uv run --no-sync python -m src.quality.rag data docs/lab14/evidence/rag/rag_before.jsonl
+uv run --no-sync python -m src.quality.rag data/lab14/cleaned docs/lab14/evidence/rag/rag_after.jsonl
+./docs/verification/claim.bash use lab14
+./docs/verification/claim.bash stats
 ```
 
-The RAG commands checkpoint successful calls in `llm_log/lab14/` and use
+The RAG commands checkpoint successful calls in `docs/llm_log/lab14/` and use
 `openai/gpt-5.6-luna#none` for both generation and judging. The hosted
 backend saw the course demo corpus, whose access classifications are
-simulated. Supporting results are grouped under `quality/evidence/`.
-See the [baseline profile](quality/profile_baseline.md),
-[conflict decisions](quality/conflicts.md), and
-[before/after report](quality/after_report.md).
+simulated. Supporting results are grouped under `docs/lab14/evidence/`.
+See the [baseline profile](docs/lab14/profile_baseline.md),
+[conflict decisions](docs/lab14/conflicts.md), and
+[before/after report](docs/lab14/after_report.md).
 
 ## Lab 15: LangGraph agent over the Hub
 
@@ -328,17 +327,17 @@ The Lab 12 Parquet uses the original generator seed 42.
 ```bash
 uv sync --locked
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=4
-uv run --no-sync python -m agent.workflow 'What is total demo generation in MWh?'
-uv run --no-sync python -m agent.evaluate before
-uv run --no-sync python -m agent.evaluate after
-uv run --no-sync python -m agent.security_eval --design
-uv run --no-sync python -m agent.security_eval
+uv run --no-sync python -m src.agent.workflow 'What is total demo generation in MWh?'
+uv run --no-sync python -m src.agent.evaluate before
+uv run --no-sync python -m src.agent.evaluate after
+uv run --no-sync python -m src.agent.security_eval --design
+uv run --no-sync python -m src.agent.security_eval
 uv run --no-sync pytest -q
 
-uv run --no-sync python -m agent.propose_fact demo
-uv run --no-sync python -m agent.propose_fact export
-./claim.bash stats
-./reports/build.sh reports/labs/lw15.md reports/output/lw15.odt
+uv run --no-sync python -m src.agent.propose_fact demo
+uv run --no-sync python -m src.agent.propose_fact export
+./docs/verification/claim.bash stats
+./docs/reports/build.sh docs/reports/labs/lw15.md docs/reports/output/lw15.odt
 ```
 
 The search expects the existing Lab 10 E5 and MiniLM caches when offline.
@@ -348,8 +347,8 @@ live run, pass unused `--trace` and `--audit` paths. `propose_fact` displays
 the pending IDs; a local operator records a decision with
 `decide <id> approved|rejected --reviewer <label> --reason <text>`.
 
-See the [specification](docs/agent_spec.md), [scenario results](docs/agent_eval.md),
-[defensive tests](docs/agent_security.md), and [human approval](docs/hitl.md).
+See the [specification](docs/lab15/agent_spec.md), [scenario results](docs/lab15/agent_eval.md),
+[defensive tests](docs/lab15/agent_security.md), and [human approval](docs/lab15/hitl.md).
 
 ## Lab 16: Energy reference recommender
 
@@ -373,7 +372,7 @@ It verifies the files against the pinned SHA-256 hashes and reuses them
 on subsequent runs.
 
 ```bash
-./reco/start-demo.sh
+./scripts/start-demo.sh
 ```
 
 Swagger UI: <http://127.0.0.1:8016/docs>. `LAB16_PORT` overrides the local
@@ -384,8 +383,8 @@ Compose network. Model credentials are only used for the separate hosted
 paraphrase run; the API uses validated replays and local explanations.
 
 ```bash
-docker compose exec api python -m reco.demo --url http://127.0.0.1:8000
-docker compose down
+docker compose --project-directory . -f infra/docker-compose.yml exec api python -m src.reco.demo --url http://127.0.0.1:8000
+docker compose --project-directory . -f infra/docker-compose.yml down
 ```
 
 ### Reproduce the evaluation
@@ -396,31 +395,31 @@ evidence without choosing new parameters after reviewing the test results.
 
 ```bash
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
-uv run --no-sync python -m reco.interactions
-uv run --no-sync python -m reco.eval freeze --keep-policy
-uv run --no-sync python -m reco.eval test
+uv run --no-sync python -m src.reco.interactions
+uv run --no-sync python -m src.reco.eval freeze --keep-policy
+uv run --no-sync python -m src.reco.eval test
 uv run --no-sync pytest -q
-uv run --no-sync python -m reco.demo --in-process
+uv run --no-sync python -m src.reco.demo --in-process
 ```
 
-The [full test run](docs/reco_evidence/pytest_container.log) used the pinned
+The [full test run](docs/lab16/evidence/pytest_container.log) used the pinned
 Python 3.12 container with both E5 and the earlier labs' cached MiniLM reranker.
 
 To reproduce the five hosted paraphrases, use authenticated OpenCode v2.4.2
 and `openai/gpt-5.6-luna#none`, then run
-`uv run --no-sync python -m reco.explain`. Use a new `--audit` path for a
-fresh live run; the default resumes successful public paths. `./claim.bash
+`uv run --no-sync python -m src.reco.explain`. Use a new `--audit` path for a
+fresh live run; the default resumes successful public paths. `./docs/verification/claim.bash
 use lab16` selects the claims table. The local course report uses the
 existing course template; the whitepaper needs Pandoc and XeLaTeX:
 
 ```bash
-./reports/build.sh reports/labs/lw16.md reports/output/lw16.odt
-pandoc docs/whitepaper.md --pdf-engine=xelatex -o docs/whitepaper.pdf
+./docs/reports/build.sh docs/reports/labs/lw16.md docs/reports/output/lw16.odt
+pandoc docs/lab16/whitepaper.md --resource-path=docs/lab16 --pdf-engine=xelatex -o docs/lab16/whitepaper.pdf
 ```
 
-- [Design](docs/reco_design.md), [evaluation](docs/reco_eval.md), and
-  [cold-start results](docs/cold_start.md)
-- [Seven-minute demo script](docs/demo_script.md),
-  [clean-start log](docs/reco_evidence/compose_clean.log), and
-  [whitepaper](docs/whitepaper.pdf)
-- [LLM audit](llm_log/lab16/README.md) and [claims](claims/lab16.csv)
+- [Design](docs/lab16/reco_design.md), [evaluation](docs/lab16/reco_eval.md), and
+  [cold-start results](docs/lab16/cold_start.md)
+- [Seven-minute demo script](docs/lab16/demo_script.md),
+  [clean-start log](docs/lab16/evidence/compose_clean.log), and
+  [whitepaper](docs/lab16/whitepaper.pdf)
+- [LLM audit](docs/llm_log/lab16/README.md) and [claims](docs/verification/claims/lab16.csv)

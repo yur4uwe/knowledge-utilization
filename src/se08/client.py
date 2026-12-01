@@ -9,7 +9,7 @@ import requests
 WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
 DEFAULT_USER_AGENT = "DomainKnowledgeHub-SE08/1.0 (yur4uwe@gmail.com; educational research) Python/requests"
 DATA_FILE = Path(__file__).resolve().parent / "data" / "se08_results.json"
-REPORTS_FILE = Path(__file__).resolve().parent.parent.parent / "reports" / "resources" / "se08_results.json"
+REPORTS_FILE = Path(__file__).resolve().parent.parent.parent / "docs" / "reports" / "resources" / "se08_results.json"
 RESULTS_FILE = DATA_FILE if DATA_FILE.exists() else REPORTS_FILE
 
 logger = logging.getLogger(__name__)

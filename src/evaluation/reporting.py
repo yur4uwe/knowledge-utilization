@@ -20,7 +20,7 @@ def determine_subgraph_advantage(result_entry: dict[str, Any]) -> str:
 
 
 def generate_graph_vs_text_report(
-    results: list[dict[str, Any]], output_path: Path = Path("docs/graph_vs_text.md")
+    results: list[dict[str, Any]], output_path: Path = Path("docs/lab11/graph_vs_text.md")
 ) -> Path:
     """Generates markdown report comparing text-only vs text+subgraph."""
     if not results:
@@ -94,13 +94,13 @@ def generate_evaluation_report(
     metrics: dict[str, Any],
     kappa: float,
     failures: list[dict[str, Any]],
-    output_path: Path = Path("docs/rag_eval.md"),
+    output_path: Path = Path("docs/lab11/rag_eval.md"),
 ) -> Path:
-    """Generates docs/rag_eval.md report."""
+    """Generates docs/lab11/rag_eval.md report."""
     lines = [
         "# Звіт про оцінювання RAG-системи: Метрики, Суддя та Аналіз провалів (Результат 4)",
         "",
-        "## 1. Структура тестового набору (eval/rag_eval.jsonl)",
+        "## 1. Структура тестового набору (data/eval/rag_eval.jsonl)",
         "",
         f"Тестовий набір містить **{test_cases_count} верифікованих запитів**, структурованих за 4 обов'язковими категоріями:",
         "- **16 запитів з відповіддю (Answerable):** технічні CQ з електроенергетики, що мають прив'язку до золотих фрагментів корпусу.",
@@ -143,9 +143,9 @@ def generate_evaluation_report(
 def generate_optimization_report(
     metrics_before: dict[str, Any],
     metrics_after: dict[str, Any],
-    output_path: Path = Path("docs/rag_optimization.md"),
+    output_path: Path = Path("docs/lab11/rag_optimization.md"),
 ) -> Path:
-    """Generates docs/rag_optimization.md report comparing before and after."""
+    """Generates docs/lab11/rag_optimization.md report comparing before and after."""
     diff_faith = metrics_after["faithfulness"] * 100 - metrics_before["faithfulness"] * 100
     diff_recall = metrics_after["context_recall"] * 100 - metrics_before["context_recall"] * 100
     diff_cit = metrics_after["citation_accuracy"] * 100 - metrics_before["citation_accuracy"] * 100

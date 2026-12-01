@@ -1,5 +1,5 @@
 """
-Populates the knowledge base kb/*.md with 30 authentic documents
+Populates the knowledge base data/kb/*.md with 30 authentic documents
 corresponding to real electrotechnical standards and regulations in Energy System Management.
 """
 
@@ -991,5 +991,5 @@ def generate_kb_files(kb_dir: Path):
 
 
 if __name__ == "__main__":
-    kb_path = Path("kb")
+    kb_path = Path("data/kb")
     generate_kb_files(kb_path)

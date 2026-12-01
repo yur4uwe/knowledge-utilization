@@ -19,8 +19,8 @@ class RAGEvaluator:
 
     def __init__(
         self,
-        eval_data_path: Path = Path("eval/rag_eval.jsonl"),
-        judge_log_path: Path = Path("llm_log/rag_judge_eval.jsonl"),
+        eval_data_path: Path = Path("data/eval/rag_eval.jsonl"),
+        judge_log_path: Path = Path("docs/llm_log/rag_judge_eval.jsonl"),
         judge: FaithfulnessJudge | None = None,
     ):
         self.eval_data_path = eval_data_path

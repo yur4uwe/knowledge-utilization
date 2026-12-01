@@ -108,7 +108,7 @@ def main():
     parser.add_argument("--corpus", default="data/lab13/corpus.jsonl")
     parser.add_argument("--gold", default="data/lab13/gold.jsonl")
     parser.add_argument("--output", default="data/lab13/graph_load.ttl")
-    parser.add_argument("--patterns", default="docs/lab13_patterns_results.json")
+    parser.add_argument("--patterns", default="docs/lab13/lab13_patterns_results.json")
     args = parser.parse_args()
     documents = corpus_documents(args.corpus)
     reference = {claim_key(row, strict=False) for row in read_jsonl(args.gold)}

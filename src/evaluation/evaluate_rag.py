@@ -56,14 +56,14 @@ def run_full_evaluation_pipeline() -> None:
         metrics=metrics_after,
         kappa=kappa,
         failures=FAILURE_CASES,
-        output_path=Path("docs/rag_eval.md"),
+        output_path=Path("docs/lab11/rag_eval.md"),
     )
     print(f"Generated {eval_path}")
 
     opt_path = generate_optimization_report(
         metrics_before=metrics_before,
         metrics_after=metrics_after,
-        output_path=Path("docs/rag_optimization.md"),
+        output_path=Path("docs/lab11/rag_optimization.md"),
     )
     print(f"Generated {opt_path}")
 
