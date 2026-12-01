@@ -350,3 +350,77 @@ the pending IDs; a local operator records a decision with
 
 See the [specification](docs/agent_spec.md), [scenario results](docs/agent_eval.md),
 [defensive tests](docs/agent_security.md), and [human approval](docs/hitl.md).
+
+## Lab 16: Energy reference recommender
+
+The `lab16` demonstrator recommends documents from the cleaned Hub snapshot,
+explains their graph links, and exposes one read-only Lab 12 OLAP metric.
+Interactions are synthetic (seed **16**); `public`, `internal`, and `restricted`
+are course-demo classifications. The catalog date is fixed at 2026-12-01.
+
+### Launch the demo
+
+Use Docker Engine with Compose v2 or later (checked with Compose v5.7.0).
+The graph is Neo4j Community 5.26.33; the API image uses Python 3.12 and the
+repository lockfile via `uv` 0.12.12. A first build needs registry access
+for the Python image and locked packages. The API reads the cached
+`intfloat/multilingual-e5-small` revision
+`614241f622f53c4eeff9890bdc4f31cfecc418b3` offline. The launch script
+copies the three required model files from `HF_HUB_CACHE`
+(default `~/.cache/huggingface/hub`) to `LAB16_MODEL_CACHE`
+(default `~/.cache/hub-lab16/e5`) so container file sharing can read them.
+It verifies the files against the pinned SHA-256 hashes and reuses them
+on subsequent runs.
+
+```bash
+./reco/start-demo.sh
+```
+
+Swagger UI: <http://127.0.0.1:8016/docs>. `LAB16_PORT` overrides the local
+port. Public requests need no key. To enable the operator or admin role,
+set a distinct `LAB16_OPERATOR_KEY` or `LAB16_ADMIN_KEY` in the local
+environment and send it as `X-API-Key`. Neo4j is reachable only on the
+Compose network. Model credentials are only used for the separate hosted
+paraphrase run; the API uses validated replays and local explanations.
+
+```bash
+docker compose exec api python -m reco.demo --url http://127.0.0.1:8000
+docker compose down
+```
+
+### Reproduce the evaluation
+
+Use the locked `uv` environment and existing E5 cache. The catalog and
+frozen outputs are tracked. Use `freeze --keep-policy` to refresh development
+evidence without choosing new parameters after reviewing the test results.
+
+```bash
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+uv run --no-sync python -m reco.interactions
+uv run --no-sync python -m reco.eval freeze --keep-policy
+uv run --no-sync python -m reco.eval test
+uv run --no-sync pytest -q
+uv run --no-sync python -m reco.demo --in-process
+```
+
+The [full test run](docs/reco_evidence/pytest_container.log) used the pinned
+Python 3.12 container with both E5 and the earlier labs' cached MiniLM reranker.
+
+To reproduce the five hosted paraphrases, use authenticated OpenCode v2.4.2
+and `openai/gpt-5.6-luna#none`, then run
+`uv run --no-sync python -m reco.explain`. Use a new `--audit` path for a
+fresh live run; the default resumes successful public paths. `./claim.bash
+use lab16` selects the claims table. The local course report uses the
+existing course template; the whitepaper needs Pandoc and XeLaTeX:
+
+```bash
+./reports/build.sh reports/labs/lw16.md reports/output/lw16.odt
+pandoc docs/whitepaper.md --pdf-engine=xelatex -o docs/whitepaper.pdf
+```
+
+- [Design](docs/reco_design.md), [evaluation](docs/reco_eval.md), and
+  [cold-start results](docs/cold_start.md)
+- [Seven-minute demo script](docs/demo_script.md),
+  [clean-start log](docs/reco_evidence/compose_clean.log), and
+  [whitepaper](docs/whitepaper.pdf)
+- [LLM audit](llm_log/lab16/README.md) and [claims](claims/lab16.csv)

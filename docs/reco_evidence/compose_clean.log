@@ -1,0 +1,140 @@
+ Image hub-lab16-review-api Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 513B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 904B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 ...
+
+#4 [auth] library/python:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#3 DONE 1.2s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 518B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 32.07kB done
+#6 DONE 0.0s
+
+#7 [ 1/16] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#7 DONE 0.0s
+
+#8 [ 2/16] WORKDIR /app
+#8 CACHED
+
+#9 [ 4/16] COPY pyproject.toml uv.lock ./
+#9 CACHED
+
+#10 [ 3/16] RUN pip install --no-cache-dir uv==0.12.12
+#10 CACHED
+
+#11 [ 5/16] RUN uv sync --locked --no-dev
+#11 CACHED
+
+#12 [ 6/16] COPY reco reco
+#12 DONE 0.0s
+
+#13 [ 7/16] COPY agent agent
+#13 DONE 0.0s
+
+#14 [ 8/16] COPY quality/model.py quality/model.py
+#14 DONE 0.0s
+
+#15 [ 9/16] COPY semantic semantic
+#15 DONE 0.0s
+
+#16 [10/16] COPY kb kb
+#16 DONE 0.0s
+
+#17 [11/16] COPY data/lab14/cleaned data/lab14/cleaned
+#17 DONE 0.0s
+
+#18 [12/16] COPY data/lab16/catalog.json data/lab16/interactions.jsonl data/lab16/
+#18 DONE 0.0s
+
+#19 [13/16] COPY data/parquet data/parquet
+#19 DONE 0.0s
+
+#20 [14/16] COPY data/parquet_manifest.json data/parquet_manifest.json
+#20 DONE 0.0s
+
+#21 [15/16] COPY docs/reco_evidence/frozen.json docs/reco_evidence/frozen.json
+#21 DONE 0.0s
+
+#22 [16/16] COPY docs/reco_evidence/explanations.jsonl docs/reco_evidence/explanations.jsonl
+#22 DONE 0.0s
+
+#23 exporting to image
+#23 exporting layers
+#23 exporting layers 0.2s done
+#23 exporting manifest sha256:9fef12ce0773e5a4caf9d4d5d775829b3617757dbe9d0e40cd94043b4a55af4c done
+#23 exporting config sha256:8c714d710da920b0444f05072a0ac0d4989876594ee997837ba26edcd371b499 done
+#23 exporting attestation manifest sha256:de255a14883112891efcd68b02cfe17bc922c7938c445b6ea166f1c009323ed7 done
+#23 exporting manifest list sha256:7b86452dd36a9313233aefa624bc2400b5ffcb67926ff5ae5c5b158a2218b534 done
+#23 naming to docker.io/library/hub-lab16-review-api:latest done
+#23 unpacking to docker.io/library/hub-lab16-review-api:latest 0.1s done
+#23 DONE 0.3s
+
+#24 resolving provenance for metadata file
+#24 DONE 0.0s
+ Image hub-lab16-review-api Built 
+ Network hub-lab16-review_default Creating 
+ Network hub-lab16-review_default Creating 
+ Network hub-lab16-review_default Created 
+ Network hub-lab16-review_default Created 
+ Container hub-lab16-review-graph-1 Creating 
+ Container hub-lab16-review-graph-1 Created 
+ Container hub-lab16-review-api-1 Creating 
+ Container hub-lab16-review-api-1 Created 
+ Container hub-lab16-review-graph-1 Starting 
+ Container hub-lab16-review-graph-1 Started 
+ Container hub-lab16-review-graph-1 Waiting 
+ Container hub-lab16-review-graph-1 Healthy 
+ Container hub-lab16-review-api-1 Starting 
+ Container hub-lab16-review-api-1 Started 
+ Container hub-lab16-review-graph-1 Waiting 
+ Container hub-lab16-review-api-1 Waiting 
+ Container hub-lab16-review-graph-1 Healthy 
+ Container hub-lab16-review-api-1 Healthy 
+NAME                       IMAGE                                                                             COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+hub-lab16-review-api-1     hub-lab16-review-api                                                              "uvicorn reco.api:ap…"   api       39 seconds ago   Up 21 seconds (healthy)   127.0.0.1:8016->8000/tcp
+hub-lab16-review-graph-1   neo4j:5@sha256:577eb43120e8688e62e753e962c47d30044ecaa95147ee5386c29f226b878008   "tini -g -- /startup…"   graph     39 seconds ago   Up 38 seconds (healthy)   7473-7474/tcp, 7687/tcp
+{"status":"ok","as_of":"2026-12-01","graph":"neo4j","hub_nodes_and_edges":[154,269],"public_documents":14}
+Revised graph: Interconnector retained with zero illustrative assets; Neo4j/local paths match for all roles on both dates.
+{"case": 1, "label": "Hybrid recommendations with graph evidence", "status": 200, "response": {"status": "ok", "items": [{"id": "doc11_bess_frequency_response", "title": "IEC 62933-2-1: Промислові акумуляторні накопичувачі (BESS) у сервісах балансування", "source": "https://ua.energy/innovation/bess_technical_specs/", "path": {"document": "doc11_bess_frequency_response", "concept": "Акумуляторні накопичувачі", "topic": "storage"}, "explanation": "Тема «storage» охоплює поняття «Акумуляторні накопичувачі», яке описано в документі «doc11_bess_frequency_response».", "explanation_source": "local_template"}, {"id": "doc01_entsoe_frequency", "title": "Комісійний Регламент (ЄС) 2017/1485 (SOGL): Частотна стійкість та резерви FCR/aFRR/mFRR", "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32017R1485", "path": {"document": "doc01_entsoe_frequency", "concept": "Резерви регулювання частоти", "topic": "storage"}, "explanation": "Тема «storage» охоплює поняття «Резерви регулювання частоти», яке описано в документі «doc01_entsoe_frequency».", "explanation_source": "local_template"}, {"id": "doc29_underfrequency_governor_control", "title": "СОУ ДК 01-2021: Налаштування регуляторів швидкості турбін ТЕС/ГЕС для первинного регулювання (FCR)", "source": "https://ua.energy/generation/governor_tuning_standards/", "path": {"document": "doc29_underfrequency_governor_control", "concept": "Резерви регулювання частоти", "topic": "storage"}, "explanation": "Тема «storage» охоплює поняття «Резерви регулювання частоти», яке описано в документі «doc29_underfrequency_governor_control».", "explanation_source": "local_template"}, {"id": "doc22_reactive_power_facts", "title": "IEEE Std 1052: Керування реактивною потужністю та напругою (FACTS/STATCOM)", "source": "https://standards.ieee.org/ieee/1052/", "path": {"document": "doc22_reactive_power_facts", "concept": "Регулювання напруги"}, "explanation": "Документ «doc22_reactive_power_facts» описує поняття «Регулювання напруги».", "explanation_source": "local_template"}, {"id": "doc15_hvdc_interconnectors", "title": "CIGRE TB 575: Вставки постійного струму та лінії VSC-HVDC у транскордонній синхронізації", "source": "https://ua.energy/hvdc/interconnectors_guide/", "path": {"document": "doc15_hvdc_interconnectors", "concept": "Міжсистемні перетоки"}, "explanation": "Документ «doc15_hvdc_interconnectors» описує поняття «Міжсистемні перетоки».", "explanation_source": "local_template"}]}}
+{"case": 2, "label": "New user chooses a topic without history", "status": 200, "response": {"status": "ok", "items": [{"id": "doc11_bess_frequency_response", "title": "IEC 62933-2-1: Промислові акумуляторні накопичувачі (BESS) у сервісах балансування", "source": "https://ua.energy/innovation/bess_technical_specs/", "path": {"document": "doc11_bess_frequency_response", "concept": "Акумуляторні накопичувачі", "topic": "renewables"}, "explanation": "Тема «renewables» охоплює поняття «Акумуляторні накопичувачі», яке описано в документі «doc11_bess_frequency_response».", "explanation_source": "local_template"}, {"id": "doc13_solar_forecasting", "title": "ДСТУ EN 61853-1: Прогнозування генерації СЕС та обмеження градієнтів потужності", "source": "https://ua.energy/res/solar_forecasting_standards/", "path": {"document": "doc13_solar_forecasting", "concept": "Сонячна генерація", "topic": "renewables"}, "explanation": "Тема «renewables» охоплює поняття «Сонячна генерація», яке описано в документі «doc13_solar_forecasting».", "explanation_source": "validated_replay"}, {"id": "doc14_wind_curtailment", "title": "IEC 61400-12-1: Аеродинамічні сліди вітропарків та протоколи обмеження (Curtailment)", "source": "https://ua.energy/res/wind_wake_curtailment/", "path": {"document": "doc14_wind_curtailment", "concept": "Вітрова генерація", "topic": "renewables"}, "explanation": "Тема «renewables» охоплює поняття «Вітрова генерація», яке описано в документі «doc14_wind_curtailment».", "explanation_source": "local_template"}]}}
+{"case": 3, "label": "Read the Hub's modeled dispatch total", "status": 200, "response": [{"id": "olap:total_generation_mwh:total:0", "source": "semantic/metrics.yml#total_generation_mwh", "text": "Lab 12 demo data — total: 4135977.08 MWh", "visibility": "public", "dataset": "data/parquet_manifest.json"}]}
+{"case": 4, "label": "Out-of-domain request: abstain", "status": 200, "response": {"status": "unknown", "items": [], "message": "Не знаю: у доступному каталозі немає достатньо близького джерела."}}
+{"case": 5, "label": "Simulated unauthorized request to a restricted demo source", "status": 404, "response": {"detail": "Source unavailable"}}
+api-1  | INFO:     Started server process [1]
+api-1  | INFO:     Waiting for application startup.
+api-1  | Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 169/199 [00:00<00:00, 1669.63it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1687.36it/s]
+api-1  | INFO:     Application startup complete.
+api-1  | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+api-1  | INFO:     127.0.0.1:43816 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:40360 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43842 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43826 - "POST /recommend HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43850 - "POST /recommend HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43862 - "GET /hub/generation HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43864 - "POST /recommend HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43874 - "GET /sources/doc04_n_minus_one_criterion HTTP/1.1" 404 Not Found
+ Container hub-lab16-review-api-1 Stopping 
+ Container hub-lab16-review-api-1 Stopped 
+ Container hub-lab16-review-api-1 Removing 
+ Container hub-lab16-review-api-1 Removed 
+ Container hub-lab16-review-graph-1 Stopping 
+ Container hub-lab16-review-graph-1 Stopped 
+ Container hub-lab16-review-graph-1 Removing 
+ Container hub-lab16-review-graph-1 Removed 
+ Network hub-lab16-review_default Removing 
+ Network hub-lab16-review_default Removed 

@@ -1,0 +1,18 @@
+Python 3.12.16 (main, Nov 24 2026, 05:00:45) [GCC 12.2.0]
+..................................................................       [100%]
+=============================== warnings summary ===============================
+../app/.venv/lib/python3.12/site-packages/_pytest/compat.py:249
+  /app/.venv/lib/python3.12/site-packages/_pytest/compat.py:249: UserWarning: Code: _mock_name is not defined in namespace XSD
+    return getattr(object, name, default)
+
+quality/tests/test_gate.py: 2915 warnings
+tests/test_lab15.py: 477 warnings
+  /app/.venv/lib/python3.12/site-packages/rdflib/graph.py:2340: DeprecationWarning: Dataset.default_context is deprecated, use Dataset.default_graph instead.
+    if context == self.default_context:
+
+quality/tests/test_gate.py: 12 warnings
+  /app/.venv/lib/python3.12/site-packages/rdflib/graph.py:804: DeprecationWarning: Dataset.identifier is deprecated and will be removed in future versions.
+    return hash(self.identifier)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+66 passed, 3405 warnings in 31.36s
