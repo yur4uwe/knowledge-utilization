@@ -1,0 +1,1478 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "model_weight_bytes": 470641600,
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "device": "cpu",
+    "threads": 1,
+    "torch": "2.15.0+cpu",
+    "faiss": "1.16.0",
+    "sentence_transformers": "6.3.0"
+  },
+  "corpus_sha256": "ad893e1dbee8c129efca715aed3e4f5427c1220d57f93730b74b659372d901ac",
+  "gold_sha256": "b51435e5e9b51e1e7b2661e38ac25100961429932835863ecdef819e8f8cd0f9",
+  "corpus_size": 223,
+  "intents_by_category": {
+    "keyword": 10,
+    "paraphrase": 11,
+    "multihop": 9
+  },
+  "index": {
+    "dimension": 384,
+    "max_sequence_length": 512,
+    "M": 32,
+    "ef_construction": 64,
+    "ef_search": 223,
+    "serialized_bytes": 404859,
+    "build_seconds": 7.3065674230001605
+  },
+  "timing": {
+    "warmups": 4,
+    "repeats": 3,
+    "shuffle_seed": 10
+  },
+  "overall": {
+    "query_count": 60,
+    "recall_at_5": 0.7361111111111112,
+    "mrr": 0.7058359233359234,
+    "latency_median_ms": 28.34821550095512,
+    "latency_p95_ms": 38.67463369997495
+  },
+  "by_language": {
+    "uk": {
+      "query_count": 30,
+      "recall_at_5": 0.9055555555555556,
+      "mrr": 0.8308730158730159,
+      "latency_median_ms": 31.161550000433635,
+      "latency_p95_ms": 38.74801939891768
+    },
+    "en": {
+      "query_count": 30,
+      "recall_at_5": 0.5666666666666667,
+      "mrr": 0.5807988307988308,
+      "latency_median_ms": 26.909559500381874,
+      "latency_p95_ms": 35.94715670014921
+    }
+  },
+  "en_minus_uk": {
+    "recall_at_5": -0.3388888888888889,
+    "mrr": -0.2500741850741851
+  },
+  "queries": [
+    {
+      "id": "Q01",
+      "category": "keyword",
+      "language": "uk",
+      "query": "ENTSO-E номінальна частота та допустиме квазістаціонарне відхилення",
+      "latency_ms": [
+        33.36076699997648,
+        27.68394900158455,
+        28.584517000126652
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c01_p2",
+        "doc28_wams_damping_algorithms_c03_p1",
+        "doc01_entsoe_frequency_c01_p1",
+        "doc19_iec_61850_digital_substation_c02_p1",
+        "doc01_entsoe_frequency_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c01_p1": 3,
+        "doc01_entsoe_frequency_c01_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q01",
+      "category": "keyword",
+      "language": "en",
+      "query": "ENTSO-E nominal grid frequency and permissible quasi-steady-state deviation",
+      "latency_ms": [
+        32.142965001185075,
+        24.955270000646124,
+        24.823058998663328
+      ],
+      "top_5": [
+        "doc28_wams_damping_algorithms_c03_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc29_underfrequency_governor_control_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc01_entsoe_frequency_c06_p1"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c01_p1": 23,
+        "doc01_entsoe_frequency_c01_p2": 9
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.1111111111111111
+    },
+    {
+      "id": "Q02",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Допустимий RoCoF і тривалість витримування для генеруючих одиниць типів C та D",
+      "latency_ms": [
+        28.68298499925004,
+        26.32054499918013,
+        26.991135000571376
+      ],
+      "top_5": [
+        "doc02_grid_code_inertia_c02_p2",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc02_grid_code_inertia_c02_p1",
+        "doc16_market_coupling_euphemia_c02_p1",
+        "doc28_wams_damping_algorithms_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc02_grid_code_inertia_c02_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q02",
+      "category": "keyword",
+      "language": "en",
+      "query": "Permissible RoCoF and withstand duration for type C and D generating units",
+      "latency_ms": [
+        23.64147799926286,
+        33.358714999849326,
+        23.903756999061443
+      ],
+      "top_5": [
+        "doc02_grid_code_inertia_c02_p2",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc03_transmission_dlr_c04_p1"
+      ],
+      "gold_ranks": {
+        "doc02_grid_code_inertia_c02_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q03",
+      "category": "keyword",
+      "language": "uk",
+      "query": "IEEE 738 тепловий баланс проводу DLR конвекція",
+      "latency_ms": [
+        28.91540600103326,
+        21.580481001365115,
+        21.971207999740727
+      ],
+      "top_5": [
+        "doc03_transmission_dlr_c02_p1",
+        "doc03_transmission_dlr_c03_p1",
+        "doc03_transmission_dlr_c04_p1",
+        "doc01_entsoe_frequency_c07_p1",
+        "doc24_transmission_deicing_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc03_transmission_dlr_c02_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q03",
+      "category": "keyword",
+      "language": "en",
+      "query": "IEEE 738 DLR conductor heat balance convection",
+      "latency_ms": [
+        20.96278600038204,
+        28.47006699994381,
+        20.278096999390982
+      ],
+      "top_5": [
+        "doc03_transmission_dlr_c02_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc03_transmission_dlr_c04_p1",
+        "doc01_entsoe_frequency_c06_p1",
+        "doc05_substation_topologies_c04_p2"
+      ],
+      "gold_ranks": {
+        "doc03_transmission_dlr_c02_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q04",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Критерій N-1 при втраті одного елемента та оновлення переліку збурень",
+      "latency_ms": [
+        31.211694999001338,
+        31.180374999166816,
+        31.632304000595468
+      ],
+      "top_5": [
+        "doc04_n_minus_one_criterion_c02_p1",
+        "doc04_n_minus_one_criterion_c01",
+        "doc04_n_minus_one_criterion_c04_p1",
+        "doc04_n_minus_one_criterion_c03",
+        "doc10_aufls_frequency_shedding_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc04_n_minus_one_criterion_c01": 2,
+        "doc04_n_minus_one_criterion_c02_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q04",
+      "category": "keyword",
+      "language": "en",
+      "query": "N-1 criterion for loss of one element and updating the contingency list",
+      "latency_ms": [
+        23.238220001076115,
+        32.09821800010104,
+        24.299083999721915
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc06_dga_standards_c02_p1",
+        "doc29_underfrequency_governor_control_c03_p2",
+        "doc16_market_coupling_euphemia_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc04_n_minus_one_criterion_c01": 13,
+        "doc04_n_minus_one_criterion_c02_p1": 57
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.07692307692307693
+    },
+    {
+      "id": "Q05",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Полуторна схема: кількість вимикачів на два приєднання",
+      "latency_ms": [
+        29.67443300076411,
+        28.82126700023946,
+        22.02060099989467
+      ],
+      "top_5": [
+        "doc05_substation_topologies_c02_p1",
+        "doc05_substation_topologies_c01_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc20_black_start_procedures_c04_p2",
+        "doc04_n_minus_one_criterion_c04_p1"
+      ],
+      "gold_ranks": {
+        "doc05_substation_topologies_c02_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q05",
+      "category": "keyword",
+      "language": "en",
+      "query": "Breaker-and-a-half scheme: number of circuit breakers per two circuits",
+      "latency_ms": [
+        23.924473998704343,
+        23.80446499955724,
+        28.398970998750883
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc29_underfrequency_governor_control_c03_p2",
+        "doc19_iec_61850_digital_substation_c02_p2",
+        "doc19_iec_61850_digital_substation_c02_p1"
+      ],
+      "gold_ranks": {
+        "doc05_substation_topologies_c02_p1": 6
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.16666666666666666
+    },
+    {
+      "id": "Q06",
+      "category": "keyword",
+      "language": "uk",
+      "query": "DGA ацетилен C2H2: гранична концентрація Condition 1 і ознака дуги",
+      "latency_ms": [
+        32.77099899969471,
+        25.31900299982226,
+        25.640869000199018
+      ],
+      "top_5": [
+        "doc06_dga_standards_c02_p2",
+        "doc06_dga_standards_c01_p2",
+        "doc07_duval_triangle_c02",
+        "doc06_dga_standards_c02_p1",
+        "doc07_duval_triangle_c01_p1"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c02_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q06",
+      "category": "keyword",
+      "language": "en",
+      "query": "DGA acetylene C2H2: Condition 1 concentration limit and indication of arcing",
+      "latency_ms": [
+        36.10670600028243,
+        32.12626599997748,
+        25.04588900046656
+      ],
+      "top_5": [
+        "doc06_dga_standards_c02_p2",
+        "doc01_entsoe_frequency_c06_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc06_dga_standards_c02_p1",
+        "doc19_iec_61850_digital_substation_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c02_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q07",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Трикутник Дюваля 1: зони PD D1 D2 T1 T2 T3",
+      "latency_ms": [
+        31.23886899993522,
+        32.25398600079643,
+        23.97248999841395
+      ],
+      "top_5": [
+        "doc07_duval_triangle_c02",
+        "doc07_duval_triangle_c01_p1",
+        "doc07_duval_triangle_c04_p2",
+        "doc09_distance_protection_c02",
+        "doc06_dga_standards_c02_p1"
+      ],
+      "gold_ranks": {
+        "doc07_duval_triangle_c02": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q07",
+      "category": "keyword",
+      "language": "en",
+      "query": "Duval Triangle 1: PD D1 D2 T1 T2 T3 zones",
+      "latency_ms": [
+        23.759824000080698,
+        29.80828599902452,
+        26.11380599955737
+      ],
+      "top_5": [
+        "doc07_duval_triangle_c02",
+        "doc07_duval_triangle_c01_p1",
+        "doc07_duval_triangle_c04_p2",
+        "doc06_dga_standards_c02_p1",
+        "doc10_aufls_frequency_shedding_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc07_duval_triangle_c02": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q08",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Диференційний захист 87T: поріг блокування за другою гармонікою струму ввімкнення",
+      "latency_ms": [
+        38.79065599903697,
+        32.43543400094495,
+        25.888210999255534
+      ],
+      "top_5": [
+        "doc08_transformer_protection_c01_p1",
+        "doc05_substation_topologies_c04_p2",
+        "doc08_transformer_protection_c03_p2",
+        "doc08_transformer_protection_c01_p2",
+        "doc02_grid_code_inertia_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc08_transformer_protection_c03_p2": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "Q08",
+      "category": "keyword",
+      "language": "en",
+      "query": "87T differential protection: second-harmonic blocking threshold for inrush current",
+      "latency_ms": [
+        23.224034999657306,
+        30.46911599994928,
+        23.37287300179014
+      ],
+      "top_5": [
+        "doc08_transformer_protection_c01_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc08_transformer_protection_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc19_iec_61850_digital_substation_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc08_transformer_protection_c03_p2": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333
+    },
+    {
+      "id": "Q09",
+      "category": "keyword",
+      "language": "uk",
+      "query": "Дистанційний захист ANSI 21: як PSB відрізняє хитання потужності від КЗ?",
+      "latency_ms": [
+        32.50391599976865,
+        24.31514599993534,
+        24.60763199997018
+      ],
+      "top_5": [
+        "doc09_distance_protection_c04_p2",
+        "doc09_distance_protection_c01_p1",
+        "doc21_sf6_gas_monitoring_c03_p1",
+        "doc08_transformer_protection_c01_p2",
+        "doc29_underfrequency_governor_control_c02_p1"
+      ],
+      "gold_ranks": {
+        "doc09_distance_protection_c04_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q09",
+      "category": "keyword",
+      "language": "en",
+      "query": "ANSI 21 distance protection: how does PSB distinguish power swings from a short circuit?",
+      "latency_ms": [
+        24.38403400083189,
+        31.337590000475757,
+        26.424825000503915
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc19_iec_61850_digital_substation_c04_p1",
+        "doc05_substation_topologies_c04_p2",
+        "doc09_distance_protection_c01_p2",
+        "doc21_sf6_gas_monitoring_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc09_distance_protection_c04_p2": 10
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.1
+    },
+    {
+      "id": "Q10",
+      "category": "keyword",
+      "language": "uk",
+      "query": "АЧР-1: уставка частоти і витримка часу першої черги",
+      "latency_ms": [
+        23.2933929983119,
+        32.43129999827943,
+        23.290475999601767
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c02_p2",
+        "doc10_aufls_frequency_shedding_c01_p2",
+        "doc10_aufls_frequency_shedding_c02_p1",
+        "doc01_entsoe_frequency_c04_p2",
+        "doc10_aufls_frequency_shedding_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc10_aufls_frequency_shedding_c02_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q10",
+      "category": "keyword",
+      "language": "en",
+      "query": "Stage-one underfrequency load shedding: first-step frequency setting and time delay",
+      "latency_ms": [
+        35.102073999951244,
+        25.170423999952618,
+        24.589193999418058
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc01_entsoe_frequency_c07_p1",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc03_transmission_dlr_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc10_aufls_frequency_shedding_c02_p2": 7
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.14285714285714285
+    },
+    {
+      "id": "Q11",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Скільки часу має первинний резерв на повний підйом потужності після збурення балансу?",
+      "latency_ms": [
+        34.83895899989875,
+        38.495667999086436,
+        25.17571699900145
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c05_p2",
+        "doc01_entsoe_frequency_c03_p1",
+        "doc10_aufls_frequency_shedding_c04",
+        "doc01_entsoe_frequency_c04_p2",
+        "doc17_imbalance_settlement_c01_p2"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c03_p1": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q11",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "How long does the primary reserve have to reach full output after a power imbalance?",
+      "latency_ms": [
+        26.93690600062837,
+        22.76313000038499,
+        23.188330998891615
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c05_p2",
+        "doc01_entsoe_frequency_c03_p1",
+        "doc17_imbalance_settlement_c01_p2",
+        "doc10_aufls_frequency_shedding_c04",
+        "doc01_entsoe_frequency_c07_p1"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c03_p1": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q12",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Чому заміна турбогенераторів сонячною та вітровою генерацією прискорює зміну частоти після збурення?",
+      "latency_ms": [
+        38.815202000478166,
+        38.67351400003827,
+        27.02146299998276
+      ],
+      "top_5": [
+        "doc02_grid_code_inertia_c03_p2",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc02_grid_code_inertia_c01_p1",
+        "doc14_wind_curtailment_c02_p2",
+        "doc10_aufls_frequency_shedding_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc02_grid_code_inertia_c01_p1": 3,
+        "doc02_grid_code_inertia_c01_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q12",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "Why does replacing turbine generators with solar and wind generation make grid frequency change faster after a disturbance?",
+      "latency_ms": [
+        30.831365000267397,
+        27.56671699899016,
+        26.840634000109276
+      ],
+      "top_5": [
+        "doc13_solar_forecasting_c02_p2",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc15_hvdc_interconnectors_c03",
+        "doc25_chp_cogeneration_dispatch_c02_p2",
+        "doc10_aufls_frequency_shedding_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc02_grid_code_inertia_c01_p1": 9,
+        "doc02_grid_code_inertia_c01_p2": 2
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q13",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Які прилади допомагають визначати провисання проводів та погодні умови на магістральних лініях?",
+      "latency_ms": [
+        39.969802999621606,
+        31.903478999083745,
+        25.780424000913627
+      ],
+      "top_5": [
+        "doc03_transmission_dlr_c02_p2",
+        "doc03_transmission_dlr_c03_p1",
+        "doc25_chp_cogeneration_dispatch_c01_p2",
+        "doc09_distance_protection_c01_p2",
+        "doc14_wind_curtailment_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc03_transmission_dlr_c03_p1": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q13",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "What instruments help determine conductor sag and weather conditions on transmission lines?",
+      "latency_ms": [
+        28.985888000534032,
+        21.216649998677894,
+        21.514561000003596
+      ],
+      "top_5": [
+        "doc23_synchrophasors_wams_c01_p1",
+        "doc28_wams_damping_algorithms_c04_p2",
+        "doc06_dga_standards_c02_p1",
+        "doc03_transmission_dlr_c02_p2",
+        "doc03_transmission_dlr_c04_p1"
+      ],
+      "gold_ranks": {
+        "doc03_transmission_dlr_c03_p1": 35
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.02857142857142857
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Яка схема шин дає змогу відправити будь-який вимикач у ремонт без знеструмлення приєднань?",
+      "latency_ms": [
+        35.599299999375944,
+        33.77915500095696,
+        41.08960799931083
+      ],
+      "top_5": [
+        "doc05_substation_topologies_c03_p2",
+        "doc05_substation_topologies_c02_p1",
+        "doc05_substation_topologies_c02_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc05_substation_topologies_c01_p2"
+      ],
+      "gold_ranks": {
+        "doc05_substation_topologies_c02_p1": 2,
+        "doc05_substation_topologies_c02_p2": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q15",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "What busbar arrangement lets any circuit breaker be taken out for maintenance without de-energizing circuits?",
+      "latency_ms": [
+        25.659341999926255,
+        25.905168999088346,
+        30.645118000393268
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc05_substation_topologies_c04_p1",
+        "doc15_hvdc_interconnectors_c01",
+        "doc23_synchrophasors_wams_c04_p2"
+      ],
+      "gold_ranks": {
+        "doc05_substation_topologies_c02_p1": 136,
+        "doc05_substation_topologies_c02_p2": 70
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.014285714285714285
+    },
+    {
+      "id": "Q16",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Який газ переважає при розкладанні трансформаторної оливи понад 700 °C?",
+      "latency_ms": [
+        31.653411000661436,
+        31.143555999733508,
+        28.465429999414482
+      ],
+      "top_5": [
+        "doc06_dga_standards_c03_p1",
+        "doc27_oil_purification_degassing_c01_p1",
+        "doc27_oil_purification_degassing_c02_p2",
+        "doc06_dga_standards_c01_p1",
+        "doc06_dga_standards_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c03_p2": 5
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.2
+    },
+    {
+      "id": "Q16",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "Which gas predominates when transformer oil decomposes above 700 °C?",
+      "latency_ms": [
+        22.208041000340017,
+        22.29455599990615,
+        42.095724000319024
+      ],
+      "top_5": [
+        "doc27_oil_purification_degassing_c01_p1",
+        "doc06_dga_standards_c03_p2",
+        "doc12_pumped_hydro_dispatch_c03_p1",
+        "doc24_transmission_deicing_c03_p1",
+        "doc06_dga_standards_c01_p1"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c03_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q17",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Для чого потрібен пентагон Дюваля і які п’ять газів він враховує?",
+      "latency_ms": [
+        34.71867000007478,
+        24.28735799912829,
+        23.913455001093098
+      ],
+      "top_5": [
+        "doc07_duval_triangle_c03_p1",
+        "doc07_duval_triangle_c01_p1",
+        "doc07_duval_triangle_c04_p1",
+        "doc06_dga_standards_c01_p2",
+        "doc21_sf6_gas_monitoring_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc07_duval_triangle_c03_p1": 1,
+        "doc07_duval_triangle_c03_p2": 63
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q17",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "What is the Duval pentagon used for, and which five gases does it consider?",
+      "latency_ms": [
+        23.86422500057961,
+        32.51265600010811,
+        24.078702001133934
+      ],
+      "top_5": [
+        "doc07_duval_triangle_c03_p1",
+        "doc07_duval_triangle_c04_p1",
+        "doc07_duval_triangle_c01_p1",
+        "doc06_dga_standards_c01_p2",
+        "doc21_sf6_gas_monitoring_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc07_duval_triangle_c03_p1": 1,
+        "doc07_duval_triangle_c03_p2": 17
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q18",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Яка гармоніка зростає при перезбудженні трансформатора, і яку ознаку використовує захист?",
+      "latency_ms": [
+        26.71742699931201,
+        25.053254999875207,
+        33.01328800080228
+      ],
+      "top_5": [
+        "doc08_transformer_protection_c04_p1",
+        "doc08_transformer_protection_c03_p2",
+        "doc06_dga_standards_c02_p1",
+        "doc08_transformer_protection_c04_p2",
+        "doc08_transformer_protection_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc08_transformer_protection_c04_p1": 1,
+        "doc08_transformer_protection_c04_p2": 4
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q18",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "Which harmonic rises when a transformer is overexcited, and what indicator does the protection use?",
+      "latency_ms": [
+        26.915823000308592,
+        25.694844000099692,
+        25.502452999717207
+      ],
+      "top_5": [
+        "doc06_dga_standards_c02_p1",
+        "doc08_transformer_protection_c04_p1",
+        "doc08_transformer_protection_c03_p1",
+        "doc08_transformer_protection_c03_p2",
+        "doc22_reactive_power_facts_c03"
+      ],
+      "gold_ranks": {
+        "doc08_transformer_protection_c04_p1": 2,
+        "doc08_transformer_protection_c04_p2": 17
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q19",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Як автоматика знову підключає споживачів після відновлення частоти?",
+      "latency_ms": [
+        29.37254800053779,
+        25.216561998604448,
+        20.83168100034527
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c04",
+        "doc10_aufls_frequency_shedding_c01_p2",
+        "doc01_entsoe_frequency_c03_p1",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc01_entsoe_frequency_c04_p2"
+      ],
+      "gold_ranks": {
+        "doc10_aufls_frequency_shedding_c04": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q19",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "How are customers automatically reconnected after grid frequency recovers?",
+      "latency_ms": [
+        30.383100000108243,
+        27.988416999505716,
+        23.85108599992236
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c02_p1",
+        "doc20_black_start_procedures_c03_p2",
+        "doc05_substation_topologies_c04_p2",
+        "doc01_entsoe_frequency_c04_p2",
+        "doc13_solar_forecasting_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc10_aufls_frequency_shedding_c04": 14
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.07142857142857142
+    },
+    {
+      "id": "Q20",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "На якому рівні тримають заряд великих батарей, щоб вони могли і заряджатися, і розряджатися для регулювання частоти?",
+      "latency_ms": [
+        28.24635500110162,
+        33.88076199917123,
+        29.407822999928612
+      ],
+      "top_5": [
+        "doc11_bess_frequency_response_c03_p1",
+        "doc22_reactive_power_facts_c02_p2",
+        "doc01_entsoe_frequency_c02_p1",
+        "doc10_aufls_frequency_shedding_c02_p2",
+        "doc01_entsoe_frequency_c07_p1"
+      ],
+      "gold_ranks": {
+        "doc11_bess_frequency_response_c03_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q20",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "At what charge level are large batteries kept so that they can both charge and discharge for frequency regulation?",
+      "latency_ms": [
+        27.16719799900602,
+        29.74438500132237,
+        25.801653999224072
+      ],
+      "top_5": [
+        "doc11_bess_frequency_response_c03_p1",
+        "doc11_bess_frequency_response_c04_p1",
+        "doc01_entsoe_frequency_c03_p1",
+        "doc01_entsoe_frequency_c02_p1",
+        "doc01_entsoe_frequency_c07_p1"
+      ],
+      "gold_ranks": {
+        "doc11_bess_frequency_response_c03_p1": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q21",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Як гідроакумулююча станція стабілізує напругу, коли від неї не потрібна активна потужність?",
+      "latency_ms": [
+        33.70391600037692,
+        27.25087699946016,
+        26.46649999951478
+      ],
+      "top_5": [
+        "doc12_pumped_hydro_dispatch_c01",
+        "doc22_reactive_power_facts_c02_p2",
+        "doc15_hvdc_interconnectors_c04",
+        "doc12_pumped_hydro_dispatch_c03_p2",
+        "doc28_wams_damping_algorithms_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc12_pumped_hydro_dispatch_c03_p1": 35,
+        "doc12_pumped_hydro_dispatch_c03_p2": 4
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.25
+    },
+    {
+      "id": "Q21",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "How does a pumped-storage plant stabilize voltage when it is not needed to supply active power?",
+      "latency_ms": [
+        28.399489001458278,
+        35.75215199998638,
+        25.60127699871373
+      ],
+      "top_5": [
+        "doc22_reactive_power_facts_c02_p2",
+        "doc12_pumped_hydro_dispatch_c03_p2",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc14_wind_curtailment_c03_p1",
+        "doc22_reactive_power_facts_c03"
+      ],
+      "gold_ranks": {
+        "doc12_pumped_hydro_dispatch_c03_p1": 15,
+        "doc12_pumped_hydro_dispatch_c03_p2": 2
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q22",
+      "category": "paraphrase",
+      "language": "uk",
+      "query": "Як зміна орієнтації роторів першого ряду допомагає турбінам позаду них?",
+      "latency_ms": [
+        33.114041998487664,
+        23.023908001050586,
+        24.0484310015745
+      ],
+      "top_5": [
+        "doc14_wind_curtailment_c02_p1",
+        "doc02_grid_code_inertia_c01_p1",
+        "doc25_chp_cogeneration_dispatch_c03",
+        "doc14_wind_curtailment_c01_p1",
+        "doc24_transmission_deicing_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc14_wind_curtailment_c02_p1": 1,
+        "doc14_wind_curtailment_c02_p2": 7
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q22",
+      "category": "paraphrase",
+      "language": "en",
+      "query": "How does changing the orientation of first-row rotors help the turbines behind them?",
+      "latency_ms": [
+        24.125269999785814,
+        30.580054000893142,
+        25.239368000256945
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc14_wind_curtailment_c02_p1",
+        "doc02_grid_code_inertia_c01_p1",
+        "doc05_substation_topologies_c04_p2",
+        "doc12_pumped_hydro_dispatch_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc14_wind_curtailment_c02_p1": 2,
+        "doc14_wind_curtailment_c02_p2": 54
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 0.5
+    },
+    {
+      "id": "Q23",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Як коефіцієнт K входить у розрахунок ACE і якої зміни ACE має досягти резерв aFRR?",
+      "latency_ms": [
+        33.14252500058501,
+        31.179544001133763,
+        24.82189200054563
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c06_p1",
+        "doc01_entsoe_frequency_c04_p2",
+        "doc10_aufls_frequency_shedding_c01_p1",
+        "doc01_entsoe_frequency_c02_p1",
+        "doc01_entsoe_frequency_c05_p1"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c06_p1": 1,
+        "doc01_entsoe_frequency_c04_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q23",
+      "category": "multihop",
+      "language": "en",
+      "query": "How does coefficient K enter the ACE calculation, and what change in ACE is aFRR intended to achieve?",
+      "latency_ms": [
+        26.825461998669198,
+        27.655755999148823,
+        27.392293999582762
+      ],
+      "top_5": [
+        "doc01_entsoe_frequency_c06_p1",
+        "doc01_entsoe_frequency_c04_p2",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc29_underfrequency_governor_control_c03_p2",
+        "doc01_entsoe_frequency_c06_p2"
+      ],
+      "gold_ranks": {
+        "doc01_entsoe_frequency_c06_p1": 1,
+        "doc01_entsoe_frequency_c04_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q25",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Який сценарій N-2 розглядають для подвійного ланцюга 750 кВ і яку протиаварійну автоматику передбачено?",
+      "latency_ms": [
+        35.924130999774206,
+        32.025147000240395,
+        27.767730998675688
+      ],
+      "top_5": [
+        "doc04_n_minus_one_criterion_c04_p1",
+        "doc04_n_minus_one_criterion_c04_p2",
+        "doc07_duval_triangle_c04_p2",
+        "doc05_substation_topologies_c01_p2",
+        "doc10_aufls_frequency_shedding_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc04_n_minus_one_criterion_c04_p1": 1,
+        "doc04_n_minus_one_criterion_c04_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q25",
+      "category": "multihop",
+      "language": "en",
+      "query": "What N-2 contingency is considered for a 750 kV double circuit, and what remedial automation is provided?",
+      "latency_ms": [
+        33.654872999250074,
+        33.548321000125725,
+        26.903296000455157
+      ],
+      "top_5": [
+        "doc04_n_minus_one_criterion_c04_p1",
+        "doc22_reactive_power_facts_c04",
+        "doc24_transmission_deicing_c03_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc22_reactive_power_facts_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc04_n_minus_one_criterion_c04_p1": 1,
+        "doc04_n_minus_one_criterion_c04_p2": 23
+      },
+      "recall_at_5": 0.5,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q26",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Які гази виділяються при розкладанні паперової ізоляції та коли їх співвідношення вказує на потребу аналізу фуранів?",
+      "latency_ms": [
+        30.794046999290003,
+        38.69590799877187,
+        37.65089700027602
+      ],
+      "top_5": [
+        "doc06_dga_standards_c04_p1",
+        "doc06_dga_standards_c04_p2",
+        "doc06_dga_standards_c01_p2",
+        "doc06_dga_standards_c03_p2",
+        "doc06_dga_standards_c01_p1"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c04_p1": 1,
+        "doc06_dga_standards_c04_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q26",
+      "category": "multihop",
+      "language": "en",
+      "query": "Which gases are released as paper insulation degrades, and when does their ratio indicate a need for furan testing?",
+      "latency_ms": [
+        34.094143000402255,
+        33.29405499971472,
+        29.442219998600194
+      ],
+      "top_5": [
+        "doc06_dga_standards_c04_p2",
+        "doc06_dga_standards_c01_p1",
+        "doc06_dga_standards_c04_p1",
+        "doc21_sf6_gas_monitoring_c01_p2",
+        "doc06_dga_standards_c01_p2"
+      ],
+      "gold_ranks": {
+        "doc06_dga_standards_c04_p1": 3,
+        "doc06_dga_standards_c04_p2": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q27",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Як відрізняються охоплення та витримки часу трьох зон дистанційного захисту?",
+      "latency_ms": [
+        33.26056999867433,
+        32.041259999459726,
+        27.68874400135246
+      ],
+      "top_5": [
+        "doc09_distance_protection_c02",
+        "doc10_aufls_frequency_shedding_c02_p2",
+        "doc07_duval_triangle_c04_p2",
+        "doc09_distance_protection_c01_p1",
+        "doc03_transmission_dlr_c04_p2"
+      ],
+      "gold_ranks": {
+        "doc09_distance_protection_c02": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q27",
+      "category": "multihop",
+      "language": "en",
+      "query": "How do the reach and time delays of the three distance protection zones differ?",
+      "latency_ms": [
+        22.89848600048572,
+        22.76946999882057,
+        25.30055700117373
+      ],
+      "top_5": [
+        "doc09_distance_protection_c02",
+        "doc01_entsoe_frequency_c06_p1",
+        "doc07_duval_triangle_c02",
+        "doc06_dga_standards_c02_p1",
+        "doc07_duval_triangle_c04_p2"
+      ],
+      "gold_ranks": {
+        "doc09_distance_protection_c02": 1
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q29",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Які вимоги до затримки для Sampled Values і GOOSE, та що прискорює доставку GOOSE-кадрів?",
+      "latency_ms": [
+        41.40659599943319,
+        35.46989200003736,
+        28.326347000984242
+      ],
+      "top_5": [
+        "doc19_iec_61850_digital_substation_c03_p2",
+        "doc19_iec_61850_digital_substation_c03_p1",
+        "doc17_imbalance_settlement_c03_p2",
+        "doc02_grid_code_inertia_c04_p1",
+        "doc29_underfrequency_governor_control_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc19_iec_61850_digital_substation_c02_p2": 17,
+        "doc19_iec_61850_digital_substation_c03_p1": 2,
+        "doc19_iec_61850_digital_substation_c03_p2": 1
+      },
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q29",
+      "category": "multihop",
+      "language": "en",
+      "query": "What are the latency requirements for Sampled Values and GOOSE, and what speeds up GOOSE frame delivery?",
+      "latency_ms": [
+        27.08446399992681,
+        27.12968099876889,
+        26.93862799969793
+      ],
+      "top_5": [
+        "doc19_iec_61850_digital_substation_c03_p2",
+        "doc19_iec_61850_digital_substation_c03_p1",
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc28_wams_damping_algorithms_c02_p2",
+        "doc29_underfrequency_governor_control_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc19_iec_61850_digital_substation_c02_p2": 28,
+        "doc19_iec_61850_digital_substation_c03_p1": 2,
+        "doc19_iec_61850_digital_substation_c03_p2": 1
+      },
+      "recall_at_5": 0.6666666666666666,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q30",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Які максимальні розбіжності за частотою, напругою та фазовим кутом при з’єднанні енергоостровів після Black Start?",
+      "latency_ms": [
+        37.49195599993982,
+        37.0792870016885,
+        29.831047999323346
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c02_p2",
+        "doc23_synchrophasors_wams_c03",
+        "doc20_black_start_procedures_c03_p1",
+        "doc02_grid_code_inertia_c01_p2",
+        "doc01_entsoe_frequency_c01_p2"
+      ],
+      "gold_ranks": {
+        "doc20_black_start_procedures_c04_p2": 7
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.14285714285714285
+    },
+    {
+      "id": "Q30",
+      "category": "multihop",
+      "language": "en",
+      "query": "What are the maximum frequency, voltage, and phase-angle mismatches when reconnecting power islands after a black start?",
+      "latency_ms": [
+        28.732916000080877,
+        40.50262099917745,
+        27.98743099992862
+      ],
+      "top_5": [
+        "doc20_black_start_procedures_c03_p1",
+        "doc20_black_start_procedures_c02_p2",
+        "doc10_aufls_frequency_shedding_c02_p2",
+        "doc01_entsoe_frequency_c06_p1",
+        "doc10_aufls_frequency_shedding_c04"
+      ],
+      "gold_ranks": {
+        "doc20_black_start_procedures_c04_p2": 22
+      },
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.045454545454545456
+    },
+    {
+      "id": "Q31",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Що відбувається з цінами в суміжних торгових зонах до й після вичерпання пропускної спроможності перетину?",
+      "latency_ms": [
+        36.319036000350025,
+        27.07004999865603,
+        31.479993000175455
+      ],
+      "top_5": [
+        "doc16_market_coupling_euphemia_c04_p1",
+        "doc16_market_coupling_euphemia_c01_p2",
+        "doc16_market_coupling_euphemia_c03_p2",
+        "doc16_market_coupling_euphemia_c04_p2",
+        "doc03_transmission_dlr_c01_p2"
+      ],
+      "gold_ranks": {
+        "doc16_market_coupling_euphemia_c04_p1": 1,
+        "doc16_market_coupling_euphemia_c04_p2": 4
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q31",
+      "category": "multihop",
+      "language": "en",
+      "query": "What happens to prices in adjacent bidding zones before and after the interconnection reaches its capacity limit?",
+      "latency_ms": [
+        28.370084000926,
+        25.249564998375718,
+        25.48674699937692
+      ],
+      "top_5": [
+        "doc16_market_coupling_euphemia_c04_p1",
+        "doc16_market_coupling_euphemia_c04_p2",
+        "doc01_entsoe_frequency_c06_p2",
+        "doc14_wind_curtailment_c04_p2",
+        "doc26_iec_62443_ot_security_c02_p1"
+      ],
+      "gold_ranks": {
+        "doc16_market_coupling_euphemia_c04_p1": 1,
+        "doc16_market_coupling_euphemia_c04_p2": 2
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q32",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Як Matrix Pencil виявляє моди коливань у вимірах PMU і за яким порогом затухання їх вважають критичними?",
+      "latency_ms": [
+        36.223572000380955,
+        37.68133000085072,
+        27.818835998914437
+      ],
+      "top_5": [
+        "doc28_wams_damping_algorithms_c02_p1",
+        "doc23_synchrophasors_wams_c01_p2",
+        "doc28_wams_damping_algorithms_c03_p1",
+        "doc28_wams_damping_algorithms_c02_p2",
+        "doc28_wams_damping_algorithms_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc28_wams_damping_algorithms_c02_p1": 1,
+        "doc28_wams_damping_algorithms_c03_p1": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q32",
+      "category": "multihop",
+      "language": "en",
+      "query": "How does Matrix Pencil detect oscillation modes in PMU measurements, and below what damping threshold are they considered critical?",
+      "latency_ms": [
+        28.867590001027565,
+        37.04821599967545,
+        28.38314300061029
+      ],
+      "top_5": [
+        "doc28_wams_damping_algorithms_c02_p1",
+        "doc28_wams_damping_algorithms_c02_p2",
+        "doc28_wams_damping_algorithms_c03_p1",
+        "doc23_synchrophasors_wams_c01_p2",
+        "doc10_aufls_frequency_shedding_c03_p2"
+      ],
+      "gold_ranks": {
+        "doc28_wams_damping_algorithms_c02_p1": 1,
+        "doc28_wams_damping_algorithms_c03_p1": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q34",
+      "category": "multihop",
+      "language": "uk",
+      "query": "Які діапазони статизму наведено для парових і гідравлічних турбін та яка гранична зона нечутливості для FCR?",
+      "latency_ms": [
+        36.27930299990112,
+        36.84522199910134,
+        31.537783999738167
+      ],
+      "top_5": [
+        "doc29_underfrequency_governor_control_c01_p2",
+        "doc29_underfrequency_governor_control_c02_p2",
+        "doc01_entsoe_frequency_c03_p2",
+        "doc01_entsoe_frequency_c03_p1",
+        "doc12_pumped_hydro_dispatch_c02_p2"
+      ],
+      "gold_ranks": {
+        "doc29_underfrequency_governor_control_c01_p2": 1,
+        "doc29_underfrequency_governor_control_c02_p2": 2,
+        "doc01_entsoe_frequency_c03_p2": 3
+      },
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0
+    },
+    {
+      "id": "Q34",
+      "category": "multihop",
+      "language": "en",
+      "query": "What droop ranges are listed for steam and hydro turbines, and what is the maximum deadband for FCR?",
+      "latency_ms": [
+        39.18372900079703,
+        26.41752300041844,
+        29.279286000019056
+      ],
+      "top_5": [
+        "doc10_aufls_frequency_shedding_c03_p2",
+        "doc10_aufls_frequency_shedding_c01_p1",
+        "doc29_underfrequency_governor_control_c02_p2",
+        "doc11_bess_frequency_response_c03_p1",
+        "doc01_entsoe_frequency_c03_p1"
+      ],
+      "gold_ranks": {
+        "doc29_underfrequency_governor_control_c01_p2": 11,
+        "doc29_underfrequency_governor_control_c02_p2": 3,
+        "doc01_entsoe_frequency_c03_p2": 8
+      },
+      "recall_at_5": 0.3333333333333333,
+      "reciprocal_rank": 0.3333333333333333
+    }
+  ]
+}
