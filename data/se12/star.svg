@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="890" height="430" viewBox="0 0 890 430"
+     role="img" aria-labelledby="title description">
+  <title id="title">Зіркова схема погодинної диспетчеризації</title>
+  <desc id="description">П'ять вимірів пов'язані з фактом як один-до-багатьох. Зерно: актив і година.</desc>
+  <style>
+    rect { fill: #eff5fb; stroke: #315375; stroke-width: 1.5; }
+    .fact { fill: #deecfb; stroke-width: 2; }
+    text { font: 15px sans-serif; fill: #142d44; }
+    .heading { font-weight: bold; }
+    .link { fill: none; stroke: #315375; stroke-width: 1.5; }
+  </style>
+  <rect width="890" height="430" style="fill:white;stroke:none"/>
+  <path class="link" d="M445 94V140 M263 175H300 M590 175H627 M263 261H300 M590 261H627"/>
+  <g>
+    <rect x="325" y="10" width="240" height="84"/>
+    <text x="345" y="34" class="heading">dim_time</text>
+    <text x="345" y="55">PK hour_start</text>
+    <text x="345" y="76">calendar_date, tariff_zone</text>
+  </g>
+  <g>
+    <rect x="10" y="115" width="253" height="102"/>
+    <text x="25" y="138" class="heading">dim_asset</text>
+    <text x="25" y="159">PK asset_key</text>
+    <text x="25" y="180">UQ (asset_id, asset_key)</text>
+    <text x="25" y="201">capacity, validity (SCD2)</text>
+  </g>
+  <g>
+    <rect x="10" y="230" width="253" height="84"/>
+    <text x="25" y="254" class="heading">dim_taxonomy</text>
+    <text x="25" y="275">PK taxonomy_key</text>
+    <text x="25" y="296">category, technology</text>
+  </g>
+  <g>
+    <rect x="627" y="115" width="253" height="88"/>
+    <text x="647" y="138" class="heading">dim_location</text>
+    <text x="647" y="159">PK location_key</text>
+    <text x="647" y="180">control_area, region</text>
+  </g>
+  <g>
+    <rect x="627" y="230" width="253" height="84"/>
+    <text x="647" y="254" class="heading">dim_dispatch_status</text>
+    <text x="647" y="275">PK status_key</text>
+    <text x="647" y="296">status_code</text>
+  </g>
+  <g>
+    <rect class="fact" x="300" y="140" width="290" height="230"/>
+    <text x="322" y="164" class="heading">fact_dispatch_hour</text>
+    <text x="322" y="187">PK (asset_id, hour_start)</text>
+    <text x="322" y="208">FK (asset_id, asset_key), hour_start</text>
+    <text x="322" y="229">FK taxonomy_key, location_key,</text>
+    <text x="322" y="248">status_key</text>
+    <text x="322" y="276">scheduled_mwh, actual_mwh</text>
+    <text x="322" y="297">curtailment_mwh, settlement_eur</text>
+    <text x="322" y="318">reserve_mw</text>
+  </g>
+  <text x="445" y="402" text-anchor="middle">Кожен зв’язок: 1 рядок виміру → 0..N рядків факту</text>
+</svg>

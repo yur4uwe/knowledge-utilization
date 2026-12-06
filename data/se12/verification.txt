@@ -1,0 +1,31 @@
+Command: .venv/bin/python data/se12/verify.py
+
+DuckDB 2.0.1: DDL OK
+PASS fixture: 10 facts
+PASS SCD2: versions 1, 2, 2 across the boundary; no overlaps
+PASS duplicate asset-hour with another version: Constraint Error: Duplicate key "asset_id: S1, hour_start: 2026-10-01 13:00:00" violates primary key constraint.
+PASS version belongs to another asset: Constraint Error: Violates foreign key constraint because key "asset_id: W1, asset_key: 1" does not exist in the referenced table
+PASS unknown hour: Constraint Error: Violates foreign key constraint because key "hour_start: 2026-10-01 16:00:00" does not exist in the referenced table
+
+PASS Q1: technology | net_imbalance_mwh | net_settlement_eur
+Solar | -10.000 | -120.00
+Thermal | -3.000 | -10.00
+Wind | 3.000 | 20.00
+
+PASS Q2: technology | tariff_zone | capacity_factor_pct | curtailed_mwh
+Solar | DAY | 43.33 | 15.000
+Solar | PEAK | 50.0 | 4.000
+Wind | DAY | 50.0 | 2.000
+Wind | PEAK | 40.0 | 1.000
+
+PASS Q3: control_area | region | generation_mwh | consumption_mwh | balance_mwh
+UA | East | 110.000 | 0.000 | 110.000
+UA | West | 275.000 | 145.000 | 130.000
+
+PASS Q4: control_area | region | observed_hours | mean_hourly_reserve_mw
+UA | East | 2 | 22.5
+UA | West | 3 | 22.0
+
+PASS Q5: asset_id | gross_eur | cumulative_pct
+S1 | 200.00 | 74.07
+W1 | 40.00 | 88.89
