@@ -1,0 +1,1137 @@
+{
+  "engine": "memgraph",
+  "input_sha256": {
+    "nodes.csv": "302044575e23031aae19b1c4323cb08d3f2cfd7d6c46bc8d751ebdd0a378038c",
+    "relationships.csv": "c45791b81881abb621e562741b5b65b34f7f8374b5d2b72e091c9e1632baee4a"
+  },
+  "queries": {
+    "Q1": {
+      "expected": [
+        {
+          "id": "r1_Substation_Vinnytska_750kV",
+          "name": "ПС 750 кВ «Вінницька»",
+          "voltage": "750"
+        }
+      ],
+      "warmup_ms": [
+        1.7645500001890468,
+        0.5853019993082853,
+        0.5252909995761001
+      ],
+      "samples_ms": [
+        0.4167580000284943,
+        0.3649160007626051,
+        0.38538900025741896,
+        0.36693099991680356,
+        0.3618020000430988,
+        0.434288999713317,
+        0.36880700008623535,
+        0.3605899992180639,
+        0.35920899972552434,
+        0.5421949999799835,
+        0.6038709998392733,
+        0.4920230003335746,
+        0.4004849997727433,
+        0.7284559997060569,
+        0.9135009995588916
+      ],
+      "actual": [
+        {
+          "id": "r1_Substation_Vinnytska_750kV",
+          "name": "ПС 750 кВ «Вінницька»",
+          "voltage": "750"
+        }
+      ],
+      "matches": true,
+      "median_ms": 0.4004849997727433
+    },
+    "Q2": {
+      "expected": [
+        {
+          "id": "r1_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        }
+      ],
+      "warmup_ms": [
+        3.6217150000084075,
+        3.0614769993917434,
+        3.046556999834138
+      ],
+      "samples_ms": [
+        3.15637399944535,
+        3.0670209998788778,
+        3.124095000202942,
+        3.24962200011214,
+        3.0781789992033737,
+        3.0418169999393285,
+        3.1651780000174767,
+        3.1366980001621414,
+        3.349319999870204,
+        3.3083770003941027,
+        2.837916000316909,
+        2.9250819998196675,
+        3.067733000534645,
+        2.8198319996590726,
+        2.6525190005486365
+      ],
+      "actual": [
+        {
+          "id": "r1_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r1_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r2_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r2_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r3_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r3_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Kyivska_Substation_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Cherkaska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Chernivecka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Dniprovska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Donbaska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_IvanoFrankivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kharkivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Khersonska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Khmelnytska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kremenchutska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Kryvorizka_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Lvivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Mykolaivska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Odeska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Pivdennoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Poltavska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Rivnenska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Ternopilska_330kV",
+          "voltage": "330"
+        },
+        {
+          "id": "r4_Substation_Vinnytska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zakhidnoukrainska_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zaporizka_750kV",
+          "voltage": "750"
+        },
+        {
+          "id": "r4_Substation_Zhytomyrska_330kV",
+          "voltage": "330"
+        }
+      ],
+      "matches": true,
+      "median_ms": 3.0781789992033737
+    },
+    "Q3": {
+      "expected": [
+        {
+          "technology": "Hydro",
+          "units": "16",
+          "capacity": "1348"
+        },
+        {
+          "technology": "Wind",
+          "units": "20",
+          "capacity": "2136"
+        },
+        {
+          "technology": "Nuclear",
+          "units": "28",
+          "capacity": "23360"
+        },
+        {
+          "technology": "Solar",
+          "units": "16",
+          "capacity": "2440"
+        },
+        {
+          "technology": "Thermal",
+          "units": "24",
+          "capacity": "7520"
+        }
+      ],
+      "warmup_ms": [
+        4.242142999828502,
+        1.126240000303369,
+        0.9859490000962978
+      ],
+      "samples_ms": [
+        0.9491540004091803,
+        0.9240580002369825,
+        0.7195640000645653,
+        0.786227000389772,
+        0.99824799963244,
+        1.0837689997060806,
+        0.8826749999570893,
+        0.9767610008566407,
+        0.808754999525263,
+        0.7529570002589026,
+        0.8819169997877907,
+        0.899415000276349,
+        0.8375289999094093,
+        0.8653369995954563,
+        0.8387739999307087
+      ],
+      "actual": [
+        {
+          "technology": "Hydro",
+          "units": "16",
+          "capacity": "1348"
+        },
+        {
+          "technology": "Wind",
+          "units": "20",
+          "capacity": "2136"
+        },
+        {
+          "technology": "Nuclear",
+          "units": "28",
+          "capacity": "23360"
+        },
+        {
+          "technology": "Solar",
+          "units": "16",
+          "capacity": "2440"
+        },
+        {
+          "technology": "Thermal",
+          "units": "24",
+          "capacity": "7520"
+        }
+      ],
+      "matches": true,
+      "median_ms": 0.8819169997877907
+    },
+    "Q4": {
+      "expected": [
+        {
+          "id": "r1_Kyivska_Substation_750kV"
+        },
+        {
+          "id": "r1_Line_110_Vinnytska_Koziatyn"
+        },
+        {
+          "id": "r1_Line_330_Vinnytska_Zhytomyrska"
+        },
+        {
+          "id": "r1_OverheadLine_Vinnytska_Kyivska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Zakhidna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_Substation_Chernivecka_330kV"
+        },
+        {
+          "id": "r1_Substation_Koziatyn_110kV"
+        },
+        {
+          "id": "r1_Substation_Pivdennoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV"
+        }
+      ],
+      "warmup_ms": [
+        2.0479810000324505,
+        0.7173719995989813,
+        0.6776549998903647
+      ],
+      "samples_ms": [
+        0.6101629996919655,
+        0.6487979999292293,
+        0.5746130000261473,
+        0.5570069997702376,
+        0.5564900002354989,
+        0.5812210001749918,
+        0.6127120004748576,
+        0.6240809998416808,
+        0.7039740003165207,
+        0.7616969996888656,
+        1.0009130000980804,
+        0.8092620000752504,
+        0.6697290000374778,
+        0.6301550001808209,
+        0.6667760007985635
+      ],
+      "actual": [
+        {
+          "id": "r1_Kyivska_Substation_750kV"
+        },
+        {
+          "id": "r1_Line_110_Vinnytska_Koziatyn"
+        },
+        {
+          "id": "r1_Line_330_Vinnytska_Zhytomyrska"
+        },
+        {
+          "id": "r1_OverheadLine_Vinnytska_Kyivska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Zakhidna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_Substation_Chernivecka_330kV"
+        },
+        {
+          "id": "r1_Substation_Koziatyn_110kV"
+        },
+        {
+          "id": "r1_Substation_Pivdennoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV"
+        }
+      ],
+      "matches": true,
+      "median_ms": 0.6301550001808209
+    },
+    "Q5": {
+      "expected": [
+        {
+          "id": "r1_Kyivska_Substation_750kV"
+        },
+        {
+          "id": "r1_Line_110_Kyivska_Brovarska"
+        },
+        {
+          "id": "r1_Line_110_Kyivska_Fastivska"
+        },
+        {
+          "id": "r1_Line_330_Chernivecka_Vinnytska"
+        },
+        {
+          "id": "r1_Line_330_Kyivska_Cherkaska"
+        },
+        {
+          "id": "r1_Line_330_Zakhidna_IvanoFrankivska"
+        },
+        {
+          "id": "r1_Line_330_Zakhidna_Lvivska"
+        },
+        {
+          "id": "r1_Line_330_Zhytomyrska_Kyivska"
+        },
+        {
+          "id": "r1_OverheadLine_Kyivska_Khmelnytska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Pivdenna_Dniprovska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Pivdenna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Vinnytska_Kyivska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Zakhidna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_Substation_Brovarska_110kV"
+        },
+        {
+          "id": "r1_Substation_Cherkaska_330kV"
+        },
+        {
+          "id": "r1_Substation_Dniprovska_750kV"
+        },
+        {
+          "id": "r1_Substation_Fastivska_110kV"
+        },
+        {
+          "id": "r1_Substation_IvanoFrankivska_330kV"
+        },
+        {
+          "id": "r1_Substation_Khmelnytska_330kV"
+        },
+        {
+          "id": "r1_Substation_Koziatyn_110kV"
+        },
+        {
+          "id": "r1_Substation_Lvivska_330kV"
+        },
+        {
+          "id": "r1_Substation_Ternopilska_330kV"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV"
+        }
+      ],
+      "warmup_ms": [
+        1.7547529996591038,
+        0.9337560004496481,
+        0.9306769998147502
+      ],
+      "samples_ms": [
+        0.9312020001743804,
+        1.1910129996977048,
+        1.1877790002472466,
+        1.1369339999873773,
+        1.0939100002360647,
+        0.9137699998973403,
+        0.9190749997287639,
+        0.936174000344181,
+        0.9444249999432941,
+        0.9337169994978467,
+        1.0558590001892298,
+        1.3222119996498805,
+        1.0942460003207088,
+        0.9575949998179567,
+        0.9028909998960444
+      ],
+      "actual": [
+        {
+          "id": "r1_Kyivska_Substation_750kV"
+        },
+        {
+          "id": "r1_Line_110_Kyivska_Brovarska"
+        },
+        {
+          "id": "r1_Line_110_Kyivska_Fastivska"
+        },
+        {
+          "id": "r1_Line_330_Chernivecka_Vinnytska"
+        },
+        {
+          "id": "r1_Line_330_Kyivska_Cherkaska"
+        },
+        {
+          "id": "r1_Line_330_Zakhidna_IvanoFrankivska"
+        },
+        {
+          "id": "r1_Line_330_Zakhidna_Lvivska"
+        },
+        {
+          "id": "r1_Line_330_Zhytomyrska_Kyivska"
+        },
+        {
+          "id": "r1_OverheadLine_Kyivska_Khmelnytska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Pivdenna_Dniprovska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Pivdenna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Vinnytska_Kyivska_750kV"
+        },
+        {
+          "id": "r1_OverheadLine_Zakhidna_Vinnytska_750kV"
+        },
+        {
+          "id": "r1_Substation_Brovarska_110kV"
+        },
+        {
+          "id": "r1_Substation_Cherkaska_330kV"
+        },
+        {
+          "id": "r1_Substation_Dniprovska_750kV"
+        },
+        {
+          "id": "r1_Substation_Fastivska_110kV"
+        },
+        {
+          "id": "r1_Substation_IvanoFrankivska_330kV"
+        },
+        {
+          "id": "r1_Substation_Khmelnytska_330kV"
+        },
+        {
+          "id": "r1_Substation_Koziatyn_110kV"
+        },
+        {
+          "id": "r1_Substation_Lvivska_330kV"
+        },
+        {
+          "id": "r1_Substation_Ternopilska_330kV"
+        },
+        {
+          "id": "r1_Substation_Zakhidnoukrainska_750kV"
+        },
+        {
+          "id": "r1_Substation_Zhytomyrska_330kV"
+        }
+      ],
+      "matches": true,
+      "median_ms": 0.9575949998179567
+    }
+  },
+  "nodes": [
+    {
+      "total": "616"
+    }
+  ],
+  "edges": [
+    {
+      "total": "1076"
+    }
+  ]
+}
