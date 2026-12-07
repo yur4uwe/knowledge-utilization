@@ -1,0 +1,1443 @@
+{
+  "rules": {
+    "method": "rules",
+    "seconds": 0.010231411000859225,
+    "api_usd": 0,
+    "tp": 0,
+    "fp": 2,
+    "fn": 73,
+    "support": 73,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "false_positives": [
+      [
+        "eia_geothermal_use:9",
+        "electricity generation",
+        "uses",
+        "water"
+      ],
+      [
+        "eia_nuclear:7",
+        "power plants",
+        "uses",
+        "uranium"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "doe_solar:10",
+        "arrays",
+        "part_of",
+        "PV system"
+      ],
+      [
+        "doe_solar:10",
+        "PV modules",
+        "part_of",
+        "PV system"
+      ],
+      [
+        "doe_solar:11",
+        "appliances",
+        "uses",
+        "alternating-current (AC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "components",
+        "part_of",
+        "Systems"
+      ],
+      [
+        "doe_solar:11",
+        "direct-current (DC) electricity",
+        "converts",
+        "alternating-current (AC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "modules",
+        "produces",
+        "direct-current (DC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "mounting structures",
+        "part_of",
+        "Systems"
+      ],
+      [
+        "doe_solar:4",
+        "semiconductor materials",
+        "part_of",
+        "cells"
+      ],
+      [
+        "eia_biogas:12",
+        "anaerobic digesters",
+        "produces",
+        "biogas"
+      ],
+      [
+        "eia_biogas:12",
+        "industrial facilities",
+        "uses",
+        "biogas"
+      ],
+      [
+        "eia_biogas:12",
+        "sewage treatment plants",
+        "uses",
+        "biogas"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "uses",
+        "methane"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "part_of",
+        "biogas"
+      ],
+      [
+        "eia_biogas:17",
+        "biomass",
+        "converts",
+        "useable energy"
+      ],
+      [
+        "eia_biogas:17",
+        "Thermochemical conversion",
+        "uses",
+        "heat"
+      ],
+      [
+        "eia_biogas:4",
+        "anaerobic decomposition",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "biomass",
+        "converts",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "thermochemical conversion",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "heating",
+        "uses",
+        "Raw biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "Raw biogas",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:6",
+        "Raw biogas",
+        "converts",
+        "RNG"
+      ],
+      [
+        "eia_biogas:7",
+        "RNG",
+        "converts",
+        "compressed natural gas"
+      ],
+      [
+        "eia_biomass:12",
+        "diesel engines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "heating",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "Syngas",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biomass:17",
+        "anaerobic digesters",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:18",
+        "solid waste landfills",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:4",
+        "biomass",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biomass:4",
+        "biomass",
+        "converts",
+        "industrial process heat"
+      ],
+      [
+        "eia_biomass:4",
+        "steam turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:5",
+        "gasification",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_biomass:5",
+        "pyrolysis",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "bio-oil"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "charcoal"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "hydrogen"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "methane"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "renewable diesel"
+      ],
+      [
+        "eia_geothermal_use:1",
+        "applications of geothermal energy",
+        "uses",
+        "earth's temperatures near the surface"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "Direct use",
+        "uses",
+        "hot water"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "district heating systems",
+        "uses",
+        "hot water"
+      ],
+      [
+        "eia_geothermal_use:4",
+        "bathing",
+        "uses",
+        "hot springs"
+      ],
+      [
+        "eia_geothermal_use:9",
+        "Geothermal electricity generation",
+        "uses",
+        "steam"
+      ],
+      [
+        "eia_geothermal_use:9",
+        "Geothermal electricity generation",
+        "uses",
+        "water"
+      ],
+      [
+        "eia_nuclear:12",
+        "heat",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:12",
+        "reaction",
+        "produces",
+        "heat"
+      ],
+      [
+        "eia_nuclear:17",
+        "nuclear plants",
+        "uses",
+        "Uranium"
+      ],
+      [
+        "eia_nuclear:3",
+        "particles",
+        "part_of",
+        "nucleus"
+      ],
+      [
+        "eia_nuclear:5",
+        "energy",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:7",
+        "nuclear power plants",
+        "uses",
+        "nuclear fission"
+      ],
+      [
+        "eia_nuclear:7",
+        "nuclear power plants",
+        "uses",
+        "uranium atoms"
+      ],
+      [
+        "eia_reactors:10",
+        "large concrete domes",
+        "part_of",
+        "Nuclear reactors"
+      ],
+      [
+        "eia_reactors:17",
+        "United States",
+        "produces",
+        "nuclear electricity"
+      ],
+      [
+        "eia_reactors:2",
+        "magnetic generators",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_reactors:6",
+        "core",
+        "part_of",
+        "nuclear reactor"
+      ],
+      [
+        "eia_reactors:6",
+        "fuel",
+        "part_of",
+        "core"
+      ],
+      [
+        "eia_reactors:6",
+        "uranium ore",
+        "converts",
+        "fuel"
+      ],
+      [
+        "eia_reactors:8",
+        "ceramic pellet",
+        "produces",
+        "energy"
+      ],
+      [
+        "eia_solar_thermal:10",
+        "Linear concentrating systems",
+        "uses",
+        "long, rectangular, curved (U-shaped) mirrors"
+      ],
+      [
+        "eia_solar_thermal:14",
+        "collectors",
+        "part_of",
+        "linear concentrating collector power plant"
+      ],
+      [
+        "eia_solar_thermal:16",
+        "Solar Energy Generating System",
+        "uses",
+        "Parabolic trough linear concentrating systems"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS I",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS II",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "generator",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "steam",
+        "converts",
+        "mechanical energy"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "turbine",
+        "supplies",
+        "generator"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "arrays",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "generators",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "solar power plants",
+        "part_of",
+        "solar thermal power facilities"
+      ],
+      [
+        "eia_solar_thermal:9",
+        "hybrid systems",
+        "uses",
+        "natural gas"
+      ]
+    ]
+  },
+  "spacy": {
+    "method": "spacy",
+    "seconds": 0.10095143599755829,
+    "load_seconds": 0.29385152499889955,
+    "api_usd": 0,
+    "spacy": "3.8.18",
+    "model": "en_core_web_sm",
+    "version": "3.8.0",
+    "tp": 7,
+    "fp": 6,
+    "fn": 66,
+    "support": 73,
+    "precision": 0.5384615384615384,
+    "recall": 0.0958904109589041,
+    "f1": 0.16279069767441862,
+    "false_positives": [
+      [
+        "eia_biomass:5",
+        "gasification",
+        "part_of",
+        "Thermochemical conversion"
+      ],
+      [
+        "eia_biomass:5",
+        "pyrolysis",
+        "part_of",
+        "Thermochemical conversion"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "fuels"
+      ],
+      [
+        "eia_geothermal_use:1",
+        "others",
+        "uses",
+        "drilling miles"
+      ],
+      [
+        "eia_nuclear:7",
+        "most nuclear power plants",
+        "uses",
+        "uranium atoms"
+      ],
+      [
+        "eia_reactors:16",
+        "nuclear energy",
+        "supplies",
+        "at least 20%"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "doe_solar:10",
+        "arrays",
+        "part_of",
+        "PV system"
+      ],
+      [
+        "doe_solar:10",
+        "PV modules",
+        "part_of",
+        "PV system"
+      ],
+      [
+        "doe_solar:11",
+        "appliances",
+        "uses",
+        "alternating-current (AC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "components",
+        "part_of",
+        "Systems"
+      ],
+      [
+        "doe_solar:11",
+        "direct-current (DC) electricity",
+        "converts",
+        "alternating-current (AC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "modules",
+        "produces",
+        "direct-current (DC) electricity"
+      ],
+      [
+        "doe_solar:4",
+        "semiconductor materials",
+        "part_of",
+        "cells"
+      ],
+      [
+        "eia_biogas:12",
+        "anaerobic digesters",
+        "produces",
+        "biogas"
+      ],
+      [
+        "eia_biogas:12",
+        "industrial facilities",
+        "uses",
+        "biogas"
+      ],
+      [
+        "eia_biogas:12",
+        "sewage treatment plants",
+        "uses",
+        "biogas"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "uses",
+        "methane"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "part_of",
+        "biogas"
+      ],
+      [
+        "eia_biogas:17",
+        "biomass",
+        "converts",
+        "useable energy"
+      ],
+      [
+        "eia_biogas:17",
+        "Thermochemical conversion",
+        "uses",
+        "heat"
+      ],
+      [
+        "eia_biogas:4",
+        "anaerobic decomposition",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "biomass",
+        "converts",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "thermochemical conversion",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "heating",
+        "uses",
+        "Raw biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "Raw biogas",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:6",
+        "Raw biogas",
+        "converts",
+        "RNG"
+      ],
+      [
+        "eia_biogas:7",
+        "RNG",
+        "converts",
+        "compressed natural gas"
+      ],
+      [
+        "eia_biomass:12",
+        "diesel engines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "heating",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "Syngas",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biomass:17",
+        "anaerobic digesters",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:18",
+        "solid waste landfills",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:4",
+        "biomass",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biomass:4",
+        "biomass",
+        "converts",
+        "industrial process heat"
+      ],
+      [
+        "eia_biomass:4",
+        "steam turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:5",
+        "gasification",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_biomass:5",
+        "pyrolysis",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "bio-oil"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "charcoal"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "hydrogen"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "methane"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass pyrolysis",
+        "produces",
+        "renewable diesel"
+      ],
+      [
+        "eia_geothermal_use:1",
+        "applications of geothermal energy",
+        "uses",
+        "earth's temperatures near the surface"
+      ],
+      [
+        "eia_geothermal_use:4",
+        "bathing",
+        "uses",
+        "hot springs"
+      ],
+      [
+        "eia_nuclear:12",
+        "heat",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:12",
+        "reaction",
+        "produces",
+        "heat"
+      ],
+      [
+        "eia_nuclear:17",
+        "nuclear plants",
+        "uses",
+        "Uranium"
+      ],
+      [
+        "eia_nuclear:3",
+        "particles",
+        "part_of",
+        "nucleus"
+      ],
+      [
+        "eia_nuclear:5",
+        "energy",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:7",
+        "nuclear power plants",
+        "uses",
+        "uranium atoms"
+      ],
+      [
+        "eia_reactors:10",
+        "large concrete domes",
+        "part_of",
+        "Nuclear reactors"
+      ],
+      [
+        "eia_reactors:17",
+        "United States",
+        "produces",
+        "nuclear electricity"
+      ],
+      [
+        "eia_reactors:2",
+        "magnetic generators",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_reactors:6",
+        "core",
+        "part_of",
+        "nuclear reactor"
+      ],
+      [
+        "eia_reactors:6",
+        "fuel",
+        "part_of",
+        "core"
+      ],
+      [
+        "eia_reactors:6",
+        "uranium ore",
+        "converts",
+        "fuel"
+      ],
+      [
+        "eia_reactors:8",
+        "ceramic pellet",
+        "produces",
+        "energy"
+      ],
+      [
+        "eia_solar_thermal:10",
+        "Linear concentrating systems",
+        "uses",
+        "long, rectangular, curved (U-shaped) mirrors"
+      ],
+      [
+        "eia_solar_thermal:14",
+        "collectors",
+        "part_of",
+        "linear concentrating collector power plant"
+      ],
+      [
+        "eia_solar_thermal:16",
+        "Solar Energy Generating System",
+        "uses",
+        "Parabolic trough linear concentrating systems"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS I",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS II",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "generator",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "turbine",
+        "supplies",
+        "generator"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "arrays",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "generators",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "solar power plants",
+        "part_of",
+        "solar thermal power facilities"
+      ],
+      [
+        "eia_solar_thermal:9",
+        "hybrid systems",
+        "uses",
+        "natural gas"
+      ]
+    ]
+  },
+  "llm": {
+    "model": "openai/gpt-5.6-luna#none",
+    "seconds": 93.80293454799903,
+    "api_usd": 0,
+    "recorded_api_usd": 0,
+    "billed_attempts": 27,
+    "attempts": 27,
+    "tp": 29,
+    "fp": 40,
+    "fn": 44,
+    "support": 73,
+    "precision": 0.42028985507246375,
+    "recall": 0.3972602739726027,
+    "f1": 0.4084507042253521,
+    "false_positives": [
+      [
+        "doe_solar:11",
+        "components",
+        "converts",
+        "the alternating-current (AC) electricity"
+      ],
+      [
+        "eia_biogas:12",
+        "biogas",
+        "produces",
+        "heat"
+      ],
+      [
+        "eia_biogas:12",
+        "heat",
+        "causes",
+        "anaerobic digestion process"
+      ],
+      [
+        "eia_biogas:12",
+        "heat",
+        "causes",
+        "pathogens"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "uses",
+        "air"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "uses",
+        "water"
+      ],
+      [
+        "eia_biogas:5",
+        "Raw biogas",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biogas:7",
+        "RNG",
+        "produces",
+        "compressed natural gas (CNG)"
+      ],
+      [
+        "eia_biogas:7",
+        "RNG",
+        "supplies",
+        "natural gas pipelines"
+      ],
+      [
+        "eia_biomass:16",
+        "Ethanol",
+        "uses",
+        "vehicle fuel"
+      ],
+      [
+        "eia_biomass:17",
+        "dairy and livestock operations",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:17",
+        "sewage treatment plants",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biomass:4",
+        "biomass",
+        "converts",
+        "heating"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass",
+        "converts",
+        "bio-oil"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass",
+        "converts",
+        "charcoal"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass",
+        "converts",
+        "hydrogen"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass",
+        "converts",
+        "methane"
+      ],
+      [
+        "eia_biomass:9",
+        "Biomass",
+        "converts",
+        "renewable diesel"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "Direct use and district heating systems",
+        "uses",
+        "hot water"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "hot water",
+        "supplies",
+        "Direct use and district heating systems"
+      ],
+      [
+        "eia_nuclear:12",
+        "nuclear power plant reactors",
+        "regulates",
+        "reaction"
+      ],
+      [
+        "eia_nuclear:5",
+        "energy",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:5",
+        "nuclear fission",
+        "produces",
+        "energy"
+      ],
+      [
+        "eia_reactors:10",
+        "concrete domes",
+        "regulates",
+        "accidental releases of radiation"
+      ],
+      [
+        "eia_reactors:16",
+        "nuclear energy",
+        "supplies",
+        "electricity generation"
+      ],
+      [
+        "eia_reactors:2",
+        "large turbines blades",
+        "causes",
+        "magnetic generators"
+      ],
+      [
+        "eia_reactors:2",
+        "reactor steam system",
+        "causes",
+        "large turbines blades"
+      ],
+      [
+        "eia_reactors:2",
+        "steam",
+        "uses",
+        "reactor steam system"
+      ],
+      [
+        "eia_solar_thermal:10",
+        "Linear concentrating systems",
+        "uses",
+        "sun's energy"
+      ],
+      [
+        "eia_solar_thermal:12",
+        "concentrated sunlight",
+        "causes",
+        "heats a fluid"
+      ],
+      [
+        "eia_solar_thermal:14",
+        "linear concentrating collector power plant",
+        "uses",
+        "collectors"
+      ],
+      [
+        "eia_solar_thermal:14",
+        "linear concentrating collector power plant",
+        "uses",
+        "solar energy"
+      ],
+      [
+        "eia_solar_thermal:19",
+        "SEGS III–VII",
+        "produces",
+        "electric generation capacity"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "mechanical energy",
+        "causes",
+        "powers a generator"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "solar thermal power facilities",
+        "uses",
+        "generators"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "solar thermal power facilities",
+        "uses",
+        "separate arrays"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "solar thermal power facilities",
+        "uses",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:9",
+        "natural gas",
+        "uses",
+        "supplement energy"
+      ],
+      [
+        "eia_solar_thermal:9",
+        "other fuels",
+        "uses",
+        "supplement energy"
+      ]
+    ],
+    "false_negatives": [
+      [
+        "doe_solar:11",
+        "appliances",
+        "uses",
+        "alternating-current (AC) electricity"
+      ],
+      [
+        "doe_solar:11",
+        "components",
+        "part_of",
+        "Systems"
+      ],
+      [
+        "doe_solar:11",
+        "modules",
+        "produces",
+        "direct-current (DC) electricity"
+      ],
+      [
+        "doe_solar:4",
+        "semiconductor materials",
+        "part_of",
+        "cells"
+      ],
+      [
+        "eia_biogas:12",
+        "anaerobic digesters",
+        "produces",
+        "biogas"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "diesel-engine generators",
+        "uses",
+        "methane"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:16",
+        "methane",
+        "part_of",
+        "biogas"
+      ],
+      [
+        "eia_biogas:17",
+        "Thermochemical conversion",
+        "uses",
+        "heat"
+      ],
+      [
+        "eia_biogas:4",
+        "anaerobic decomposition",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "biomass",
+        "converts",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:4",
+        "thermochemical conversion",
+        "produces",
+        "Biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "heating",
+        "uses",
+        "Raw biogas"
+      ],
+      [
+        "eia_biogas:5",
+        "Raw biogas",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_biogas:6",
+        "Raw biogas",
+        "converts",
+        "RNG"
+      ],
+      [
+        "eia_biogas:7",
+        "RNG",
+        "converts",
+        "compressed natural gas"
+      ],
+      [
+        "eia_biomass:12",
+        "diesel engines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:12",
+        "gas turbines",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:12",
+        "heating",
+        "uses",
+        "Syngas"
+      ],
+      [
+        "eia_biomass:4",
+        "steam turbines",
+        "produces",
+        "electricity"
+      ],
+      [
+        "eia_biomass:5",
+        "gasification",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_biomass:5",
+        "pyrolysis",
+        "part_of",
+        "Thermochemical conversion of biomass"
+      ],
+      [
+        "eia_geothermal_use:1",
+        "applications of geothermal energy",
+        "uses",
+        "earth's temperatures near the surface"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "Direct use",
+        "uses",
+        "hot water"
+      ],
+      [
+        "eia_geothermal_use:2",
+        "district heating systems",
+        "uses",
+        "hot water"
+      ],
+      [
+        "eia_geothermal_use:4",
+        "bathing",
+        "uses",
+        "hot springs"
+      ],
+      [
+        "eia_nuclear:12",
+        "heat",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_nuclear:17",
+        "nuclear plants",
+        "uses",
+        "Uranium"
+      ],
+      [
+        "eia_nuclear:3",
+        "particles",
+        "part_of",
+        "nucleus"
+      ],
+      [
+        "eia_nuclear:5",
+        "energy",
+        "converts",
+        "electricity"
+      ],
+      [
+        "eia_reactors:10",
+        "large concrete domes",
+        "part_of",
+        "Nuclear reactors"
+      ],
+      [
+        "eia_reactors:17",
+        "United States",
+        "produces",
+        "nuclear electricity"
+      ],
+      [
+        "eia_reactors:6",
+        "core",
+        "part_of",
+        "nuclear reactor"
+      ],
+      [
+        "eia_reactors:6",
+        "fuel",
+        "part_of",
+        "core"
+      ],
+      [
+        "eia_reactors:6",
+        "uranium ore",
+        "converts",
+        "fuel"
+      ],
+      [
+        "eia_solar_thermal:16",
+        "Solar Energy Generating System",
+        "uses",
+        "Parabolic trough linear concentrating systems"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS I",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:18",
+        "SEGS II",
+        "part_of",
+        "system"
+      ],
+      [
+        "eia_solar_thermal:4",
+        "turbine",
+        "supplies",
+        "generator"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "arrays",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:7",
+        "generators",
+        "part_of",
+        "solar power plants"
+      ],
+      [
+        "eia_solar_thermal:9",
+        "hybrid systems",
+        "uses",
+        "natural gas"
+      ]
+    ]
+  }
+}

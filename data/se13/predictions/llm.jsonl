@@ -1,0 +1,50 @@
+{"id": "eia_biomass:5", "triples": []}
+{"id": "eia_biomass:9", "triples": [["Biomass pyrolysis", "produces", "charcoal"], ["Biomass pyrolysis", "produces", "bio-oil"], ["Biomass pyrolysis", "produces", "renewable diesel"], ["Biomass pyrolysis", "produces", "methane"], ["Biomass pyrolysis", "produces", "hydrogen"], ["Biomass", "converts", "charcoal"], ["Biomass", "converts", "bio-oil"], ["Biomass", "converts", "renewable diesel"], ["Biomass", "converts", "methane"], ["Biomass", "converts", "hydrogen"]]}
+{"id": "eia_reactors:2", "triples": [["steam", "uses", "reactor steam system"], ["reactor steam system", "causes", "large turbines blades"], ["large turbines blades", "causes", "magnetic generators"], ["magnetic generators", "produces", "electricity"]]}
+{"id": "eia_solar_thermal:12", "triples": [["concentrated sunlight", "causes", "heats a fluid"]]}
+{"id": "eia_solar_thermal:20", "triples": []}
+{"id": "eia_reactors:17", "triples": []}
+{"id": "eia_solar_thermal:4", "triples": [["steam", "converts", "mechanical energy"], ["mechanical energy", "causes", "powers a generator"], ["generator", "produces", "electricity"]]}
+{"id": "eia_solar_thermal:9", "triples": [["other fuels", "uses", "supplement energy"], ["natural gas", "uses", "supplement energy"]]}
+{"id": "eia_biogas:12", "triples": [["sewage treatment plants", "uses", "biogas"], ["industrial facilities", "uses", "biogas"], ["biogas", "produces", "heat"], ["heat", "causes", "anaerobic digestion process"], ["heat", "causes", "pathogens"]]}
+{"id": "eia_nuclear:18", "triples": []}
+{"id": "eia_biomass:1", "triples": []}
+{"id": "eia_nuclear:20", "triples": []}
+{"id": "eia_biogas:7", "triples": [["RNG", "produces", "compressed natural gas (CNG)"], ["RNG", "supplies", "natural gas pipelines"]]}
+{"id": "eia_solar_thermal:7", "triples": [["solar thermal power facilities", "uses", "solar power plants"], ["solar power plants", "part_of", "solar thermal power facilities"], ["solar thermal power facilities", "uses", "separate arrays"], ["solar thermal power facilities", "uses", "generators"]]}
+{"id": "eia_biogas:17", "triples": [["biomass", "converts", "useable energy"]]}
+{"id": "eia_nuclear:17", "triples": []}
+{"id": "eia_reactors:8", "triples": [["ceramic pellet", "produces", "energy"]]}
+{"id": "eia_solar_thermal:14", "triples": [["linear concentrating collector power plant", "uses", "collectors"], ["collectors", "part_of", "linear concentrating collector power plant"], ["linear concentrating collector power plant", "uses", "solar energy"]]}
+{"id": "eia_biogas:5", "triples": [["Raw biogas", "produces", "electricity"]]}
+{"id": "doe_solar:10", "triples": [["PV modules", "part_of", "PV system"], ["arrays", "part_of", "PV system"]]}
+{"id": "eia_nuclear:3", "triples": []}
+{"id": "eia_biogas:16", "triples": [["methane", "uses", "water"], ["methane", "uses", "air"], ["methane", "produces", "electricity"]]}
+{"id": "eia_reactors:10", "triples": [["concrete domes", "regulates", "accidental releases of radiation"]]}
+{"id": "eia_solar_thermal:21", "triples": []}
+{"id": "doe_solar:4", "triples": []}
+{"id": "eia_geothermal_use:2", "triples": [["Direct use and district heating systems", "uses", "hot water"], ["hot water", "supplies", "Direct use and district heating systems"]]}
+{"id": "eia_solar_thermal:16", "triples": []}
+{"id": "eia_solar_thermal:18", "triples": []}
+{"id": "eia_nuclear:12", "triples": [["nuclear power plant reactors", "regulates", "reaction"], ["reaction", "produces", "heat"]]}
+{"id": "doe_solar:2", "triples": []}
+{"id": "eia_biomass:7", "triples": []}
+{"id": "eia_solar_thermal:10", "triples": [["Linear concentrating systems", "uses", "sun's energy"], ["Linear concentrating systems", "uses", "long, rectangular, curved (U-shaped) mirrors"]]}
+{"id": "doe_solar:11", "triples": [["mounting structures", "part_of", "Systems"], ["components", "converts", "the alternating-current (AC) electricity"], ["direct-current (DC) electricity", "converts", "the alternating-current (AC) electricity"]]}
+{"id": "eia_solar_thermal:22", "triples": []}
+{"id": "eia_geothermal_use:4", "triples": []}
+{"id": "eia_reactors:16", "triples": [["nuclear energy", "supplies", "electricity generation"]]}
+{"id": "eia_biogas:6", "triples": []}
+{"id": "eia_biomass:4", "triples": [["biomass", "converts", "heating"], ["biomass", "converts", "industrial process heat"], ["biomass", "converts", "electricity"]]}
+{"id": "eia_biomass:17", "triples": [["anaerobic digesters", "produces", "Biogas"], ["sewage treatment plants", "produces", "Biogas"], ["dairy and livestock operations", "produces", "Biogas"]]}
+{"id": "eia_solar_thermal:19", "triples": [["SEGS III–VII", "produces", "electric generation capacity"]]}
+{"id": "eia_geothermal_use:9", "triples": [["Geothermal electricity generation", "uses", "water"], ["Geothermal electricity generation", "uses", "steam"]]}
+{"id": "eia_nuclear:5", "triples": [["nuclear fission", "produces", "energy"], ["energy", "produces", "electricity"]]}
+{"id": "eia_nuclear:7", "triples": [["nuclear power plants", "uses", "nuclear fission"], ["nuclear power plants", "uses", "uranium atoms"]]}
+{"id": "eia_geothermal_use:1", "triples": []}
+{"id": "eia_biomass:18", "triples": [["solid waste landfills", "produces", "Biogas"]]}
+{"id": "eia_reactors:6", "triples": []}
+{"id": "eia_biomass:12", "triples": [["Syngas", "converts", "electricity"]]}
+{"id": "eia_biogas:4", "triples": []}
+{"id": "eia_biomass:16", "triples": [["Ethanol", "uses", "vehicle fuel"]]}
+{"id": "eia_nuclear:11", "triples": []}

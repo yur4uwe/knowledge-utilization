@@ -1,0 +1,2 @@
+{"method": "rules", "seconds": 0.0009476209997956175, "api_usd": 0}
+{"method": "spacy", "seconds": 0.10637786499864887, "load_seconds": 0.31407713599764975, "api_usd": 0, "spacy": "3.8.18", "model": "en_core_web_sm", "version": "3.8.0"}

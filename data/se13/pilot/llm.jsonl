@@ -1,0 +1,4 @@
+{"id": "doe_pumped:4", "triples": [["PSH", "uses", "power"]]}
+{"id": "eia_storage:3", "triples": [["ESSs", "part_of", "generation resources"]]}
+{"id": "eia_wind:9", "triples": [["Water-pumping windmills", "supplies", "water"]]}
+{"id": "eia_wind_geography:14", "triples": []}
